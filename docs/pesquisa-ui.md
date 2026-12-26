@@ -1,0 +1,43 @@
+# Pesquisa de interface
+
+Feita em dezembro de 2026, a partir das capturas de tela na App Store do Brasil e de textos das próprias empresas. Serve de base para `docs/design-system.md`. São observações nossas, não medições.
+
+## O que cada app faz
+
+| App | O que chama atenção | Cor | Ícones e nomes |
+|---|---|---|---|
+| Duolingo | Uma cor forte por tela, pouco texto, um botão grande | Verde vivo e cores saturadas | Formas de círculo e retângulo arredondado |
+| Headspace | Desenhos simples e coloridos | Laranja, para fugir do azul e cinza comuns na área | Abas Hoje e Explorar |
+| Flo | Um círculo enorme diz em que dia do ciclo você está | Rosa, com cartões pastel | Ícones redondos coloridos com nome |
+| Clue | Anel do ciclo como tela inicial | Uma cor por categoria | Abas Ciclo, Calendário, Análise |
+| How We Feel | A cor organiza as emoções | Uma cor por grupo | Formas geométricas |
+| Daylio | Registro rápido, por carinhas | Uma cor por humor | "+" grande no centro do menu |
+| Nubank | Topo inteiro na cor da marca | Roxo | Ícone redondo e verbo curto |
+| Shotsy | Arco com "é dia de aplicação" | Uma cor por dose | Resumo, Resultados, Calendário |
+| Canetinha, Monju | Boneco para escolher o local; anel até a próxima aplicação | Pastel; verde-escuro e dourado | Aplicação, Nutrição, Tratamento |
+
+## O que adotamos
+
+1. **Uma resposta grande no topo:** "Dia 3 da sua semana", em arco, como Flo, Clue e Shotsy fazem.
+2. **Cor que informa:** uma por dia da semana. A Shotsy colore a dose; evitamos isso, porque sugeriria que uma dose é melhor que outra.
+3. **Azul-petróleo nos botões, cores vivas no resto.** Estudos associam azul e verde a calma e amarelo a alegria, com variação entre pessoas e culturas. Vermelho fica só para emergência.
+4. **Formas arredondadas e desenhos simples.**
+5. **Registrar no centro do menu**, como no Daylio.
+6. **Nomes do dia a dia, sempre visíveis:** Hoje, Histórico, Registrar, Bula, Conta.
+
+## O que recusamos
+
+Os concorrentes destacam peso perdido, "antes e depois", calorias e metas. O Duolingo usa sequências de dias e cobrança. Nada disso entra aqui: pode fazer mal a quem tem ou teve transtorno alimentar.
+
+## Fontes
+
+- Duolingo: https://blog.duolingo.com/shape-language-duolingos-art-style/
+- Headspace: https://www.printmag.com/branding-identity-design/headspaces-refreshed-identity-offerings-signal-new-era-of-empowered-well-being/
+- Clue: https://helloclue.com/articles/how-to-use-clue/clue-period-tracking-relaunched-and-newly-designed
+- Nubank: https://blog.nubank.com.br/brand-refresh-como-renovamos-a-identidade-visual-do-nubank/
+- How We Feel: https://apps.apple.com/story/id1638393948
+- Shotsy: https://shotsyapp.com/
+- Google, 46 estudos com mais de 18 mil pessoas (dados da própria empresa): https://design.google/library/expressive-material-design-google-research
+- Ícones com texto: https://www.nngroup.com/articles/icon-usability/
+- Barra de abas: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+- Cor e emoção: https://www.journals.vu.lt/psichologija/en/article/view/34682/33640

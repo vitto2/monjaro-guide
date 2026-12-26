@@ -14,6 +14,7 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 | Proteções, tabela nova, incidentes | `docs/seguranca.md` |
 | Tabelas e relações | `docs/modelo-de-dados.md` |
 | Cores, tipografia, componentes, voz | `docs/design-system.md` |
+| Por que o visual é assim | `docs/pesquisa-ui.md` |
 | Fases e pré-requisitos | `docs/roadmap.md` |
 
 **Toda tarefa de interface usa a skill `ui-ux`** (`.claude/skills/ui-ux/SKILL.md`), do início ao fim do produto.
