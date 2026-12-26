@@ -1,0 +1,16 @@
+/** Single place for the product name, so renaming the app is a one-line change. */
+export const APP = {
+  name: "Dia da Caneta",
+  description:
+    "Acompanhe as aplicações, os sintomas e a rotina do seu tratamento semanal e leve um resumo para a consulta.",
+} as const;
+
+export const ROUTES = {
+  home: "/",
+  emergency: "/emergencia",
+  privacy: "/privacidade",
+  terms: "/termos",
+  signIn: "/entrar",
+  signUp: "/cadastro",
+  dashboard: "/painel",
+} as const;

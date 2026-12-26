@@ -1,0 +1,3 @@
+# esbuild ships prebuilt binaries as optional dependencies; its install script is not needed.
+ignoredBuiltDependencies:
+  - esbuild

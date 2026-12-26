@@ -1,0 +1,8 @@
+.next/
+coverage/
+drizzle/
+pnpm-lock.yaml
+next-env.d.ts
+.claude/
+docs/
+CLAUDE.md
