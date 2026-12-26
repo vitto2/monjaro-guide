@@ -4,7 +4,7 @@
  * tests/consent-text.test.ts fails if the text changes and the version does not.
  */
 export const HEALTH_CONSENT = {
-  version: "2026-12-26.1-rascunho",
+  version: "2026-12-26.2-rascunho",
   label: "Autorizo o app a guardar e usar meus dados de saúde para as finalidades acima.",
   topics: [
     {
@@ -21,7 +21,7 @@ export const HEALTH_CONSENT = {
     },
     {
       title: "Como voltar atrás",
-      text: "Você pode retirar a autorização quando quiser, em Conta. O app para de registrar e de mostrar os dados, que continuam guardados. Exportar e excluir tudo pelo app ainda não está disponível nesta versão.",
+      text: "Você pode retirar a autorização quando quiser, em Conta. O app para de registrar e de mostrar os dados, que ficam guardados até você excluir. Em Meus dados, você baixa uma cópia ou apaga tudo, de graça, mesmo sem autorização.",
     },
   ],
 } as const;

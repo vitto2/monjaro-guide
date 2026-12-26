@@ -24,7 +24,8 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/paine
     edMode: await getEdMode(tx, userId),
   }));
   if (consent) redirect(ROUTES.dashboard);
-  if (past === "none" && (await searchParams).etapa !== "autorizacao")
+  const { etapa, excluido } = await searchParams;
+  if (past === "none" && etapa !== "autorizacao")
     return (
       <div>
         <Tour done={{ href: ROUTES.consent, label: "Começar" }} />
@@ -43,14 +44,26 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/paine
           </p>
         )}
         {past === "withdrawn" && (
-          <p className="max-w-[60ch] text-pretty">
-            Sua autorização foi retirada. O app não registra nem mostra seus dados de saúde, e o que
-            já estava guardado volta a aparecer se você autorizar de novo.
+          <p role={excluido ? "status" : undefined} className="max-w-[60ch] text-pretty">
+            {excluido
+              ? "Seus registros de saúde foram excluídos, e a autorização foi retirada. Sua conta continua aberta."
+              : "Sua autorização foi retirada. O app não registra nem mostra seus dados de saúde. O que você não excluiu volta a aparecer se autorizar de novo."}
           </p>
         )}
         <p className="max-w-[60ch] text-pretty">
           Seu tratamento e suas aplicações são dados de saúde. O app só guarda esses registros com a
           sua autorização.
+        </p>
+        <p className="max-w-[60ch] text-pretty">
+          Antes de decidir, você pode ler a{" "}
+          <a href={ROUTES.privacy} className="text-primary underline underline-offset-4">
+            Política de privacidade
+          </a>{" "}
+          e os{" "}
+          <a href={ROUTES.terms} className="text-primary underline underline-offset-4">
+            Termos de uso
+          </a>
+          .
         </p>
       </div>
       <ConsentText />
@@ -60,6 +73,12 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/paine
           Se preferir não autorizar, nenhum dado de saúde é guardado. A página de emergência
           continua aberta para você, sem conta.
         </p>
+        <a
+          href={ROUTES.myData}
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+        >
+          Baixar ou excluir meus dados
+        </a>
         <SignOutButton>
           <button type="button" className={buttonClass("secondary")}>
             Não autorizar e sair

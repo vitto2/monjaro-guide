@@ -1,0 +1,41 @@
+"use server";
+
+import { auth, reverificationError } from "@clerk/nextjs/server";
+import { withCurrentUser } from "@/server/auth/current-user";
+import { deleteSignInAccount, getSignInData } from "@/server/auth/sign-in-account";
+import { eraseAccount, eraseHealthData, exportPersonalData } from "@/server/records/personal-data";
+
+/*
+ * These work without the health data consent, because the person keeps these rights after
+ * withdrawing it. Each one needs a sign-in confirmed in the last 10 minutes, so a phone left
+ * unlocked or a stolen session is not enough to copy or erase everything.
+ */
+const RECENT = "strict";
+
+export async function downloadMyData() {
+  const { has } = await auth.protect();
+  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  const signIn = await getSignInData();
+  const data = await withCurrentUser((tx, userId) => exportPersonalData(tx, userId, signIn));
+  return { file: JSON.stringify(data, null, 2) };
+}
+
+export async function eraseMyRecords() {
+  const { has } = await auth.protect();
+  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  await withCurrentUser(eraseHealthData);
+  return { erased: true };
+}
+
+/** Health data goes first: if closing the sign-in fails, nothing sensitive is left behind. */
+export async function deleteMyAccount() {
+  const { has } = await auth.protect();
+  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  await withCurrentUser(eraseAccount);
+  try {
+    await deleteSignInAccount();
+  } catch {
+    return { closed: false };
+  }
+  return { closed: true };
+}

@@ -63,8 +63,13 @@ describe("health data without consent", () => {
 });
 
 describe("screens and actions", () => {
-  // Giving and withdrawing consent are the only steps that must work without one.
-  const allowed = ["comecar/page.tsx", "comecar/actions.ts", "conta/actions.ts"];
+  // Giving and withdrawing consent, and the rights over the data, must work without one.
+  const allowed = [
+    "comecar/page.tsx",
+    "comecar/actions.ts",
+    "conta/actions.ts",
+    "meus-dados/actions.ts",
+  ];
   const files = globSync("src/app/(account)/painel/**/*.{ts,tsx}").map((file) =>
     file.replaceAll("\\", "/"),
   );

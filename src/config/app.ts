@@ -10,6 +10,8 @@ export const ROUTES = {
   emergency: "/emergencia",
   privacy: "/privacidade",
   terms: "/termos",
+  cookies: "/cookies",
+  accountDeleted: "/conta-excluida",
   signIn: "/entrar",
   signUp: "/cadastro",
   dashboard: "/painel",
@@ -21,4 +23,5 @@ export const ROUTES = {
   newInjection: "/painel/aplicacoes/nova",
   guide: "/painel/guia",
   account: "/painel/conta",
+  myData: "/painel/meus-dados",
 } as const;

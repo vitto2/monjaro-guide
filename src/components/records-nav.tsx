@@ -41,7 +41,8 @@ const ITEMS: Item[] = [
     href: ROUTES.account,
     label: "Conta",
     icon: CircleUserRound,
-    isCurrent: (path) => path.startsWith(ROUTES.account) || path.startsWith(ROUTES.treatment),
+    isCurrent: (path) =>
+      [ROUTES.account, ROUTES.treatment, ROUTES.myData].some((href) => path.startsWith(href)),
   },
 ];
 

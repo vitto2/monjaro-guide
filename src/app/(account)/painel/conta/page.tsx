@@ -5,6 +5,7 @@ import {
   ClipboardPenLine,
   CircleUserRound,
   EyeOff,
+  FolderDown,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
@@ -47,6 +48,12 @@ export default async function AccountPage() {
           title="Como o app funciona"
           note="A apresentação do primeiro acesso"
         />
+        <TileLink
+          href={ROUTES.myData}
+          icon={FolderDown}
+          title="Meus dados"
+          note="Baixar uma cópia ou excluir"
+        />
       </div>
 
       <section className="flex flex-col items-start gap-3">
@@ -86,8 +93,8 @@ export default async function AccountPage() {
           summary="Retirar a autorização"
           confirmLabel="Retirar autorização"
         >
-          O app para de registrar e de mostrar seus dados de saúde. Eles continuam guardados, porque
-          excluir pelo app ainda não está disponível. Você pode autorizar de novo quando quiser.
+          O app para de registrar e de mostrar seus dados de saúde. Eles ficam guardados até você
+          excluir em Meus dados. Você pode autorizar de novo quando quiser.
         </ConfirmAction>
       </section>
 

@@ -1,12 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP, ROUTES } from "@/config/app";
+import { operator } from "@/config/operator";
+import { CookieBanner } from "./cookie-consent";
 import { EmergencyLink } from "./emergency-link";
 import { BrandMark } from "./illustrations";
+import { Filled } from "./legal-document";
 
 const FOOTER_LINKS = [
   { href: ROUTES.privacy, label: "Privacidade" },
   { href: ROUTES.terms, label: "Termos de uso" },
+  { href: ROUTES.cookies, label: "Cookies" },
 ];
 
 /** Shared frame: skip link, brand, always-visible emergency link and footer. */
@@ -31,6 +35,7 @@ export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactN
           <EmergencyLink />
         </div>
       </header>
+      <CookieBanner />
       {nav}
       <main
         id="conteudo"
@@ -56,6 +61,12 @@ export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactN
               </Link>
             ))}
           </nav>
+          <p className="mt-2 text-pretty">
+            {APP.name} é oferecido por{" "}
+            <Filled>
+              {`${operator("name")}, ${operator("taxId")}. ${operator("address")}. Contato: ${operator("contactEmail")}.`}
+            </Filled>
+          </p>
         </div>
       </footer>
     </div>
