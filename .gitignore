@@ -19,7 +19,9 @@ test-results/
 .env.*
 !.env.example
 *.pem
+*.key
 .clerk/
+.neon
 
 # source leaflets are third-party documents; keep only metadata in docs/
 *.pdf

@@ -1,3 +1,17 @@
 # esbuild ships prebuilt binaries as optional dependencies; its install script is not needed.
 ignoredBuiltDependencies:
   - esbuild
+
+# Protection against hijacked packages. Most are found and removed within hours, so new
+# versions wait one day before they can be added to the lockfile.
+minimumReleaseAge: 1440
+# Fail if a package stops being published the verified way it used to be.
+trustPolicy: no-downgrade
+# Packages of packages may only come from the npm registry, never from a random link.
+blockExoticSubdeps: true
+# Fail, instead of only warning, when a new package wants to run a script during install.
+strictDepBuilds: true
+
+overrides:
+  # drizzle-kit still brings an old esbuild with a known flaw: GHSA-67mh-4wv8-2f99.
+  "@esbuild-kit/core-utils>esbuild": "^0.25.0"

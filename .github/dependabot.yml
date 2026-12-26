@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # One pull request a week instead of one per package.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    cooldown:
+      default-days: 3
+    ignore:
+      # Held back on purpose. See "Stack" in CLAUDE.md.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: drizzle-orm
+        versions: [">=1.0.0-0"]
+      - dependency-name: drizzle-kit
+        versions: [">=1.0.0-0"]
+      # Follows the Node version, not the latest release.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    cooldown:
+      default-days: 3
