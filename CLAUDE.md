@@ -1,0 +1,108 @@
+# CLAUDE.md
+
+PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome provisório: **Dia da Caneta**.
+
+**Fase atual: 0 (documentos), aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
+
+## Leia antes de mexer
+
+| Assunto | Arquivo |
+|---|---|
+| Escopo e critérios de aceite | `docs/PRD.md` |
+| Texto clínico, triagem, Modo ED | `docs/seguranca-clinica.md` |
+| Dados pessoais e consentimento | `docs/lgpd.md` |
+| Tabelas e relações | `docs/modelo-de-dados.md` |
+| Cores, tipografia, componentes, voz | `docs/design-system.md` |
+| Fases e pré-requisitos | `docs/roadmap.md` |
+
+**Toda tarefa de interface usa a skill `ui-ux`** (`.claude/skills/ui-ux/SKILL.md`), do início ao fim do produto.
+
+## Regras de segurança (não negociáveis)
+
+1. O app não diagnostica, não prescreve e **nunca sugere aumentar ou reduzir dose**. A dose é a que a pessoa informa a partir da receita.
+2. Conteúdo clínico vem da bula oficial, com fonte e status. **Nunca complete de memória.** Se falta informação, registre a lacuna.
+3. Item em rascunho mostra "conteúdo em revisão". Só um profissional de saúde identificado muda para "revisado". O Claude nunca faz essa mudança por conta própria.
+4. Triagem: regras fixas em dados versionados. Na dúvida, procurar atendimento. Nunca "está tudo bem".
+5. `/emergencia` é pública, gratuita, funciona offline e não depende de login nem banco. SAMU (192) em destaque.
+6. Modo ED esconde peso, números de proteína e sequências de dias em toda tela e no relatório, com teste automatizado.
+7. Perguntas do SCOFF não entram no repositório sem autorização escrita dos autores.
+
+## LGPD
+
+1. Dado de saúde só é gravado com consentimento ativo, específico e versionado.
+2. Coleta mínima. Campo novo exige finalidade em `docs/lgpd.md` antes do código. Sem CPF, documentos ou peso no MVP.
+3. Dado de saúde nunca vai para log, URL, mensagem de erro, analytics ou metadados do Clerk.
+4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente.
+5. Toda tabela com dado pessoal tem `user_id` e exclusão em cascata.
+6. O service worker guarda só o shell e `/emergencia`.
+7. Textos jurídicos ficam marcados "revisar com advogado".
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript estrito, Tailwind CSS 4, Clerk 7, PostgreSQL no Neon (São Paulo), Drizzle ORM com `pg`, Zod 4, Vitest, pnpm, Node 22 ou superior.
+
+Versões presas de propósito. Não atualize sem checar a compatibilidade:
+
+- **TypeScript 6.0** e **ESLint 9**: os plugins do `eslint-config-next` ainda não aceitam TypeScript 7 nem ESLint 10.
+- **Drizzle 0.45**: a 1.0 ainda é candidata, e a documentação oficial já mostra a sintaxe dela.
+
+Antes de usar API de Next.js, Clerk, Drizzle ou Neon, **confira a documentação oficial**. Já sabemos que:
+
+- `middleware.ts` virou `proxy.ts` no Next 16;
+- `createRouteMatcher()` do Clerk está descontinuado: proteja no recurso, com `requireUser()`;
+- migrations usam a conexão direta do Neon; o app usa a conexão com pool.
+
+## Comandos (a partir da Fase 1)
+
+```bash
+pnpm install
+pnpm dev          # desenvolvimento
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build        # build de produção
+pnpm start
+pnpm db:generate  # cria migration a partir do schema
+pnpm db:migrate   # aplica migrations
+pnpm db:seed      # dados fictícios, só em desenvolvimento
+```
+
+## Arquitetura
+
+```text
+src/app/        rotas; públicas fora do ClerkProvider
+src/components/ componentes de interface
+src/config/     nome do app e constantes
+src/content/    conteúdo clínico versionado, com schema Zod
+src/lib/        funções puras (datas, Modo ED)
+src/server/     sessão, banco e consultas; única porta para o Drizzle
+drizzle/        migrations geradas; não edite as já aplicadas
+public/sw.js    service worker próprio, com lista do que pode ser guardado
+```
+
+- Entradas do cliente passam por Zod no servidor.
+- Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
+- Regras de negócio são funções puras, testáveis sem banco nem navegador.
+
+## Convenções
+
+- Código, nomes de arquivo de código e commits em inglês. Interface, rotas e `docs/` em pt-BR.
+- Commits pequenos, em Conventional Commits, em branch de feature.
+- Push só na branch autorizada pelo usuário. Sem PR e sem mexer na `main` sem pedido.
+- O usuário está aprendendo: explique cada decisão importante em 2 ou 3 frases, dizendo o que foi escolhido e por quê.
+- Mudança de escopo: pergunte antes.
+- Ao fim de cada fase, pare e mostre: o que foi feito, decisões, riscos e até 3 perguntas.
+
+## Pronto significa
+
+Lint, typecheck, testes e build passando; textos em pt-BR; conteúdo clínico com fonte e status; interface conferida em 375, 768, 1024 e 1440 px e por teclado; nenhum segredo no repositório.
+
+## Nunca
+
+- Usar marca de medicamento no nome, domínio, ícone ou texto de divulgação. Só na citação da fonte.
+- Commitar segredos, dados reais ou PDFs de bula.
+- Adicionar analytics, publicidade ou SDK de terceiros.
+- Guardar resposta com dado pessoal em cache.
+- Criar metas de peso, contagem de calorias, sequências, medalhas ou linguagem de culpa.
+- Cobrar por emergência, triagem, Modo ED, exportação ou exclusão de dados.
+- Pular, desativar ou afrouxar teste para o CI passar.
