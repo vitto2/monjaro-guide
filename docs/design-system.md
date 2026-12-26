@@ -21,6 +21,7 @@ A vida de quem usa o app gira em torno da semana entre uma aplicação e outra. 
 | `primary-soft` | `#DCEBEF` | Seleção e destaque suave |
 | `marker` | `#F2B84B` | Só o dia da aplicação, com texto `foreground` |
 | `emergency` | `#B3261E` | Só emergência e erro |
+| `emergency-hover` | `#8F1E18` | Botão de emergência sob o cursor ou pressionado |
 | `success` | `#1F6B45` | Confirmação de registro salvo |
 | `notice` | `#FFF3D6` | Fundo de "conteúdo em revisão", com texto `notice-text` |
 | `notice-text` | `#5C4100` | Texto sobre `notice` |

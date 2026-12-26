@@ -2,11 +2,11 @@
 
 Cada fase só começa com a anterior aprovada e com os itens de "antes de começar" resolvidos.
 
-## Fase 0: planejamento (atual)
+## Fase 0: planejamento (concluída)
 
 Documentos deste diretório e `CLAUDE.md`. Sem código de aplicação.
 
-## Fase 1: bootstrap
+## Fase 1: bootstrap (entregue, aguardando aprovação)
 
 Projeto Next.js, PWA instalável, entrar e sair, banco com a primeira migration, páginas públicas (início, emergência, privacidade, termos), README e CI.
 

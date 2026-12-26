@@ -1,4 +1,4 @@
-# PRD: Dia da Caneta (nome provisório)
+# PRD: Dia da Caneta
 
 Atualizado em 26/12/2026. Fases em [roadmap.md](roadmap.md).
 
@@ -52,6 +52,6 @@ Não medimos nem otimizamos sequência de dias, tempo de tela ou perda de peso.
 
 ## Premissas e dúvidas
 
-- O nome ainda precisa de pesquisa no INPI.
+- O nome foi escolhido, mas ainda precisa de pesquisa no INPI.
 - O SCOFF depende de autorização dos autores (ver [seguranca-clinica.md](seguranca-clinica.md)).
 - A triagem pode ser enquadrada como software médico (ver [roadmap.md](roadmap.md), antes da Fase 3).

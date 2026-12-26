@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome provisório: **Dia da Caneta**.
+PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome: **Dia da Caneta** (falta pesquisa no INPI).
 
-**Fase atual: 0 (documentos), aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
+**Fase atual: 1 (bootstrap) entregue, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
 
 ## Leia antes de mexer
 
@@ -43,21 +43,21 @@ Next.js 16 (App Router), React 19, TypeScript estrito, Tailwind CSS 4, Clerk 7, 
 
 Versões presas de propósito. Não atualize sem checar a compatibilidade:
 
-- **TypeScript 6.0** e **ESLint 9**: os plugins do `eslint-config-next` ainda não aceitam TypeScript 7 nem ESLint 10.
+- **TypeScript 6.0**: o `typescript-eslint`, usado pelo `eslint-config-next`, ainda não aceita TypeScript 7.
 - **Drizzle 0.45**: a 1.0 ainda é candidata, e a documentação oficial já mostra a sintaxe dela.
 
 Antes de usar API de Next.js, Clerk, Drizzle ou Neon, **confira a documentação oficial**. Já sabemos que:
 
 - `middleware.ts` virou `proxy.ts` no Next 16;
-- `createRouteMatcher()` do Clerk está descontinuado: proteja no recurso, com `requireUser()`;
+- `createRouteMatcher()` do Clerk está descontinuado: proteja no recurso, com `auth.protect()`;
 - migrations usam a conexão direta do Neon; o app usa a conexão com pool.
 
-## Comandos (a partir da Fase 1)
+## Comandos
 
 ```bash
 pnpm install
 pnpm dev          # desenvolvimento
-pnpm lint
+pnpm lint         # ESLint e Prettier; pnpm format corrige a formatação
 pnpm typecheck
 pnpm test
 pnpm build        # build de produção
@@ -76,10 +76,14 @@ src/config/     nome do app e constantes
 src/content/    conteúdo clínico versionado, com schema Zod
 src/lib/        funções puras (datas, Modo ED)
 src/server/     sessão, banco e consultas; única porta para o Drizzle
+src/proxy.ts    prepara a sessão do Clerk; não protege rota nenhuma
 drizzle/        migrations geradas; não edite as já aplicadas
 public/sw.js    service worker próprio, com lista do que pode ser guardado
 ```
 
+- Página ou ação privada começa com `await auth.protect()` (o lint cobra) e lê a pessoa com `requireCurrentUser()`.
+- Rota privada nova entra no `matcher` de `src/proxy.ts`. Se faltar, ela falha fechada.
+- Links para `/emergencia` usam `<a>`, não `<Link>`: só assim abrem offline.
 - Entradas do cliente passam por Zod no servidor.
 - Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
 - Regras de negócio são funções puras, testáveis sem banco nem navegador.
