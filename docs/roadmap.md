@@ -46,4 +46,5 @@ Exportação e exclusão (item 9 do MVP), lembretes por notificação, lote e va
 - [ ] Política de privacidade e termos revisados por advogado
 - [ ] Exportação e exclusão funcionando
 - [ ] Contratos de tratamento de dados assinados com Clerk, Neon e hospedagem
+- [ ] Banco sempre ligado: plano pago do Neon com "scale to zero" desligado, e hospedagem também em São Paulo
 - [ ] Nome pesquisado no INPI

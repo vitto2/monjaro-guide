@@ -26,7 +26,7 @@ PWA em português para adultos em tratamento com tirzepatida. Registra o dia a d
 
 3. **Clerk:** crie um aplicativo com login **somente por e-mail** e copie as duas chaves para o `.env.local`.
 
-4. **Neon:** crie um projeto na região **AWS South America (São Paulo)** e copie os dois endereços de conexão. Troque `sslmode=require` por `sslmode=verify-full`.
+4. **Neon:** crie um projeto na região **AWS South America (São Paulo)** e copie os dois endereços de conexão: com "Connection pooling" ligado para `DATABASE_URL` e desligado para `DATABASE_URL_UNPOOLED`. Troque `sslmode=require` por `sslmode=verify-full`.
 
 5. Crie as tabelas e abra o app:
 
