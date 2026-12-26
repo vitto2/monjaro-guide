@@ -30,11 +30,11 @@ Itens 5 a 8 do MVP.
 - **parecer regulatório:** a triagem pode fazer do app um software como dispositivo médico ([RDC 657/2022](https://antigo.anvisa.gov.br/documents/10181/5141677/RDC_657_2022_COMP.pdf/d2da154d-bd76-40ba-87ee-3d9baadb5dd3)), o que exigiria regularização. Um [guia jurídico](https://www.machadomeyer.com.br/images/ebooks/Regulacao_saude_Digital_2026.pdf) cita triagem de sintomas como exemplo. A Anvisa publicou novas [perguntas e respostas](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-nova-versao-de-perguntas-e-respostas-sobre-software-como-dispositivo-medico) em dezembro de 2026. A resposta pode mudar o escopo;
 - regras de triagem e textos de emergência aprovados por profissional de saúde.
 
-## Fase 4: dados da pessoa, lembretes e estoque
+## Fase 4: lembretes e estoque
 
-Exportação e exclusão (item 9 do MVP), lembretes por notificação, lote e validade. No iPhone, notificação exige o app instalado na tela de início e iOS 16.4 ou superior.
+Lembretes por notificação, lote e validade. No iPhone, notificação exige o app instalado na tela de início e iOS 16.4 ou superior.
 
-**Atenção:** exportação e exclusão precisam existir antes de abrir o app ao público. Se o lançamento for antes da Fase 4, esse item sobe de fase.
+**Já entregue:** exportação e exclusão (item 9 do MVP) foram antecipadas na revisão de LGPD, porque o app já guarda dados de saúde.
 
 ## Fase 5: WhatsApp e painel para profissionais
 
@@ -45,7 +45,8 @@ Exportação e exclusão (item 9 do MVP), lembretes por notificação, lote e va
 - [ ] Pendências da Fase 2 resolvidas
 - [ ] Conteúdo clínico com status "revisado"
 - [ ] Política de privacidade e termos revisados por advogado
-- [ ] Exportação e exclusão funcionando
+- [x] Exportação e exclusão funcionando (falta testar com a conta real)
+- [ ] Dados de quem oferece o app preenchidos em `src/config/operator.ts` (`docs/juridico.md`)
 - [ ] Contratos de tratamento de dados assinados com Clerk, Neon e hospedagem
 - [ ] Banco sempre ligado: plano pago do Neon com "scale to zero" desligado, e hospedagem também em São Paulo
 - [ ] Listas de `docs/seguranca.md` concluídas, incluindo teste de invasão

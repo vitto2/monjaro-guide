@@ -19,11 +19,13 @@ Saber que alguém usa este app já sugere uma informação de saúde. Por isso, 
 
 **Não coletamos:** CPF, documentos, endereço, data de nascimento, peso, localização, contatos, fotos nem as respostas individuais do rastreio.
 
+A versão pública desta tabela está em `src/content/legal/data-inventory.ts`. Um teste falha se uma coluna do banco não estiver descrita nela.
+
 ## Consentimento
 
 - Específico, destacado, separado dos termos e desmarcado por padrão.
 - Guardamos a versão do texto e a data. Texto novo pede novo consentimento.
-- Revogar é tão fácil quanto aceitar. Ao revogar, o app para de registrar e de mostrar os dados. Exportar e excluir chegam na Fase 4, e o texto do consentimento avisa isso.
+- Revogar é tão fácil quanto aceitar. Ao revogar, o app para de registrar e de mostrar os dados. Os registros ficam guardados, sem uso, até a pessoa excluir em Meus dados, que funciona mesmo sem autorização.
 - O texto fica em `src/content/legal/consent.ts`, em rascunho. O servidor confere o consentimento na mesma transação de cada leitura ou gravação.
 - Recusar o rastreio de transtorno alimentar não impede o uso.
 
@@ -35,13 +37,13 @@ Saber que alguém usa este app já sugere uma informação de saúde. Por isso, 
 
 ## Direitos do titular (art. 18)
 
-| Direito | Como atendemos | Fase |
+| Direito | Como atendemos | Situação |
 |---|---|---|
-| Acesso e portabilidade | Exportação em formato aberto (JSON e CSV) | 4 |
-| Correção | Editar os próprios registros | 2 e 3 |
-| Exclusão | Botão em "Meus dados" | 4 |
-| Revogação do consentimento | Botão em "Meus dados" | 2 |
-| Informação sobre compartilhamento | Lista de subprocessadores na política | 1 (rascunho) |
+| Acesso e portabilidade | Meus dados: arquivo em formato aberto (JSON) com todas as tabelas e os dados do Clerk | Pronto |
+| Correção | Editar os próprios registros; troca de e-mail por contato | Pronto |
+| Exclusão | Meus dados: só os registros de saúde, ou a conta inteira no banco e no Clerk | Pronto |
+| Revogação do consentimento | Botão em Conta | Pronto |
+| Informação sobre compartilhamento | Lista na política de privacidade | Rascunho |
 
 ## Subprocessadores
 
@@ -59,6 +61,7 @@ Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e 
 - O terminal de desenvolvimento do Next mostraria os campos enviados: isso está desligado em `next.config.ts`.
 - Dados de saúde não vão para logs, URLs, mensagens de erro, analytics ou metadados do Clerk.
 - O service worker guarda só o shell e a página de emergência.
+- Exportar e excluir exigem login confirmado nos últimos 10 minutos.
 - Respostas com dados pessoais usam `Cache-Control: no-store`.
 - Desenvolvimento e testes usam somente dados fictícios.
 - Lista completa e plano de resposta a incidentes em `docs/seguranca.md`.
@@ -68,5 +71,5 @@ Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e 
 1. Bases legais da tabela acima.
 2. Mecanismo de transferência internacional para o Clerk.
 3. Relatório de impacto à proteção de dados (RIPD).
-4. Encarregado de dados e canal de contato.
+4. Encarregado de dados e canal de contato. O que preencher está em `docs/juridico.md`.
 5. Plano e prazos de comunicação em caso de incidente.

@@ -12,6 +12,7 @@ Como protegemos os dados, o que falta e o que fazer se algo der errado. Referên
 | A04 Criptografia | Conexão com o banco sempre verificada (`verify-full`), mesmo que o endereço peça menos | `src/server/db/connection.ts` |
 | A05 Injeção | Consultas parametrizadas do Drizzle, Zod nas entradas, CSP contra script injetado | `src/server/`, `src/proxy.ts` |
 | A07 Login | Clerk: senha nunca passa pelo app; bloqueio por tentativas e proteção contra robôs ligados por padrão | painel do Clerk |
+| A07 Sessão roubada | Baixar ou excluir dados pede login confirmado nos últimos 10 minutos, conferido no servidor | `src/app/(account)/painel/meus-dados/actions.ts` |
 | A08 Integridade | Migrations versionadas, CodeQL a cada envio | `drizzle/`, `.github/workflows/security.yml` |
 | A09 e A10 Logs e erros | Erro de banco perde os valores antes de ir para o log; a tela nunca mostra o erro | `src/server/db/safe-error.ts` |
 
@@ -44,7 +45,6 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 - [ ] Limite de requisições na hospedagem e nas ações que gravam dados
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade
 - [ ] Alertas de erro e de acesso fora do normal, sem dado de saúde
-- [ ] Reautenticação para exportar e excluir dados (Fase 4)
 - [ ] Contato de segurança em `/.well-known/security.txt`
 - [ ] Teste de invasão independente
 

@@ -2,7 +2,7 @@
 
 PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome: **Dia da Caneta** (falta pesquisa no INPI).
 
-**Fase atual: 2 (tratamento e aplicações) entregue sem o rastreio SCOFF, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
+**Fase atual: 2 (tratamento e aplicações) entregue sem o rastreio SCOFF, com exportação e exclusão antecipadas, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
 
 ## Leia antes de mexer
 
@@ -11,6 +11,7 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 | Escopo e critérios de aceite | `docs/PRD.md` |
 | Texto clínico, triagem, Modo ED | `docs/seguranca-clinica.md` |
 | Dados pessoais e consentimento | `docs/lgpd.md` |
+| Termos, identificação, pagamentos, cookies | `docs/juridico.md` |
 | Proteções, tabela nova, incidentes | `docs/seguranca.md` |
 | Tabelas e relações | `docs/modelo-de-dados.md` |
 | Cores, tipografia, componentes, voz | `docs/design-system.md` |
@@ -74,8 +75,8 @@ pnpm db:seed      # dados fictícios, só em desenvolvimento
 ```text
 src/app/        rotas; públicas fora do ClerkProvider
 src/components/ componentes de interface
-src/config/     nome do app e constantes
-src/content/    conteúdo clínico e consentimento, versionados
+src/config/     nome do app, constantes e dados de quem oferece o app
+src/content/    conteúdo clínico, consentimento e textos jurídicos, versionados
 src/lib/        funções puras (datas, prazos da bula, validação, Modo ED)
 src/server/     sessão, banco e consultas; única porta para o Drizzle
 src/proxy.ts    prepara a sessão do Clerk; não protege rota nenhuma
@@ -90,6 +91,8 @@ public/sw.js    service worker próprio, com lista do que pode ser guardado
 - Links para `/emergencia` usam `<a>`, não `<Link>`: só assim abrem offline.
 - Entradas do cliente passam por Zod no servidor: `parseForm()` nas ações, `ActionForm` nas telas.
 - Mudou o texto do consentimento, mudou a versão: todo mundo autoriza de novo (um teste cobra).
+- Coluna nova, cookie novo ou empresa nova entram em `src/content/legal/` na mesma mudança (testes cobram os dois primeiros).
+- Faltou um dado de quem oferece o app? Fica `[PREENCHER]` em `src/config/operator.ts`. Nunca invente.
 - Texto da bula é citação literal em `src/content/clinical/`. Confira palavra por palavra com o PDF.
 - Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
 - Regras de negócio são funções puras, testáveis sem banco nem navegador.
