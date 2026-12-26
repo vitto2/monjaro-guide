@@ -1,3 +1,4 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 import { publicPolicy } from "./src/lib/content-security-policy";
 
@@ -17,7 +18,15 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
+// "next dev" refuses its scripts to any address but localhost, which leaves the sign-in form blank on a phone.
+// This allows only the addresses of the computer running it. "next start" ignores this option.
+const ownAddresses = Object.values(networkInterfaces())
+  .flatMap((addresses) => addresses ?? [])
+  .filter((address) => address.family === "IPv4" && !address.internal)
+  .map((address) => address.address);
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ownAddresses,
   poweredByHeader: false,
   // CLAUDE.md already guides coding agents; do not let "next dev" write its own AGENTS.md.
   agentRules: false,

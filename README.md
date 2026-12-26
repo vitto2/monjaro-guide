@@ -37,6 +37,8 @@ PWA em português para adultos em tratamento com tirzepatida. Registra o dia a d
 
    Acesse <http://localhost:3000>.
 
+   Para abrir no celular, na mesma rede Wi-Fi, use o endereço `Network` que o `pnpm dev` mostra. Se o endereço do computador mudar, reinicie o `pnpm dev`.
+
 Sem as chaves, as páginas públicas funcionam (início, emergência, privacidade e termos), mas entrar e o painel não.
 
 ## Variáveis de ambiente
