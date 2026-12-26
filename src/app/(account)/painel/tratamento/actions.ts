@@ -5,8 +5,15 @@ import { redirect } from "next/navigation";
 import { ROUTES } from "@/config/app";
 import { formatDate } from "@/lib/dates";
 import { formError, parseForm, type FormState } from "@/lib/form-state";
-import { doseSchema, newTreatmentSchema, recordIdSchema, treatmentSchema } from "@/lib/records";
+import {
+  doseSchema,
+  newTreatmentSchema,
+  recordIdSchema,
+  TOO_MANY,
+  treatmentSchema,
+} from "@/lib/records";
 import { withHealthConsent, withTreatment } from "@/server/auth/health-access";
+import { hasReachedLimit } from "@/server/records/limits";
 import { createTreatment, deleteDose, saveDose, updateTreatment } from "@/server/records/treatment";
 
 const SAVED = `${ROUTES.treatment}?salvo=1`;
@@ -37,15 +44,14 @@ export async function addDose(_previous: FormState, formData: FormData): Promise
   await auth.protect();
   const { data, error } = parseForm(doseSchema, formData);
   if (error) return error;
-  const startedOn = await withTreatment(async (tx, userId, treatment) => {
-    if (data.doseStartedOn < treatment.startedOn) return treatment.startedOn;
+  const doseStartedOn = await withTreatment(async (tx, userId, treatment) => {
+    if (data.doseStartedOn < treatment.startedOn)
+      return `O tratamento começou em ${formatDate(treatment.startedOn)}. Escolha essa data ou uma posterior.`;
+    if (await hasReachedLimit(tx, userId, "doses")) return TOO_MANY;
     await saveDose(tx, userId, treatment.id, data);
     return null;
   });
-  if (startedOn) {
-    const doseStartedOn = `O tratamento começou em ${formatDate(startedOn)}. Escolha essa data ou uma posterior.`;
-    return formError(formData, { doseStartedOn });
-  }
+  if (doseStartedOn) return formError(formData, { doseStartedOn });
   redirect(SAVED);
 }
 

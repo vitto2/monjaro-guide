@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LEAFLET_MAX_DOSE_MG } from "@/content/clinical/rules";
 import { parseLocalDateTime, toLocalDate } from "./dates";
 
 /* Labels and validation of what people type. Limits catch typing mistakes, not clinical ones. */
@@ -39,7 +40,11 @@ const dose = z
   .min(1, "Escreva a dose da sua receita.")
   .regex(/^\d{1,2}([.,]\d)?$/, "Escreva só o número, como 2,5.")
   .transform((value) => Number(value.replace(",", ".")))
-  .refine((value) => value > 0, "A dose precisa ser maior que zero.");
+  .refine((value) => value > 0, "A dose precisa ser maior que zero.")
+  .refine(
+    (value) => value <= LEAFLET_MAX_DOSE_MG,
+    `A maior dose da bula é ${LEAFLET_MAX_DOSE_MG} mg. Confira o número na sua receita.`,
+  );
 
 const pastDate = z.iso
   .date("Escolha uma data.")
@@ -93,6 +98,8 @@ export const onboardingSchema = z.object({
   consent: z.literal("on", "Sem essa autorização, o app não pode guardar registros."),
   edMode: z.literal("on").optional(),
 });
+
+export const TOO_MANY = "São muitos registros em pouco tempo. Espere uma hora e tente de novo.";
 
 export const recordIdSchema = z.uuid();
 

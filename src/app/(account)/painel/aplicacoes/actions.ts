@@ -5,9 +5,10 @@ import { redirect } from "next/navigation";
 import { ROUTES } from "@/config/app";
 import { formatDate, toLocalDate } from "@/lib/dates";
 import { formError, parseForm, type FormState } from "@/lib/form-state";
-import { injectionSchema, recordIdSchema, type InjectionInput } from "@/lib/records";
+import { injectionSchema, recordIdSchema, TOO_MANY, type InjectionInput } from "@/lib/records";
 import { withHealthConsent, withTreatment } from "@/server/auth/health-access";
 import { createInjection, deleteInjection, updateInjection } from "@/server/records/injections";
+import { hasReachedLimit } from "@/server/records/limits";
 import type { Treatment } from "@/server/records/treatment";
 
 const DUPLICATE = "Já existe uma aplicação nesse mesmo horário.";
@@ -24,6 +25,7 @@ export async function addInjection(_previous: FormState, formData: FormData): Pr
   const injectedAt = await withTreatment(async (tx, userId, treatment) => {
     const problem = beforeStart(data, treatment);
     if (problem) return problem;
+    if (await hasReachedLimit(tx, userId, "injections")) return TOO_MANY;
     return (await createInjection(tx, userId, treatment.id, data)) ? null : DUPLICATE;
   });
   if (injectedAt) return formError(formData, { injectedAt });

@@ -38,7 +38,7 @@ describe("injection form", () => {
     );
   });
 
-  it.each(["", "0", "-1", "abc", "2,55", "250"])("refuses the dose %s", (doseMg) => {
+  it.each(["", "0", "-1", "abc", "2,55", "250", "25", "15,5"])("refuses the dose %s", (doseMg) => {
     expect(injectionErrors({ doseMg })).toHaveProperty("doseMg");
   });
 

@@ -27,6 +27,12 @@ const QUOTES = {
   },
 } as const;
 
+/**
+ * "A dose máxima de [...] é 15 mg uma vez por semana", section 6 of both leaflets. Draft, like
+ * the quotes. Only used to catch a typing mistake such as 25 for 2,5.
+ */
+export const LEAFLET_MAX_DOSE_MG = 15;
+
 const SITE_QUOTES = {
   vial: "por via subcutânea no abdome, coxa ou outra pessoa deve administrar na parte de trás do braço. Alterne o local de injeção de cada dose.",
   pen: "por via subcutânea no abdome, coxa ou outra pessoa deve administrar na parte superior do braço. Alterne o local de injeção de cada dose.",
