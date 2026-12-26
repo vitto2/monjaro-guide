@@ -1,6 +1,7 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { ROUTES } from "./config/app";
+import { authorizedParties } from "./lib/app-origin";
 import { accountPolicy, clerkHostFromKey } from "./lib/content-security-policy";
 
 /*
@@ -28,8 +29,17 @@ export default clerkMiddleware(
     response.headers.set("Content-Security-Policy", policy);
     return response;
   },
-  // Without these, signed-out visitors go to a sign-in page on Clerk's own site.
-  { signInUrl: ROUTES.signIn, signUpUrl: ROUTES.signUp },
+  // Read on each visit to an account page. If it ran when this file loads, a missing APP_URL would
+  // take the whole site down, and /emergencia must always open.
+  () => ({
+    // Without these, signed-out visitors go to a sign-in page on Clerk's own site.
+    signInUrl: ROUTES.signIn,
+    signUpUrl: ROUTES.signUp,
+    authorizedParties: authorizedParties({
+      appUrl: process.env.APP_URL,
+      publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+    }),
+  }),
 );
 
 export const config = {

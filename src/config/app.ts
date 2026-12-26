@@ -5,6 +5,9 @@ export const APP = {
     "Acompanhe as aplicações, os sintomas e a rotina do seu tratamento semanal e leve um resumo para a consulta.",
 } as const;
 
+/** Private report on GitHub: only who runs the repository reads it. */
+export const SECURITY_CONTACT = "https://github.com/vitto2/monjaro-guide/security/advisories/new";
+
 export const ROUTES = {
   home: "/",
   emergency: "/emergencia",

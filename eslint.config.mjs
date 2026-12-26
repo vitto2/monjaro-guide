@@ -21,6 +21,9 @@ export default defineConfig([
             "src/app/(public)/**",
             "src/app/(account)/entrar/**",
             "src/app/(account)/cadastro/**",
+            "src/app/.well-known/**",
+            // Checks Clerk's signature instead of a session.
+            "src/app/api/webhooks/clerk/**",
           ],
         },
       ],

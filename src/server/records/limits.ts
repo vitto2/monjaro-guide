@@ -1,6 +1,7 @@
 import { and, eq, gte } from "drizzle-orm";
 import { consents, injections, treatmentDoses } from "../db/schema";
 import type { Database } from "../db/users";
+import { reportSecurityEvent } from "../security-log";
 
 /** Enough to type years of history in one sitting, and far below what a script would send. */
 export const HOURLY_LIMIT = 120;
@@ -19,5 +20,8 @@ const CREATED = {
 export async function hasReachedLimit(db: Database, userId: string, kind: keyof typeof CREATED) {
   const { table, at } = CREATED[kind];
   const lastHour = new Date(Date.now() - HOUR_MS);
-  return (await db.$count(table, and(eq(table.userId, userId), gte(at, lastHour)))) >= HOURLY_LIMIT;
+  const count = await db.$count(table, and(eq(table.userId, userId), gte(at, lastHour)));
+  if (count < HOURLY_LIMIT) return false;
+  reportSecurityEvent("hourly_limit_reached");
+  return true;
 }

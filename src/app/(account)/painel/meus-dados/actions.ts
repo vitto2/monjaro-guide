@@ -3,6 +3,7 @@
 import { auth, reverificationError } from "@clerk/nextjs/server";
 import { withCurrentUser } from "@/server/auth/current-user";
 import { deleteSignInAccount, getSignInData } from "@/server/auth/sign-in-account";
+import { reportSecurityEvent } from "@/server/security-log";
 import { eraseAccount, eraseHealthData, exportPersonalData } from "@/server/records/personal-data";
 
 /*
@@ -35,6 +36,7 @@ export async function deleteMyAccount() {
   try {
     await deleteSignInAccount();
   } catch {
+    reportSecurityEvent("sign_in_not_closed");
     return { closed: false };
   }
   return { closed: true };
