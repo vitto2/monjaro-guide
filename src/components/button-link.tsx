@@ -1,0 +1,27 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+const VARIANTS = {
+  primary: "bg-primary text-surface hover:bg-primary-hover active:bg-primary-hover",
+  secondary:
+    "border border-control bg-surface text-primary hover:bg-primary-soft active:bg-primary-soft",
+} as const;
+
+export const buttonClass = (variant: keyof typeof VARIANTS) =>
+  `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-center font-semibold transition-colors duration-150 cursor-pointer ${VARIANTS[variant]}`;
+
+export function ButtonLink({
+  href,
+  variant = "primary",
+  children,
+}: {
+  href: string;
+  variant?: keyof typeof VARIANTS;
+  children: ReactNode;
+}) {
+  return (
+    <Link href={href} prefetch={false} className={buttonClass(variant)}>
+      {children}
+    </Link>
+  );
+}
