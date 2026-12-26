@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
+import { withVerifiedTls } from "../src/server/db/connection";
 import { explainDatabaseError, findAddressProblem } from "./database-help";
 
 /*
@@ -16,7 +17,11 @@ async function main() {
   const problem = findAddressProblem(url);
   if (problem) throw new Error(problem);
 
-  const pool = new Pool({ connectionString: url, max: 1, connectionTimeoutMillis: 15_000 });
+  const pool = new Pool({
+    connectionString: withVerifiedTls(url ?? ""),
+    max: 1,
+    connectionTimeoutMillis: 15_000,
+  });
   try {
     const db = drizzle(pool);
     await migrate(db, { migrationsFolder: "./drizzle" });
