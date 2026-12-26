@@ -1,9 +1,8 @@
 import "server-only";
 import { auth } from "@clerk/nextjs/server";
 import { cache } from "react";
-import { asUser } from "../db/as-user";
+import { asSignIn, asUser } from "../db/as-user";
 import { getDb } from "../db/client";
-import { withSafeErrors } from "../db/safe-error";
 import { ensureUser, type Database } from "../db/users";
 
 /**
@@ -12,7 +11,7 @@ import { ensureUser, type Database } from "../db/users";
  */
 export const requireCurrentUser = cache(async () => {
   const { userId } = await auth.protect();
-  return withSafeErrors(() => ensureUser(getDb(), userId));
+  return asSignIn(getDb(), userId, (tx) => ensureUser(tx, userId));
 });
 
 /**

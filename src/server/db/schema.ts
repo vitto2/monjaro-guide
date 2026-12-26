@@ -41,6 +41,17 @@ const ownRows = (table: string, owner: AnyPgColumn) => {
   });
 };
 
+/** Lets a person find or create their account before its id is known. Empty outside asSignIn(). */
+const ownSignIn = (clerkUserId: AnyPgColumn) => {
+  const isOwner = sql`${clerkUserId} = (select nullif(current_setting('app.clerk_user_id', true), ''))`;
+  return pgPolicy("users_own_sign_in", {
+    for: "all",
+    to: appUser,
+    using: isOwner,
+    withCheck: isOwner,
+  });
+};
+
 export const consentPurpose = pgEnum("consent_purpose", ["health_data"]);
 export const screeningOutcome = pgEnum("screening_outcome", ["negative", "positive", "declined"]);
 export const medication = pgEnum("medication", ["tirzepatide"]);
@@ -74,7 +85,7 @@ export const users = pgTable(
     adultConfirmedAt: timestamp("adult_confirmed_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
-  (t) => [ownRows("users", t.id)],
+  (t) => [ownRows("users", t.id), ownSignIn(t.clerkUserId)],
 );
 
 const ownerId = () =>
