@@ -14,6 +14,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // CLAUDE.md already guides coding agents; do not let "next dev" write its own AGENTS.md.
+  agentRules: false,
   // Clerk reports usage from development by default; no third party gets usage data from this app.
   env: { NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED: "1" },
   async headers() {

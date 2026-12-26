@@ -46,7 +46,7 @@ Versões presas de propósito. Não atualize sem checar a compatibilidade:
 - **TypeScript 6.0**: o `typescript-eslint`, usado pelo `eslint-config-next`, ainda não aceita TypeScript 7.
 - **Drizzle 0.45**: a 1.0 ainda é candidata, e a documentação oficial já mostra a sintaxe dela.
 
-Antes de usar API de Next.js, Clerk, Drizzle ou Neon, **confira a documentação oficial**. Já sabemos que:
+Antes de usar API de Next.js, Clerk, Drizzle ou Neon, **confira a documentação oficial**. A do Next instalado está em `node_modules/next/dist/docs/`. Já sabemos que:
 
 - `middleware.ts` virou `proxy.ts` no Next 16;
 - `createRouteMatcher()` do Clerk está descontinuado: proteja no recurso, com `auth.protect()`;
