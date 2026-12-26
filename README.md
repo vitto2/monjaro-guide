@@ -32,8 +32,11 @@ PWA em português para adultos em tratamento com tirzepatida. Registra o dia a d
 
    ```bash
    pnpm db:migrate
+   pnpm db:app-user
    pnpm dev
    ```
+
+   O `db:app-user` cria no banco um usuário que não apaga nem altera tabelas e o coloca na `DATABASE_URL`. Ele explica o que vai fazer e só continua se você digitar `sim`.
 
    Acesse <http://localhost:3000>.
 
@@ -47,6 +50,8 @@ Sem as chaves, as páginas públicas funcionam (início, emergência, privacidad
 | ----------------------------------- | -------------------------------------------------------------- |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Identifica o app no Clerk. Pode aparecer no navegador          |
 | `CLERK_SECRET_KEY`                  | Chave secreta do Clerk. Só no servidor                         |
+| `CLERK_WEBHOOK_SIGNING_SECRET`      | Confere os avisos do Clerk. Só no app publicado                |
+| `APP_URL`                           | Endereço final do app. Obrigatória com chaves de produção      |
 | `DATABASE_URL`                      | Banco pela conexão com pool. Usada pelo app                    |
 | `DATABASE_URL_UNPOOLED`             | Banco pela conexão direta. Usada por migrations e pelo seed    |
 | `ALLOW_FICTIONAL_SEED`              | Permite gravar dados fictícios. Só em banco de desenvolvimento |
@@ -65,6 +70,7 @@ Sem as chaves, as páginas públicas funcionam (início, emergência, privacidad
 | `pnpm test`        | Roda os testes. Usa um banco em memória, sem precisar do Neon    |
 | `pnpm db:generate` | Cria uma migration depois de mudar `src/server/db/schema.ts`     |
 | `pnpm db:migrate`  | Aplica as migrations no banco                                    |
+| `pnpm db:app-user` | Cria o usuário restrito do banco ou troca a senha dele           |
 | `pnpm db:seed`     | Grava uma pessoa fictícia. Apaga e recria essa pessoa a cada vez |
 
 ## Testar como app instalado e offline

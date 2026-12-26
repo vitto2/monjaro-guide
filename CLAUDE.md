@@ -67,6 +67,7 @@ pnpm build        # build de produção
 pnpm start
 pnpm db:generate  # cria migration a partir do schema
 pnpm db:migrate   # aplica migrations
+pnpm db:app-user  # cria o usuário restrito do banco e troca a DATABASE_URL
 pnpm db:seed      # dados fictícios, só em desenvolvimento
 ```
 
