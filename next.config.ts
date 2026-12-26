@@ -1,15 +1,20 @@
 import type { NextConfig } from "next";
+import { publicPolicy } from "./src/lib/content-security-policy";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  // Using this app already suggests a health condition: other sites do not learn where a visit came from.
+  { key: "Referrer-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   {
-    key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+    key: "Permissions-Policy",
+    value:
+      "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), microphone=(), midi=(), payment=(), usb=()",
   },
+  // Two years, as OWASP recommends. "preload" is hard to undo, so it waits for the final domain.
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
 const nextConfig: NextConfig = {
@@ -17,11 +22,23 @@ const nextConfig: NextConfig = {
   // CLAUDE.md already guides coding agents; do not let "next dev" write its own AGENTS.md.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // Turns off the image resizing endpoint: the app does not use it and it is a target for overload attacks.
+  images: { unoptimized: true },
   // Clerk reports usage from development by default; no third party gets usage data from this app.
   env: { NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED: "1" },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      {
+        // src/proxy.ts sets a stricter policy on the account pages.
+        source: "/((?!(?:entrar|cadastro|painel|api|__clerk)(?:/|$)).*)",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: publicPolicy({ isDevelopment: process.env.NODE_ENV === "development" }),
+          },
+        ],
+      },
       {
         source: "/sw.js",
         headers: [

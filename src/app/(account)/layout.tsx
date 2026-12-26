@@ -10,6 +10,8 @@ export const dynamic = "force-dynamic";
 export default function AccountLayout({ children }: { children: ReactNode }) {
   return (
     <ClerkProvider
+      // Lets Clerk read the nonce that src/proxy.ts creates for each visit.
+      dynamic
       localization={ptBR}
       telemetry={false}
       signInUrl={ROUTES.signIn}

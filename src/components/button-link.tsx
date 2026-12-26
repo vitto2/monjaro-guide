@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 const VARIANTS = {
@@ -10,6 +9,10 @@ const VARIANTS = {
 export const buttonClass = (variant: keyof typeof VARIANTS) =>
   `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-center font-semibold transition-colors duration-150 cursor-pointer ${VARIANTS[variant]}`;
 
+/**
+ * A plain anchor on purpose. Moving from a public page to an account page needs a full page
+ * load, because each group has its own security policy and the public one blocks Clerk.
+ */
 export function ButtonLink({
   href,
   variant = "primary",
@@ -20,8 +23,8 @@ export function ButtonLink({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} prefetch={false} className={buttonClass(variant)}>
+    <a href={href} className={buttonClass(variant)}>
       {children}
-    </Link>
+    </a>
   );
 }
