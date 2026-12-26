@@ -15,6 +15,7 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
   type AnyPgColumn,
 } from "drizzle-orm/pg-core";
@@ -105,6 +106,10 @@ export const consents = pgTable(
   (t) => [
     ownRows("consents", t.userId),
     index("consents_user_idx").on(t.userId),
+    // Sending the form twice cannot create two active consents.
+    uniqueIndex("consents_one_active")
+      .on(t.userId, t.purpose)
+      .where(sql`${t.revokedAt} is null`),
     check(
       "consents_revoked_after_granted",
       sql`${t.revokedAt} is null or ${t.revokedAt} >= ${t.grantedAt}`,
@@ -140,6 +145,9 @@ export const treatments = pgTable(
   (t) => [
     ownRows("treatments", t.userId),
     index("treatments_user_idx").on(t.userId),
+    uniqueIndex("treatments_one_active")
+      .on(t.userId)
+      .where(sql`${t.endedOn} is null`),
     // Target of the composite foreign keys below.
     unique("treatments_id_user_unique").on(t.id, t.userId),
     check(
@@ -163,6 +171,8 @@ export const treatmentDoses = pgTable(
   (t) => [
     ownRows("treatment_doses", t.userId),
     index("treatment_doses_user_idx").on(t.userId),
+    // Informing a dose again for the same day corrects it.
+    unique("treatment_doses_one_per_day").on(t.treatmentId, t.startedOn),
     // The pair stops one person's row from pointing at another person's treatment.
     foreignKey({
       name: "treatment_doses_treatment_owner_fk",
@@ -187,7 +197,8 @@ export const injections = pgTable(
   },
   (t) => [
     ownRows("injections", t.userId),
-    index("injections_user_injected_idx").on(t.userId, t.injectedAt),
+    // Also stops a double tap from recording the same injection twice.
+    unique("injections_user_injected_unique").on(t.userId, t.injectedAt),
     foreignKey({
       name: "injections_treatment_owner_fk",
       columns: [t.treatmentId, t.userId],

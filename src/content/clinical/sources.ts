@@ -13,6 +13,14 @@ export const LEAFLET_VIAL_2026: ClinicalSource = {
   accessedOn: "2026-12-26",
 };
 
+export const LEAFLET_PEN_2025: ClinicalSource = {
+  id: "C-25",
+  title: "Bula do paciente, Mounjaro (tirzepatida), caneta de uso único",
+  url: "https://bula-anvisa.s3.sa-east-1.amazonaws.com/112600202_paciente.pdf",
+  documentDate: null,
+  accessedOn: "2026-12-26",
+};
+
 export const SAMU_PAGE: ClinicalSource = {
   id: "SAMU",
   title: "SAMU 192, Ministério da Saúde",

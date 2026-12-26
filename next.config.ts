@@ -28,6 +28,8 @@ const ownAddresses = Object.values(networkInterfaces())
 const nextConfig: NextConfig = {
   allowedDevOrigins: ownAddresses,
   poweredByHeader: false,
+  // "next dev" prints the arguments of every form sent, and here they are health data.
+  logging: { serverFunctions: false },
   // CLAUDE.md already guides coding agents; do not let "next dev" write its own AGENTS.md.
   agentRules: false,
   experimental: { agentUpgrade: false },

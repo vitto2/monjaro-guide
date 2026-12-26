@@ -13,4 +13,10 @@ export const ROUTES = {
   signIn: "/entrar",
   signUp: "/cadastro",
   dashboard: "/painel",
+  onboarding: "/painel/comecar",
+  treatment: "/painel/tratamento",
+  injections: "/painel/aplicacoes",
+  newInjection: "/painel/aplicacoes/nova",
+  guide: "/painel/guia",
+  account: "/painel/conta",
 } as const;
