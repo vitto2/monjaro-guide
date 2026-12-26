@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP, ROUTES } from "@/config/app";
 import { EmergencyLink } from "./emergency-link";
-import { SunShape } from "./illustrations";
+import { BrandMark } from "./illustrations";
 
 const FOOTER_LINKS = [
   { href: ROUTES.privacy, label: "Privacidade" },
@@ -15,17 +15,17 @@ export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactN
     <div className="group/shell flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] max-md:has-data-bottom-bar:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
       <a
         href="#conteudo"
-        className="sr-only z-10 rounded-lg bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-full"
+        className="sr-only z-10 rounded-lg bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-[5] bg-background pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-[5] bg-surface pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-2 px-4 py-2 group-has-data-wide/shell:max-w-5xl md:px-6">
           <Link
             href={ROUTES.home}
-            className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-bold text-primary"
+            className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-semibold text-foreground"
           >
-            <SunShape fill="var(--color-day-0)" className="size-7" />
+            <BrandMark className="size-6" />
             {APP.name}
           </Link>
           <EmergencyLink />
@@ -39,7 +39,7 @@ export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactN
       >
         {children}
       </main>
-      <footer className="mt-6 bg-panel">
+      <footer className="mt-6 border-t border-border bg-surface">
         <div className="mx-auto w-full max-w-2xl px-4 py-6 text-sm text-muted group-has-data-wide/shell:max-w-5xl md:px-6">
           <p>
             Este app não faz diagnóstico, não prescreve e não substitui o profissional que acompanha

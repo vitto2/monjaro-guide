@@ -125,7 +125,7 @@ export default async function GuidePage() {
         <section key={id} className="flex flex-col gap-5">
           <div className="flex items-center gap-4">
             <IconBadge icon={icon} />
-            <h2 className="text-section font-bold">{rules[id].title}</h2>
+            <h2 className="text-section font-semibold">{rules[id].title}</h2>
           </div>
           {dates}
           <LeafletRule rule={rules[id]} />

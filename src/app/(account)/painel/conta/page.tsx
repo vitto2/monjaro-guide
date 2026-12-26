@@ -40,7 +40,7 @@ export default async function AccountPage() {
         <div className="flex items-center gap-4">
           <IconBadge icon={EyeOff} />
           <div>
-            <h2 className="text-section font-bold">Modo ED</h2>
+            <h2 className="text-section font-semibold">Modo ED</h2>
             <p>
               Agora está <strong>{edMode ? "ligado" : "desligado"}</strong>.
             </p>
@@ -61,7 +61,7 @@ export default async function AccountPage() {
         <div className="flex items-center gap-4">
           <IconBadge icon={ShieldCheck} />
           <div>
-            <h2 className="text-section font-bold">Autorização para dados de saúde</h2>
+            <h2 className="text-section font-semibold">Autorização para dados de saúde</h2>
             {consent && <p>Dada em {formatDate(toLocalDate(consent.grantedAt))}.</p>}
           </div>
         </div>

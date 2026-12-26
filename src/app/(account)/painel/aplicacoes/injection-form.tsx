@@ -31,11 +31,15 @@ function FilledIn({
   return (
     <>
       {!open && (
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-3xl bg-panel p-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 card p-5">
           <dl className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
               <dt>
-                <CalendarClock aria-hidden="true" className="size-6 text-primary" />
+                <CalendarClock
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="size-6 text-primary"
+                />
                 <span className="sr-only">Data e hora</span>
               </dt>
               <dd className="font-semibold">
@@ -44,7 +48,7 @@ function FilledIn({
             </div>
             <div className="flex items-center gap-3">
               <dt>
-                <Syringe aria-hidden="true" className="size-6 text-primary" />
+                <Syringe strokeWidth={1.75} aria-hidden="true" className="size-6 text-primary" />
                 <span className="sr-only">Dose aplicada</span>
               </dt>
               <dd className="font-semibold">{doseMg} mg, a dose da receita</dd>
@@ -87,7 +91,7 @@ export function InjectionForm({
 }) {
   const options = SITES.map((site) => ({
     ...site,
-    picture: <SitePicture site={site.value} className="h-24" />,
+    picture: <SitePicture site={site.value} className="h-32" />,
     note: site.value === lastSite ? "Local da última vez" : undefined,
   }));
 

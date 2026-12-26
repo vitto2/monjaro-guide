@@ -22,9 +22,8 @@ describe("withNow", () => {
     expect(labels("2026-01-09T02:59:00Z", days)).toEqual(["today", "Agora", "tomorrow"]);
   });
 
-  it("knows the weekday of each point and marks only now", () => {
+  it("marks only now", () => {
     const entries = withNow(points, new Date("2026-01-03T15:00:00Z"), "x");
-    expect(entries.map(({ weekday }) => weekday)).toEqual([4, 6, 4]);
     expect(entries.map(({ isNow }) => isNow)).toEqual([false, true, false]);
   });
 });

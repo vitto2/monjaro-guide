@@ -41,17 +41,17 @@ export default async function TreatmentPage({ searchParams }: PageProps<"/painel
       <div className="flex flex-col gap-6">
         <PageHeader title="Seu tratamento" icon={ClipboardPenLine} />
         <SavedNotice show={(await searchParams).salvo === "1"} />
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col items-center gap-5 card px-5 py-8 text-center">
           {treatment.presentation === "pen" ? (
             <PenPicture className="w-60 max-w-full" />
           ) : (
             <VialPicture className="h-36" />
           )}
           <p>
-            <span className="block font-display text-5xl font-extrabold">
+            <span className="block font-display text-5xl font-medium tracking-tight">
               {formatDose(currentDose.doseMg)}
             </span>
-            <span className="text-muted">
+            <span className="mt-2 block text-muted">
               dose da receita, desde {formatDate(currentDose.startedOn)}
             </span>
           </p>
@@ -88,13 +88,13 @@ export default async function TreatmentPage({ searchParams }: PageProps<"/painel
       </div>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-section font-bold">Doses que você informou</h2>
-        <ul className="flex flex-col gap-3">
+        <h2 className="text-section font-semibold">Doses que você informou</h2>
+        <ul className="divide-y divide-border card">
           {doses.map((dose) => (
-            <li key={dose.id} className="rounded-3xl bg-panel px-5 py-3">
+            <li key={dose.id} className="px-5 py-3">
               <p className="py-1">
-                <span className="font-display text-lg font-bold">{formatDose(dose.doseMg)}</span>,
-                desde {formatDate(dose.startedOn)}
+                <span className="font-display font-semibold">{formatDose(dose.doseMg)}</span>, desde{" "}
+                {formatDate(dose.startedOn)}
               </p>
               {doses.length > 1 && (
                 <ConfirmAction
@@ -111,7 +111,7 @@ export default async function TreatmentPage({ searchParams }: PageProps<"/painel
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-section font-bold">A receita mudou?</h2>
+        <h2 className="text-section font-semibold">A receita mudou?</h2>
         <p className="max-w-[60ch] text-pretty">
           Registre aqui a dose que o profissional receitou. Para corrigir uma dose, informe a mesma
           data com o valor certo.

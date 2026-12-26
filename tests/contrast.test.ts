@@ -23,19 +23,18 @@ function contrast(one: string, other: string) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-const DAYS = Array.from({ length: 7 }, (_, day) => `day-${day}`);
-
 const TEXT: [text: string, background: string][] = [
-  ...["surface", "panel", "primary-soft", "emergency-soft", ...DAYS].map(
+  ...["background", "surface", "primary-soft", "emergency-soft", "accent", "accent-hover"].map(
     (background): [string, string] => ["foreground", background],
   ),
-  ...["surface", "panel", "primary-soft"].flatMap((background): [string, string][] => [
+  ...["background", "surface", "primary-soft"].flatMap((background): [string, string][] => [
     ["primary", background],
     ["muted", background],
   ]),
   ["surface", "primary"],
   ["surface", "primary-hover"],
-  ["surface", "foreground"],
+  ["surface", "deep"],
+  ["deep-text", "deep"],
   ["surface", "emergency"],
   ["surface", "emergency-hover"],
   ["emergency", "surface"],
@@ -49,10 +48,14 @@ describe("color contrast (WCAG 2.2 AA)", () => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each([["control", "surface"], ["control", "panel"], ...DAYS.map((day) => ["primary", day])])(
-    "shape %s on %s has at least 3:1",
-    (shape, background) => {
-      expect(contrast(shape!, background!)).toBeGreaterThanOrEqual(3);
-    },
-  );
+  it.each([
+    ["control", "surface"],
+    ["control", "background"],
+    ["primary", "figure"],
+    ["accent", "deep"],
+    ["deep-passed", "deep"],
+    ["deep-track", "deep"],
+  ])("shape %s on %s has at least 3:1", (shape, background) => {
+    expect(contrast(shape!, background!)).toBeGreaterThanOrEqual(3);
+  });
 });

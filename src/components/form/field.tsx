@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputClass =
-  "min-h-13 w-full rounded-2xl border-2 border-control bg-surface px-4 py-2 text-base aria-invalid:border-emergency";
+  "min-h-12 w-full rounded-lg border border-control bg-surface px-3.5 py-2 text-base aria-invalid:border-emergency aria-invalid:ring-1 aria-invalid:ring-emergency";
 
 export const errorId = (name: string) => `${name}-erro`;
 const hintId = (name: string) => `${name}-ajuda`;
@@ -33,7 +33,7 @@ export function Field({
 }: FieldProps & { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="font-display text-lg font-semibold">
+      <label htmlFor={name} className="font-display font-semibold">
         {label}
       </label>
       {hint && (
@@ -87,7 +87,7 @@ export function ChoiceField<T extends string>({
 }) {
   return (
     <fieldset className="flex min-w-0 flex-col gap-2" {...describe(name, error, hint)}>
-      <legend className="mb-2 font-display text-section font-bold">{label}</legend>
+      <legend className="mb-2 font-display text-section font-semibold">{label}</legend>
       {hint && (
         <p id={hintId(name)} className="max-w-[60ch] text-sm text-muted">
           {hint}
@@ -97,7 +97,7 @@ export function ChoiceField<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-3xl border-2 border-border bg-panel px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-control has-checked:border-foreground has-checked:bg-today"
+            className="relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-control bg-surface px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
           >
             <input
               type="radio"
@@ -105,7 +105,7 @@ export function ChoiceField<T extends string>({
               value={option.value}
               defaultChecked={defaultValue === option.value}
               required
-              className="absolute top-3 right-3 size-5 accent-foreground"
+              className="absolute top-3 right-3 size-5 accent-primary"
             />
             {option.picture}
             <span className="min-w-0">
@@ -113,7 +113,7 @@ export function ChoiceField<T extends string>({
                 {option.label}
               </span>
               {option.note && (
-                <span className="mt-1 block text-sm leading-tight">{option.note}</span>
+                <span className="mt-1 block text-sm leading-tight text-muted">{option.note}</span>
               )}
             </span>
           </label>
@@ -133,12 +133,12 @@ export function CheckField({
 }: FieldProps & { defaultChecked?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 border-border p-4 transition-colors duration-150 hover:border-control has-checked:border-foreground has-checked:bg-today-soft">
+      <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-control bg-surface p-4 transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft">
         <input
           type="checkbox"
           name={name}
           defaultChecked={defaultChecked}
-          className="mt-0.5 size-5 shrink-0 accent-foreground"
+          className="mt-0.5 size-5 shrink-0 accent-primary"
           {...describe(name, error, hint)}
         />
         <span className="max-w-[60ch] font-semibold">{label}</span>

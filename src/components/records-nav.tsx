@@ -1,6 +1,13 @@
 "use client";
 
-import { BookOpen, CircleUserRound, History, Plus, SunMedium, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  CircleUserRound,
+  History,
+  Plus,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/config/app";
@@ -13,7 +20,7 @@ const ITEMS: Item[] = [
   {
     href: ROUTES.dashboard,
     label: "Hoje",
-    icon: SunMedium,
+    icon: CalendarDays,
     isCurrent: (path) => path === ROUTES.dashboard,
   },
   {
@@ -56,20 +63,18 @@ export function RecordsNav() {
               <Link
                 href={href}
                 aria-current={isCurrent(path) ? "page" : undefined}
-                className="group flex min-h-17 min-w-0 flex-col items-center justify-center gap-1 font-display text-[min(0.875rem,4.2vw)] text-muted transition-colors duration-150 hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-foreground"
+                className="group relative flex min-h-17 min-w-0 flex-col items-center justify-center gap-1 font-display text-[min(0.875rem,4.2vw)] text-muted transition-colors duration-150 before:absolute before:inset-x-3 before:top-0 before:h-0.5 hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:before:bg-primary"
               >
                 <span
-                  className={`inline-flex h-8 w-[min(3.5rem,88%)] items-center justify-center rounded-full transition-colors duration-150 ${
+                  className={`inline-flex h-8 w-[min(3rem,88%)] items-center justify-center rounded-lg transition-colors duration-150 ${
                     isAction
-                      ? "bg-primary text-surface group-hover:bg-primary-hover group-aria-[current=page]:ring-3 group-aria-[current=page]:ring-foreground"
-                      : "group-hover:bg-panel group-aria-[current=page]:bg-today"
+                      ? "bg-primary text-surface group-hover:bg-primary-hover"
+                      : "group-hover:bg-primary-soft"
                   }`}
                 >
                   <Icon
                     aria-hidden="true"
-                    strokeWidth={isAction ? 3 : 2}
-                    fill={isAction ? "none" : "currentColor"}
-                    fillOpacity={0.18}
+                    strokeWidth={isAction ? 2.25 : 1.75}
                     className="size-6 shrink-0"
                   />
                 </span>

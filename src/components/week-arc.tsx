@@ -1,70 +1,103 @@
 import { Syringe } from "lucide-react";
 import type { ReactNode } from "react";
-import { formatLongWeekday, formatShortWeekday, weekdayOf } from "@/lib/dates";
+import { formatLongWeekday, formatShortWeekday } from "@/lib/dates";
 import { weekSince, type WeekDay } from "@/lib/week";
-import { SunShape } from "./illustrations";
 
-/** Center of each day on the arc, in percent of the box. */
-const POSITIONS = Array.from({ length: 7 }, (_, index) => {
-  const angle = Math.PI - (index * Math.PI) / 6;
+const CENTER = { x: 170, y: 172 };
+const RADIUS = 132;
+const STEP = 180 / 7;
+const GAP = 3.5;
+
+/** Rounded so the server and the browser write the same number. */
+function pointAt(degrees: number, radius: number) {
+  const angle = (degrees * Math.PI) / 180;
   return {
-    left: `${(50 + 41 * Math.cos(angle)).toFixed(2)}%`,
-    top: `${(80 - 64 * Math.sin(angle)).toFixed(2)}%`,
+    x: Number((CENTER.x - radius * Math.cos(angle)).toFixed(2)),
+    y: Number((CENTER.y - radius * Math.sin(angle)).toFixed(2)),
   };
-});
+}
+
+function segment(index: number) {
+  const from = pointAt(index * STEP + GAP / 2, RADIUS);
+  const to = pointAt((index + 1) * STEP - GAP / 2, RADIUS);
+  return `M${from.x} ${from.y}A${RADIUS} ${RADIUS} 0 0 1 ${to.x} ${to.y}`;
+}
 
 /**
- * Signature element: the week as an arc that starts on the injection day, not on Monday. The
- * color belongs to the weekday and says nothing about the medicine. Day 1 has its own shape,
- * and today is dark, larger and says "hoje".
+ * Signature element: the week as a gauge that starts on the injection day, not on Monday. It only
+ * says where the week is. Color is never the only sign: the injection day has a syringe, and today
+ * is thicker and says "hoje".
  */
 export function WeekArc({ days, children }: { days: WeekDay[]; children: ReactNode }) {
+  const todayIndex = days.findIndex(({ isToday }) => isToday);
+  const passed = todayIndex === -1 ? days.length : todayIndex;
+  const syringe = pointAt(STEP / 2, RADIUS - 24);
+
   return (
-    <div className="@container relative mx-auto aspect-[10/6.6] w-full max-w-md">
-      <div className="absolute inset-x-[24%] top-[40%] flex flex-col items-center text-center">
+    <div className="@container relative mx-auto w-full max-w-md">
+      <div className="absolute inset-x-[22%] top-[42%] flex flex-col items-center text-center">
         {children}
       </div>
-      <ol>
+      <svg viewBox="0 0 340 184" aria-hidden="true" className="w-full">
         {days.map(({ date, number, isToday }, index) => {
-          const isInjectionDay = number === 1;
-          const color = `var(--color-day-${weekdayOf(date)})`;
-          const fill = isToday ? "var(--color-foreground)" : color;
+          const label = pointAt((index + 0.5) * STEP, RADIUS + 23);
+          const color =
+            number === 1
+              ? "var(--color-accent)"
+              : isToday
+                ? "var(--color-surface)"
+                : index < passed
+                  ? "var(--color-deep-passed)"
+                  : "var(--color-deep-track)";
           return (
-            <li
-              key={date}
-              aria-current={isToday ? "date" : undefined}
-              style={{ ...POSITIONS[index], animationDelay: `${index * 45}ms` }}
-              className="absolute flex aspect-square w-[15%] -translate-1/2 animate-pop items-center justify-center"
-            >
-              {isInjectionDay ? (
-                <>
-                  <SunShape fill="var(--color-surface)" className="absolute size-[140%]" />
-                  <SunShape fill={fill} className="absolute size-[126%]" />
-                </>
-              ) : (
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: fill }}
-                  className={`absolute rounded-full ring-3 ring-surface ${isToday ? "-inset-1.5" : "inset-0"}`}
-                />
-              )}
-              <span
-                aria-hidden="true"
-                className={`relative flex flex-col items-center font-display text-[min(1.125rem,4.4cqw)] leading-none font-bold ${isToday ? "text-surface" : ""}`}
+            <g key={date}>
+              <path d={segment(index)} fill="none" stroke={color} strokeWidth={isToday ? 16 : 7} />
+              <text
+                x={label.x}
+                y={label.y + 5}
+                textAnchor="middle"
+                fontSize="14"
+                fontWeight={isToday ? 700 : 500}
+                fill={isToday ? "var(--color-surface)" : "var(--color-deep-text)"}
               >
-                {isInjectionDay && <Syringe className="mb-0.5 size-[1em]" />}
                 {isToday ? "hoje" : formatShortWeekday(date)}
-              </span>
-              <span className="sr-only">
-                Dia {number}, {formatLongWeekday(date)}
-                {isInjectionDay ? ", dia da caneta" : ""}
-                {isToday ? ", hoje" : ""}
-              </span>
-            </li>
+              </text>
+            </g>
           );
         })}
+        <Syringe
+          x={syringe.x - 9}
+          y={syringe.y - 9}
+          width={18}
+          height={18}
+          strokeWidth={1.75}
+          color="var(--color-accent)"
+        />
+      </svg>
+      <ol className="sr-only">
+        {days.map(({ date, number, isToday }) => (
+          <li key={date} aria-current={isToday ? "date" : undefined}>
+            Dia {number}, {formatLongWeekday(date)}
+            {number === 1 ? ", dia da caneta" : ""}
+            {isToday ? ", hoje" : ""}
+          </li>
+        ))}
       </ol>
     </div>
+  );
+}
+
+/** Big text in the middle of the gauge. It shrinks with the gauge, never with the letter size. */
+export function WeekPosition({ value, note }: { value: string; note: string }) {
+  return (
+    <>
+      <span className="font-display text-[min(3.75rem,15.5cqw)] leading-none font-medium tracking-tight">
+        {value}
+      </span>{" "}
+      <span className="mt-2 font-sans text-[min(1rem,4.6cqw)] leading-snug font-normal text-deep-text">
+        {note}
+      </span>
+    </>
   );
 }
 
@@ -75,13 +108,10 @@ export function WeekArcExample() {
   return (
     <figure>
       <WeekArc days={EXAMPLE}>
-        <span className="font-display text-[min(3.75rem,15cqw)] leading-tight font-extrabold">
-          Dia 3
-        </span>
-        <span className="text-[min(1.125rem,4.8cqw)] font-semibold">da sua semana</span>
+        <WeekPosition value="Dia 3" note="da sua semana" />
       </WeekArc>
-      <figcaption className="mt-4 text-center text-sm text-balance">
-        Exemplo de quem aplica às quintas. Cada dia da semana tem a sua cor.
+      <figcaption className="mt-5 text-center text-sm text-balance text-deep-text">
+        Exemplo de quem aplica às quintas-feiras.
       </figcaption>
     </figure>
   );

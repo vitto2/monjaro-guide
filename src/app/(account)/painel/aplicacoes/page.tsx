@@ -13,7 +13,6 @@ import {
   formatShortWeekday,
   formatTime,
   toLocalDate,
-  weekdayOf,
 } from "@/lib/dates";
 import { formatDose, labelOf, SITES } from "@/lib/records";
 import { withTreatment } from "@/server/auth/health-access";
@@ -33,20 +32,20 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
       <SavedNotice show={(await searchParams).salvo === "1"} />
       {injections.length === 0 && (
         <div className="flex flex-col items-center gap-5 py-6 text-center">
-          <SitePicture site="abdomen" className="h-36" />
+          <SitePicture site="abdomen" className="h-40" />
           <p>Nenhuma aplicação registrada ainda.</p>
           <Link href={ROUTES.newInjection} className={buttonClass("primary")}>
-            <Plus aria-hidden="true" strokeWidth={3} className="size-6 shrink-0" />
+            <Plus aria-hidden="true" strokeWidth={2.25} className="size-5 shrink-0" />
             Registrar aplicação
           </Link>
         </div>
       )}
       {months.map((month) => (
         <section key={month} className="flex flex-col gap-3">
-          <h2 className="text-section font-bold first-letter:uppercase">
+          <h2 className="text-section font-semibold first-letter:uppercase">
             {formatMonth(`${month}-01`)}
           </h2>
-          <ul className="flex flex-col gap-3">
+          <ul className="divide-y divide-border card">
             {injections
               .filter(({ injectedAt }) => monthOf(injectedAt) === month)
               .map((injection) => {
@@ -54,19 +53,14 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
                 return (
                   <li
                     key={injection.id}
-                    className="@container flex flex-wrap items-start gap-4 rounded-3xl bg-panel p-3"
+                    className="@container flex flex-wrap items-start gap-4 px-4 py-3"
                   >
-                    <span
-                      style={{ backgroundColor: `var(--color-day-${weekdayOf(date)})` }}
-                      className="flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl font-display leading-none font-bold"
-                    >
-                      <span className="text-2xl leading-none font-extrabold">{date.slice(8)}</span>
-                      <span>{formatShortWeekday(date)}</span>
+                    <span className="flex w-12 shrink-0 flex-col items-center gap-1 py-1 font-display leading-none text-primary">
+                      <span className="text-2xl leading-none font-medium">{date.slice(8)}</span>
+                      <span className="text-sm text-muted">{formatShortWeekday(date)}</span>
                     </span>
                     <div className="min-w-0 flex-1 basis-28 py-1">
-                      <p className="font-display text-lg leading-tight font-bold">
-                        {labelOf(SITES, injection.site)}
-                      </p>
+                      <p className="font-display font-semibold">{labelOf(SITES, injection.site)}</p>
                       <p>
                         {formatDose(injection.doseMg)}, às {formatTime(injection.injectedAt)}
                       </p>
@@ -85,7 +79,7 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
                     </div>
                     <SitePicture
                       site={injection.site}
-                      className="hidden h-16 shrink-0 @3xs:block"
+                      className="hidden h-20 shrink-0 @3xs:block"
                     />
                   </li>
                 );

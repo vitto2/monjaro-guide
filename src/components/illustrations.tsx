@@ -1,120 +1,106 @@
 import type { Site } from "@/lib/records";
 
 /*
- * Flat drawings made of circles and rounded rectangles, in the app's own colors. They are
- * decoration next to text that says the same thing, so screen readers skip them. The pen and the
- * vial are generic on purpose: no brand shape, color or label.
+ * Sober line drawings and diagrams, in the app's own colors. They are decoration next to text
+ * that says the same thing, so screen readers skip them. The pen and the vial are generic on
+ * purpose: no brand shape, color or label.
  */
 
-const dayColor = (weekday: number) => `var(--color-day-${weekday})`;
-
-/** Day 1 of the week: a circle with soft waves, so it stands out by shape and not only by color. */
-export function SunShape({ className, fill }: { className?: string; fill: string }) {
-  const petals = Array.from({ length: 12 }, (_, index) => {
-    const angle = (index * Math.PI) / 6;
-    // Rounded so the server and the browser write the same number.
-    const at = (offset: number) => Number((50 + 38 * offset).toFixed(2));
-    return <circle key={index} cx={at(Math.cos(angle))} cy={at(Math.sin(angle))} r="12" />;
-  });
+/** Brand mark: the seven days of a week in a ring. The first one is the injection day. */
+export function BrandMark({ className }: { className?: string }) {
+  const day = (index: number) => (
+    <circle
+      key={index}
+      cx="16"
+      cy="16"
+      r="12"
+      pathLength="7"
+      strokeDasharray="0.72 6.28"
+      strokeDashoffset={-index - 0.14}
+      stroke={index === 0 ? "var(--color-accent)" : "var(--color-primary)"}
+    />
+  );
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" className={className} fill={fill}>
-      <circle cx="50" cy="50" r="42" />
-      {petals}
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
+      <g fill="none" strokeWidth="5" transform="rotate(-115.7 16 16)">
+        {[0, 1, 2, 3, 4, 5, 6].map(day)}
+      </g>
     </svg>
   );
 }
 
-export function PenPicture({ className, label }: { className?: string; label?: string }) {
+export function PenPicture({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 220 64" aria-hidden="true" className={className}>
-      <rect x="0" y="14" width="22" height="36" rx="8" fill="var(--color-day-4)" />
-      <rect x="16" y="8" width="138" height="48" rx="14" fill="var(--color-primary)" />
-      <rect x="34" y="17" width="88" height="30" rx="8" fill="white" />
-      {label ? (
-        <text
-          x="78"
-          y="39"
-          textAnchor="middle"
-          fontSize="20"
-          fontWeight="700"
-          fill="var(--color-foreground)"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          {label}
-        </text>
-      ) : (
-        <>
-          <rect x="44" y="25" width="46" height="5" rx="2.5" fill="var(--color-day-1)" />
-          <rect x="44" y="34" width="30" height="5" rx="2.5" fill="var(--color-day-2)" />
-        </>
-      )}
-      <rect x="150" y="12" width="60" height="40" rx="12" fill="var(--color-day-0)" />
-      <rect x="196" y="22" width="24" height="20" rx="8" fill="var(--color-day-0)" />
-      <rect x="164" y="20" width="6" height="24" rx="3" fill="white" opacity=".7" />
+    <svg viewBox="0 0 214 40" aria-hidden="true" className={className}>
+      <rect x="1" y="12" width="20" height="16" rx="3" fill="var(--color-control)" />
+      <rect
+        x="16"
+        y="5"
+        width="130"
+        height="30"
+        rx="6"
+        fill="var(--color-surface)"
+        stroke="var(--color-primary)"
+        strokeWidth="2"
+      />
+      <rect x="58" y="14" width="50" height="12" rx="3" fill="var(--color-primary-soft)" />
+      <path
+        d="M66 17v6M74 17v6M82 17v6M90 17v6M98 17v6"
+        stroke="var(--color-primary)"
+        strokeWidth="1.5"
+      />
+      <rect x="138" y="4" width="5" height="32" fill="var(--color-accent)" />
+      <path d="M143 4h58a11 11 0 0 1 11 11v10a11 11 0 0 1-11 11h-58z" fill="var(--color-primary)" />
+      <path d="M154 11h36" stroke="var(--color-deep-text)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function VialPicture({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 88" aria-hidden="true" className={className}>
-      <rect x="16" y="0" width="32" height="16" rx="6" fill="var(--color-day-4)" />
-      <rect x="21" y="13" width="22" height="12" fill="var(--color-primary)" />
-      <rect x="6" y="21" width="52" height="66" rx="15" fill="var(--color-primary)" />
-      <rect x="13" y="40" width="38" height="30" rx="7" fill="white" />
-      <rect x="20" y="48" width="24" height="5" rx="2.5" fill="var(--color-day-1)" />
-      <rect x="20" y="57" width="15" height="5" rx="2.5" fill="var(--color-day-2)" />
+    <svg viewBox="0 0 56 88" aria-hidden="true" className={className}>
+      <path
+        d="M19 20v5c0 4-13 6-13 15v40a6 6 0 0 0 6 6h32a6 6 0 0 0 6-6V40c0-9-13-11-13-15v-5z"
+        fill="var(--color-surface)"
+        stroke="var(--color-primary)"
+        strokeWidth="2"
+      />
+      <path d="M7 60h42v20a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z" fill="var(--color-primary-soft)" />
+      <path d="M14 50h28M14 56h18" stroke="var(--color-control)" strokeWidth="1.5" />
+      <rect x="15" y="2" width="26" height="14" rx="2.5" fill="var(--color-primary)" />
+      <rect x="17" y="16" width="22" height="4" fill="var(--color-accent)" />
     </svg>
   );
 }
 
-const SPOTS: Record<Site, { cx: number; cy: number }> = {
-  abdomen: { cx: 36, cy: 41 },
-  thigh: { cx: 29.5, cy: 66 },
-  arm: { cx: 54, cy: 30 },
+/** Centers and radii of the highlighted area, on the right half of the figure. */
+const AREAS: Record<Site, [cx: number, cy: number, rx: number, ry: number][]> = {
+  abdomen: [[40, 59, 8, 6.5]],
+  thigh: [
+    [47.4, 87, 3.8, 9],
+    [32.6, 87, 3.8, 9],
+  ],
+  arm: [
+    [57.2, 42, 2.8, 7],
+    [22.8, 42, 2.8, 7],
+  ],
 };
 
-/** A pictogram, like the ones on doors: no body type, no measurements. */
-export function SitePicture({ site, className }: { site: Site; className?: string }) {
-  const { cx, cy } = SPOTS[site];
-  return (
-    <svg viewBox="0 0 72 88" aria-hidden="true" className={className}>
-      <g fill="var(--color-primary)">
-        <circle cx="36" cy="11" r="9" />
-        <rect x="24" y="23" width="24" height="34" rx="8" />
-        <rect x="13" y="24" width="9" height="30" rx="4.5" />
-        <rect x="50" y="24" width="9" height="30" rx="4.5" />
-        <rect x="24" y="46" width="11" height="40" rx="5.5" />
-        <rect x="37" y="46" width="11" height="40" rx="5.5" />
-      </g>
-      <circle cx={cx} cy={cy} r="9.5" fill="white" />
-      <circle cx={cx} cy={cy} r="7" fill="var(--color-day-4)" />
-    </svg>
-  );
-}
+const HALF_BODY =
+  "M40 19h3.6v5c.6 2.6 4 3.7 8.4 4.9 4.7 1.2 7 4 7.5 9.1L62 56l2.7 16c.4 3-1.200 5.500-2.7 5-1.600-.5-2-2.500-2.300-5L56 57l-2.7-13c-.3 6-1.900 10-2.200 14 0 4 3 8 3.400 13L53 93l-2.200 26h-6.600L42 94l-1.600-17H40z";
 
-/** Seven colors on a path: used where there is no week to show yet. */
-export function WeekPicture({ className }: { className?: string }) {
-  const points = [
-    [30, 88],
-    [48, 50],
-    [82, 25],
-    [124, 16],
-    [166, 25],
-    [200, 50],
-    [218, 88],
-  ] as const;
+/** Front view diagram, like the ones in a leaflet: one neutral figure, without measurements. */
+export function SitePicture({ site, className }: { site: Site; className?: string }) {
   return (
-    <svg viewBox="0 0 248 116" aria-hidden="true" className={className}>
-      {points.map(([x, y], index) => (
-        <circle key={x} cx={x} cy={y} r={index === 0 ? 20 : 13} fill={dayColor((index + 4) % 7)} />
-      ))}
-      <g transform="translate(74 62) scale(.46)">
-        <rect x="0" y="14" width="22" height="36" rx="8" fill="var(--color-day-4)" />
-        <rect x="16" y="8" width="138" height="48" rx="14" fill="var(--color-primary)" />
-        <rect x="34" y="17" width="88" height="30" rx="8" fill="white" />
-        <rect x="150" y="12" width="60" height="40" rx="12" fill="var(--color-day-0)" />
+    <svg viewBox="12 0 56 120" aria-hidden="true" className={className}>
+      <g fill="var(--color-figure)" stroke="var(--color-figure)" strokeLinejoin="round">
+        <ellipse cx="40" cy="11" rx="6.8" ry="8.6" />
+        <path d={HALF_BODY} />
+        <path d={HALF_BODY} transform="matrix(-1 0 0 1 80 0)" />
       </g>
+      {AREAS[site].map(([cx, cy, rx, ry]) => (
+        <ellipse key={cx} cx={cx} cy={cy} rx={rx} ry={ry} fill="var(--color-primary)" />
+      ))}
     </svg>
   );
 }

@@ -3,13 +3,16 @@ import type { ReactNode } from "react";
 const VARIANTS = {
   primary: "bg-primary text-surface hover:bg-primary-hover active:bg-primary-hover",
   secondary:
-    "border-2 border-primary bg-surface text-primary hover:bg-primary-soft active:bg-primary-soft",
+    "border border-primary bg-surface text-primary hover:bg-primary-soft active:bg-primary-soft",
   danger:
-    "border-2 border-emergency bg-surface text-emergency hover:bg-emergency hover:text-surface active:bg-emergency active:text-surface",
+    "border border-emergency bg-surface text-emergency hover:bg-emergency hover:text-surface active:bg-emergency active:text-surface",
+  /** On the deep ground only. */
+  accent: "bg-accent text-foreground hover:bg-accent-hover active:bg-accent-hover",
+  inverse: "border border-deep-track text-surface hover:bg-primary active:bg-primary",
 } as const;
 
 export const buttonClass = (variant: keyof typeof VARIANTS) =>
-  `inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-display text-lg leading-tight font-semibold transition-colors duration-150 cursor-pointer disabled:cursor-wait disabled:opacity-70 ${VARIANTS[variant]}`;
+  `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 text-center font-display text-base leading-tight font-semibold transition-colors duration-150 cursor-pointer disabled:cursor-wait disabled:opacity-70 ${VARIANTS[variant]}`;
 
 /**
  * A plain anchor on purpose. Moving from a public page to an account page needs a full page

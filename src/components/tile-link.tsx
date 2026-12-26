@@ -17,14 +17,14 @@ export function TileLink({
   return (
     <Link
       href={href}
-      className="@container flex min-h-18 flex-wrap items-center gap-4 rounded-3xl bg-panel p-4 transition-colors duration-150 hover:bg-primary-soft"
+      className="@container flex min-h-18 flex-wrap items-center gap-4 card p-4 transition-colors duration-150 hover:border-primary"
     >
       <IconBadge icon={icon} />
       <span className="min-w-0 flex-1 basis-40">
-        <span className="block font-display text-lg leading-tight font-bold">{title}</span>
+        <span className="block font-display leading-tight font-semibold">{title}</span>
         <span className="block text-pretty text-muted">{note}</span>
       </span>
-      <ChevronRight aria-hidden="true" className="hidden size-6 shrink-0 text-primary @3xs:block" />
+      <ChevronRight aria-hidden="true" className="hidden size-5 shrink-0 text-primary @3xs:block" />
     </Link>
   );
 }

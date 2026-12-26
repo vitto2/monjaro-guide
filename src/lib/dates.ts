@@ -45,9 +45,6 @@ const shortWeekday = weekday("short");
 const longWeekday = weekday("long");
 const noon = (date: string) => new Date(`${date}T12:00:00Z`);
 
-/** 0 is Sunday. */
-export const weekdayOf = (date: string) => noon(date).getUTCDay();
-
 export const formatShortWeekday = (date: string) =>
   shortWeekday.format(noon(date)).replace(".", "");
 export const formatLongWeekday = (date: string) => longWeekday.format(noon(date));

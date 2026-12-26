@@ -6,14 +6,16 @@ import { formatDate } from "@/lib/dates";
 export function LeafletRule({ rule }: { rule: ClinicalItem }) {
   const { source } = rule;
   return (
-    <figure className="flex flex-col items-start gap-3 rounded-3xl bg-panel p-5">
+    <figure className="flex flex-col items-start gap-3 card p-5">
       {rule.review.status === "draft" && (
-        <p className="inline-flex items-center gap-2 rounded-full bg-notice px-3 py-1 text-sm font-semibold text-notice-text">
+        <p className="inline-flex items-center gap-2 rounded-md bg-notice px-2.5 py-1 text-sm font-semibold text-notice-text">
           <FileClock aria-hidden="true" className="size-4 shrink-0" />
           Conteúdo em revisão
         </p>
       )}
-      <blockquote className="max-w-[60ch] text-pretty">“{rule.text}”</blockquote>
+      <blockquote className="max-w-[60ch] border-l-2 border-primary pl-4 text-pretty">
+        “{rule.text}”
+      </blockquote>
       <figcaption className="text-sm text-muted">
         <a
           href={source.url}

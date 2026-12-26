@@ -1,7 +1,7 @@
-import { toLocalDateTime, weekdayOf } from "./dates";
+import { toLocalDateTime } from "./dates";
 
 export type TimelinePoint = { label: string; at: string; text: string };
-export type TimelineEntry = TimelinePoint & { weekday: number; isNow: boolean };
+export type TimelineEntry = TimelinePoint & { isNow: boolean };
 
 /**
  * Puts "now" between the dates, in order. "at" is a local date or date and time; both compare
@@ -9,11 +9,7 @@ export type TimelineEntry = TimelinePoint & { weekday: number; isNow: boolean };
  */
 export function withNow(points: TimelinePoint[], now: Date, nowText: string): TimelineEntry[] {
   const at = toLocalDateTime(now);
-  const entry = (point: TimelinePoint, isNow: boolean) => ({
-    ...point,
-    isNow,
-    weekday: weekdayOf(point.at.slice(0, 10)),
-  });
+  const entry = (point: TimelinePoint, isNow: boolean) => ({ ...point, isNow });
   // A plain day only counts as past once it is over.
   const isPast = (point: TimelinePoint) => point.at < at.slice(0, point.at.length);
   const isSame = (point: TimelinePoint) => point.at === at.slice(0, point.at.length);

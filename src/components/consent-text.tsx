@@ -17,7 +17,7 @@ export function ConsentText() {
               <span className="sr-only">{title}</span>
             </dt>
             <dd className="min-w-0 text-pretty">
-              <span aria-hidden="true" className="block font-display text-lg font-bold">
+              <span aria-hidden="true" className="block font-display font-semibold">
                 {title}
               </span>
               {text}
