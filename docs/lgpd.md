@@ -54,11 +54,12 @@ Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e 
 
 ## Medidas técnicas
 
-- Toda consulta filtra pelo usuário da sessão, no servidor. Nunca por um `userId` enviado pelo navegador.
+- Toda consulta filtra pelo usuário da sessão, no servidor. Nunca por um `userId` enviado pelo navegador. O banco repete essa checagem linha a linha.
 - Dados de saúde não vão para logs, URLs, mensagens de erro, analytics ou metadados do Clerk.
 - O service worker guarda só o shell e a página de emergência.
 - Respostas com dados pessoais usam `Cache-Control: no-store`.
 - Desenvolvimento e testes usam somente dados fictícios.
+- Lista completa e plano de resposta a incidentes em `docs/seguranca.md`.
 
 ## Pendências para o advogado
 

@@ -75,6 +75,7 @@ Sem as chaves, as páginas públicas funcionam (início, emergência, privacidad
 
 - [CLAUDE.md](CLAUDE.md): regras do projeto
 - [docs/PRD.md](docs/PRD.md) e [docs/roadmap.md](docs/roadmap.md): escopo e fases
+- [docs/seguranca.md](docs/seguranca.md): proteções, contas e plano de incidente
 - [docs/seguranca-clinica.md](docs/seguranca-clinica.md): fontes e revisão do conteúdo clínico
 - [docs/lgpd.md](docs/lgpd.md) e [docs/modelo-de-dados.md](docs/modelo-de-dados.md): dados pessoais e tabelas
 - [docs/design-system.md](docs/design-system.md): cores, tipografia e componentes

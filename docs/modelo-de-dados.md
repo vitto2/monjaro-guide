@@ -37,8 +37,9 @@ Todas têm `id` (uuid) e `created_at`, salvo indicação.
 1. **Dono em toda linha.** Toda tabela filha tem `user_id` obrigatório, com exclusão em cascata a partir de `users`.
 2. **Sem cruzar pessoas.** `injections` e `treatment_doses` apontam para o par (`treatment_id`, `user_id`). O próprio banco recusa ligar o registro de uma pessoa ao tratamento de outra.
 3. **Uma porta de acesso.** Só `src/server/` fala com o banco. O usuário vem da sessão, nunca de um parâmetro do cliente.
-4. **Limites no banco.** Além do Zod, restrições garantem escalas de 0 a 10, doses positivas e datas coerentes. O banco não valida se a dose é adequada: isso seria uma decisão clínica.
-5. **Texto livre é o campo mais arriscado.** `notes` tem limite de 500 caracteres e nunca aparece em log.
+4. **Isolamento por linha.** O papel `app_user` só enxerga as linhas da pessoa da sessão. No histórico de consentimentos, ele acrescenta e revoga, mas não reescreve nem apaga.
+5. **Limites no banco.** Além do Zod, restrições garantem escalas de 0 a 10, doses positivas e datas coerentes. O banco não valida se a dose é adequada: isso seria uma decisão clínica.
+6. **Texto livre é o campo mais arriscado.** `notes` tem limite de 500 caracteres e nunca aparece em log.
 
 ## Datas e fuso
 

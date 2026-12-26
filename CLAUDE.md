@@ -11,6 +11,7 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 | Escopo e critérios de aceite | `docs/PRD.md` |
 | Texto clínico, triagem, Modo ED | `docs/seguranca-clinica.md` |
 | Dados pessoais e consentimento | `docs/lgpd.md` |
+| Proteções, tabela nova, incidentes | `docs/seguranca.md` |
 | Tabelas e relações | `docs/modelo-de-dados.md` |
 | Cores, tipografia, componentes, voz | `docs/design-system.md` |
 | Fases e pré-requisitos | `docs/roadmap.md` |
@@ -32,7 +33,7 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 1. Dado de saúde só é gravado com consentimento ativo, específico e versionado.
 2. Coleta mínima. Campo novo exige finalidade em `docs/lgpd.md` antes do código. Sem CPF, documentos ou peso no MVP.
 3. Dado de saúde nunca vai para log, URL, mensagem de erro, analytics ou metadados do Clerk.
-4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente.
+4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente. Registro pessoal só por `withCurrentUser()`, que ativa o isolamento por linha do banco.
 5. Toda tabela com dado pessoal tem `user_id` e exclusão em cascata.
 6. O service worker guarda só o shell e `/emergencia`.
 7. Textos jurídicos ficam marcados "revisar com advogado".
@@ -82,7 +83,9 @@ public/sw.js    service worker próprio, com lista do que pode ser guardado
 ```
 
 - Página ou ação privada começa com `await auth.protect()` (o lint cobra) e lê a pessoa com `requireCurrentUser()`.
-- Rota privada nova entra no `matcher` de `src/proxy.ts`. Se faltar, ela falha fechada.
+- Rota privada nova entra no `matcher` de `src/proxy.ts` e na exceção da CSP em `next.config.ts` (um teste cobra). Se faltar no `matcher`, ela falha fechada.
+- Link entre página pública e página de conta usa `<a>`: cada grupo tem a sua CSP.
+- Script, imagem ou serviço externo é barrado pela CSP. Não afrouxe `src/lib/content-security-policy.ts` sem motivo registrado.
 - Links para `/emergencia` usam `<a>`, não `<Link>`: só assim abrem offline.
 - Entradas do cliente passam por Zod no servidor.
 - Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
