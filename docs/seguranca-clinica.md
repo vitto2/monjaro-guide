@@ -30,7 +30,7 @@ Não diagnostica, não prescreve, não calcula nem sugere dose, não diz que um 
 |---|---|---|
 | Início com 2,5 mg por semana; após 4 semanas, 5 mg (seção 6) | Sim | Sim |
 | Aumentos de 2,5 mg após no mínimo 4 semanas na dose atual (seção 6) | Sim | Sim |
-| Dose máxima de 15 mg por semana (seção 6) | Sim | Sim |
+| Dose máxima de 15 mg por semana (seção 6). O app recusa número maior, para pegar erro de digitação | Sim | Sim |
 | Mudar o dia da semana: ao menos 3 dias (72 h) entre doses (seção 6) | Sim | Sim |
 | Dose esquecida: aplicar em até 4 dias (96 h); depois disso, não aplicar e seguir o dia usual (seção 7) | Sim | Sim |
 | Local: abdome, coxa ou braço, alternando a cada dose (seção 6) | Braço: parte de trás | Braço: parte superior |

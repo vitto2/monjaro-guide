@@ -11,6 +11,7 @@ Como protegemos os dados, o que falta e o que fazer se algo der errado. Referên
 | A03 Pacote adulterado | Versões travadas, espera de 1 dia, scripts de instalação bloqueados, auditoria semanal, ações do CI presas a um commit | `pnpm-workspace.yaml`, `.github/` |
 | A04 Criptografia | Conexão com o banco sempre verificada (`verify-full`), mesmo que o endereço peça menos | `src/server/db/connection.ts` |
 | A05 Injeção | Consultas parametrizadas do Drizzle, Zod nas entradas, CSP contra script injetado | `src/server/`, `src/proxy.ts` |
+| A06 Abuso | Até 120 registros por hora em cada conta | `src/server/records/limits.ts` |
 | A07 Login | Clerk: senha nunca passa pelo app; bloqueio por tentativas e proteção contra robôs ligados por padrão | painel do Clerk |
 | A07 Sessão roubada | Baixar ou excluir dados pede login confirmado nos últimos 10 minutos, conferido no servidor | `src/app/(account)/painel/meus-dados/actions.ts` |
 | A08 Integridade | Migrations versionadas, CodeQL a cada envio | `drizzle/`, `.github/workflows/security.yml` |
@@ -41,8 +42,11 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 
 - [ ] Chaves e bancos de produção separados dos de desenvolvimento
 - [ ] `authorizedParties` no `src/proxy.ts` com o domínio final ([Clerk](https://clerk.com/docs/guides/development/deployment/production))
-- [ ] Clerk: conferir bloqueio por tentativas, proteção contra robôs e tempo de sessão
-- [ ] Limite de requisições na hospedagem e nas ações que gravam dados
+- [ ] Clerk, em Protect > [Sign-in security](https://clerk.com/docs/guides/protect/user-enumeration-protection): conferir bloqueio em 10 tentativas e mudar "User enumeration" para **Strict**. No padrão, a tela de entrada diz se um e-mail tem conta, e ter conta aqui já sugere um tratamento
+- [ ] Clerk, em Sessions: ligar o tempo máximo sem uso, que vem desligado
+- [ ] Clerk: login social desligado e exclusão de conta pelo próprio Clerk desligada, porque ela não apaga os registros do banco
+- [ ] Limite de requisições por endereço na hospedagem. O limite por conta não segura muitas contas nem visitas sem login
+- [ ] Usuário do banco só para o app, sem poder apagar tabelas. Hoje o app conecta como dono do banco
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade
 - [ ] Alertas de erro e de acesso fora do normal, sem dado de saúde
 - [ ] Contato de segurança em `/.well-known/security.txt`
