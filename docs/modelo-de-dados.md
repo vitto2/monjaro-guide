@@ -38,8 +38,9 @@ Todas têm `id` (uuid) e `created_at`, salvo indicação.
 2. **Sem cruzar pessoas.** `injections` e `treatment_doses` apontam para o par (`treatment_id`, `user_id`). O próprio banco recusa ligar o registro de uma pessoa ao tratamento de outra.
 3. **Uma porta de acesso.** Só `src/server/` fala com o banco. O usuário vem da sessão, nunca de um parâmetro do cliente.
 4. **Isolamento por linha.** O papel `app_user` só enxerga as linhas da pessoa da sessão. No histórico de consentimentos, ele acrescenta e revoga, mas não reescreve nem apaga.
-5. **Limites no banco.** Além do Zod, restrições garantem escalas de 0 a 10, doses positivas e datas coerentes. O banco não valida se a dose é adequada: isso seria uma decisão clínica.
-6. **Texto livre é o campo mais arriscado.** `notes` tem limite de 500 caracteres e nunca aparece em log.
+5. **Sem duplicatas.** O banco aceita um consentimento ativo, um tratamento em curso, uma dose por data de início e uma aplicação por minuto.
+6. **Limites no banco.** Além do Zod, restrições garantem escalas de 0 a 10, doses positivas e datas coerentes. O banco não valida se a dose é adequada: isso seria uma decisão clínica.
+7. **Texto livre é o campo mais arriscado.** `notes` tem limite de 500 caracteres e nunca aparece em log.
 
 ## Datas e fuso
 

@@ -6,17 +6,17 @@ Cada fase só começa com a anterior aprovada e com os itens de "antes de começ
 
 Documentos deste diretório e `CLAUDE.md`. Sem código de aplicação.
 
-## Fase 1: bootstrap (entregue, aguardando aprovação)
+## Fase 1: bootstrap (concluída)
 
 Projeto Next.js, PWA instalável, entrar e sair, banco com a primeira migration, páginas públicas (início, emergência, privacidade, termos), README e CI.
 
 **Antes de começar:** aprovação da Fase 0. Para testar login e banco: contas no Clerk e no Neon (região São Paulo) e chaves no `.env.local`.
 
-## Fase 2: cadastro, tratamento, aplicações e escalonamento
+## Fase 2: cadastro, tratamento, aplicações e escalonamento (entregue, aguardando aprovação)
 
-Itens 1 a 4 do MVP.
+Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a autorização dos autores. O Modo ED já pode ser ligado no cadastro e em Conta.
 
-**Antes de começar:**
+**Pendências, que impedem abrir ao público:**
 - autorização escrita para usar o SCOFF-BR, ou outro instrumento validado e licenciado;
 - hospedagem definida (sugestão: Vercel com funções em São Paulo);
 - bula vigente conferida para dose, dose esquecida e intervalo entre doses, nas duas apresentações;
@@ -42,6 +42,7 @@ Exportação e exclusão (item 9 do MVP), lembretes por notificação, lote e va
 
 ## Antes de abrir ao público, em qualquer fase
 
+- [ ] Pendências da Fase 2 resolvidas
 - [ ] Conteúdo clínico com status "revisado"
 - [ ] Política de privacidade e termos revisados por advogado
 - [ ] Exportação e exclusão funcionando

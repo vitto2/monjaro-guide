@@ -35,6 +35,8 @@ Não diagnostica, não prescreve, não calcula nem sugere dose, não diz que um 
 | Dose esquecida: aplicar em até 4 dias (96 h); depois disso, não aplicar e seguir o dia usual (seção 7) | Sim | Sim |
 | Local: abdome, coxa ou braço, alternando a cada dose (seção 6) | Braço: parte de trás | Braço: parte superior |
 
+**No app:** `src/content/clinical/rules.ts`, com citações literais conferidas por script contra F-26 (frasco) e C-25 (caneta). Cada pessoa vê a bula da própria apresentação.
+
 **Como mostrar:** a bula fala em aumentar a dose, mas o app não pode sugerir isso. Formato: regra citada com fonte, datas da pessoa e "quem decide é o profissional que acompanha você". Nunca "você já pode aumentar".
 
 ## Sinais de alerta a validar

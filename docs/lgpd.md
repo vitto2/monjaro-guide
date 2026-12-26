@@ -23,7 +23,8 @@ Saber que alguém usa este app já sugere uma informação de saúde. Por isso, 
 
 - Específico, destacado, separado dos termos e desmarcado por padrão.
 - Guardamos a versão do texto e a data. Texto novo pede novo consentimento.
-- Revogar é tão fácil quanto aceitar. Ao revogar, o app para de registrar e oferece exportar e excluir.
+- Revogar é tão fácil quanto aceitar. Ao revogar, o app para de registrar e de mostrar os dados. Exportar e excluir chegam na Fase 4, e o texto do consentimento avisa isso.
+- O texto fica em `src/content/legal/consent.ts`, em rascunho. O servidor confere o consentimento na mesma transação de cada leitura ou gravação.
 - Recusar o rastreio de transtorno alimentar não impede o uso.
 
 ## Retenção
@@ -55,6 +56,7 @@ Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e 
 ## Medidas técnicas
 
 - Toda consulta filtra pelo usuário da sessão, no servidor. Nunca por um `userId` enviado pelo navegador. O banco repete essa checagem linha a linha.
+- O terminal de desenvolvimento do Next mostraria os campos enviados: isso está desligado em `next.config.ts`.
 - Dados de saúde não vão para logs, URLs, mensagens de erro, analytics ou metadados do Clerk.
 - O service worker guarda só o shell e a página de emergência.
 - Respostas com dados pessoais usam `Cache-Control: no-store`.

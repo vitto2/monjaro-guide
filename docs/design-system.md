@@ -57,7 +57,10 @@ Tamanhos em `rem`, para respeitar o ajuste do aparelho. Nada abaixo de 14 px. Li
 - **Emergência:** link fixo no topo de todas as telas, com texto, não só ícone.
 - **Selo "conteúdo em revisão":** junto do texto clínico em rascunho, com a fonte.
 - **Ícones:** só Lucide, sempre com texto ao lado ou nome acessível. Sem emoji.
-- **Navegação:** barra inferior no celular com até 4 destinos, respeitando a área segura.
+- **Navegação:** barra inferior no celular com até 4 destinos, respeitando a área segura. A partir de 768 px, fica abaixo do topo. Destinos: Semana, Aplicações, Bula e Conta.
+- **Formulários:** `src/components/form/`. O que a pessoa digitou volta quando há erro, e o foco vai para o primeiro campo a corrigir.
+- **Apagar ou retirar:** sempre em dois passos, com `ConfirmAction` e botão de contorno vermelho.
+- **Regra da bula:** citação entre aspas, com fonte e selo. As datas da pessoa ficam acima, em bloco separado.
 
 ## Movimento
 

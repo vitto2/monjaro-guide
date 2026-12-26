@@ -2,7 +2,7 @@
 
 PWA em português para adultos em tratamento com tirzepatida. Registra o dia a dia do tratamento e gera um resumo para a consulta. Não faz diagnóstico, não prescreve e não sugere dose.
 
-**Estado atual:** base do projeto (Fase 1). Dá para criar conta, entrar e sair. Os registros chegam na Fase 2. O conteúdo clínico e os textos legais são rascunhos: **não publique antes da revisão**.
+**Estado atual:** Fase 2. Dá para criar conta, autorizar o uso dos dados, registrar tratamento e aplicações e ver as regras da bula. Sintomas, fome, proteína e relatório chegam na Fase 3. O conteúdo clínico e os textos legais são rascunhos: **não publique antes da revisão**.
 
 ## O que você precisa
 

@@ -2,7 +2,7 @@
 
 PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome: **Dia da Caneta** (falta pesquisa no INPI).
 
-**Fase atual: 1 (bootstrap) entregue, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
+**Fase atual: 2 (tratamento e aplicações) entregue sem o rastreio SCOFF, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
 
 ## Leia antes de mexer
 
@@ -33,7 +33,7 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 1. Dado de saúde só é gravado com consentimento ativo, específico e versionado.
 2. Coleta mínima. Campo novo exige finalidade em `docs/lgpd.md` antes do código. Sem CPF, documentos ou peso no MVP.
 3. Dado de saúde nunca vai para log, URL, mensagem de erro, analytics ou metadados do Clerk.
-4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente. Registro pessoal só por `withCurrentUser()`, que ativa o isolamento por linha do banco.
+4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente. Dado de saúde só por `withHealthConsent()` ou `withTreatment()`, que conferem o consentimento e ativam o isolamento por linha do banco.
 5. Toda tabela com dado pessoal tem `user_id` e exclusão em cascata.
 6. O service worker guarda só o shell e `/emergencia`.
 7. Textos jurídicos ficam marcados "revisar com advogado".
@@ -74,8 +74,8 @@ pnpm db:seed      # dados fictícios, só em desenvolvimento
 src/app/        rotas; públicas fora do ClerkProvider
 src/components/ componentes de interface
 src/config/     nome do app e constantes
-src/content/    conteúdo clínico versionado, com schema Zod
-src/lib/        funções puras (datas, Modo ED)
+src/content/    conteúdo clínico e consentimento, versionados
+src/lib/        funções puras (datas, prazos da bula, validação, Modo ED)
 src/server/     sessão, banco e consultas; única porta para o Drizzle
 src/proxy.ts    prepara a sessão do Clerk; não protege rota nenhuma
 drizzle/        migrations geradas; não edite as já aplicadas
@@ -87,7 +87,9 @@ public/sw.js    service worker próprio, com lista do que pode ser guardado
 - Link entre página pública e página de conta usa `<a>`: cada grupo tem a sua CSP.
 - Script, imagem ou serviço externo é barrado pela CSP. Não afrouxe `src/lib/content-security-policy.ts` sem motivo registrado.
 - Links para `/emergencia` usam `<a>`, não `<Link>`: só assim abrem offline.
-- Entradas do cliente passam por Zod no servidor.
+- Entradas do cliente passam por Zod no servidor: `parseForm()` nas ações, `ActionForm` nas telas.
+- Mudou o texto do consentimento, mudou a versão: todo mundo autoriza de novo (um teste cobra).
+- Texto da bula é citação literal em `src/content/clinical/`. Confira palavra por palavra com o PDF.
 - Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
 - Regras de negócio são funções puras, testáveis sem banco nem navegador.
 
