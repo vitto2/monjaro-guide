@@ -26,8 +26,8 @@ export default function HomePage() {
           </ButtonLink>
         </div>
         <p className="text-sm text-muted">
-          O app está em construção. Por enquanto você consegue criar a conta; os registros chegam
-          nas próximas versões.
+          O app está em construção. Já dá para registrar o tratamento e as aplicações; sintomas,
+          fome e relatório chegam nas próximas versões.
         </p>
       </section>
 

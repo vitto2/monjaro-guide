@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <LegalDraft
       title="Política de privacidade"
-      intro="Nesta versão, o app guarda apenas o necessário para você entrar na conta. Nenhum dado de saúde é coletado ainda, e não há ferramentas de publicidade ou de análise de uso."
+      intro="O app guarda o necessário para você entrar na conta e, só com a sua autorização, os dados do tratamento e das aplicações que você registrar. Não há ferramentas de publicidade ou de análise de uso."
       topics={TOPICS}
     />
   );

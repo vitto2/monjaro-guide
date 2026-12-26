@@ -1,6 +1,7 @@
 import { ptBR } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { ReactNode } from "react";
+import { RecordsNav } from "@/components/records-nav";
 import { SiteShell } from "@/components/site-shell";
 import { ROUTES } from "@/config/app";
 
@@ -30,7 +31,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
         },
       }}
     >
-      <SiteShell>{children}</SiteShell>
+      <SiteShell nav={<RecordsNav />}>{children}</SiteShell>
     </ClerkProvider>
   );
 }

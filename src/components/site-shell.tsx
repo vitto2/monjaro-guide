@@ -9,9 +9,9 @@ const FOOTER_LINKS = [
 ];
 
 /** Shared frame: skip link, brand, always-visible emergency link and footer. */
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+    <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] max-md:has-data-bottom-bar:pb-[calc(3.75rem+env(safe-area-inset-bottom))]">
       <a
         href="#conteudo"
         className="sr-only z-10 rounded-lg bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
@@ -29,6 +29,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <EmergencyLink />
         </div>
       </header>
+      {nav}
       <main
         id="conteudo"
         tabIndex={-1}

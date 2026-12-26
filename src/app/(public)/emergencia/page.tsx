@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { ReviewNotice } from "@/components/review-notice";
 import { EMERGENCY_CALL, EMERGENCY_SIGNS } from "@/content/clinical/emergency";
 import type { ClinicalSource } from "@/content/clinical/schema";
+import { formatDate } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Emergência",
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
 
 // Built once as a static file: no login, no database, no third party.
 export const dynamic = "force-static";
-
-const formatDate = (isoDate: string) => isoDate.split("-").reverse().join("/");
 
 const ALL_ITEMS = [EMERGENCY_CALL, ...EMERGENCY_SIGNS];
 const HAS_DRAFT = ALL_ITEMS.some((item) => item.review.status === "draft");

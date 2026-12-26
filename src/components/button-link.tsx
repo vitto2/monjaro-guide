@@ -4,10 +4,12 @@ const VARIANTS = {
   primary: "bg-primary text-surface hover:bg-primary-hover active:bg-primary-hover",
   secondary:
     "border border-control bg-surface text-primary hover:bg-primary-soft active:bg-primary-soft",
+  danger:
+    "border border-emergency bg-surface text-emergency hover:bg-emergency hover:text-surface active:bg-emergency active:text-surface",
 } as const;
 
 export const buttonClass = (variant: keyof typeof VARIANTS) =>
-  `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-center font-semibold transition-colors duration-150 cursor-pointer ${VARIANTS[variant]}`;
+  `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-center font-semibold transition-colors duration-150 cursor-pointer disabled:cursor-wait disabled:opacity-70 ${VARIANTS[variant]}`;
 
 /**
  * A plain anchor on purpose. Moving from a public page to an account page needs a full page
