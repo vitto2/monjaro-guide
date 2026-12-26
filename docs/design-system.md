@@ -65,6 +65,7 @@ As duas fontes são servidas pelo app. Tamanhos em `rem`; títulos e números gr
 ## Componentes
 
 - **`PageHeader`:** faixa escura com título e um ícone pequeno de contorno. Toda tela da conta começa com ela, menos Hoje, que tem o mostrador.
+- **`Tour`:** apresentação do primeiro acesso, em três partes que usam os componentes reais do app. Dá para pular, voltar e deslizar com o dedo. Fica também em Conta. O app não guarda quem já viu.
 - **`IconBadge`:** ícone de contorno sobre fundo `primary-soft`, sempre ao lado do texto.
 - **`Disclosure`:** guarda formulário ou texto longo até a pessoa pedir. Uma tela mostra primeiro o que já se sabe e só depois os campos.
 - **`DateTimeline`:** datas em ordem, com "Agora" entre elas. Só ordena; não diz o que fazer.
@@ -85,7 +86,23 @@ As duas fontes são servidas pelo app. Tamanhos em `rem`; títulos e números gr
 
 ## Movimento
 
-O mostrador aparece com uma transição curta ao abrir a tela. Fora isso, só mudanças de cor de 150 ms e a confirmação de registro salvo. Nada salta nem quica. Com `prefers-reduced-motion`, sem movimento.
+Enjoo é comum neste tratamento, então o movimento é **curto, pequeno e nunca se repete**. Ele serve para mostrar o que mudou.
+
+| Onde | O que acontece |
+|---|---|
+| Abrir uma tela | Os blocos sobem 10 px, um após o outro. A faixa escura já está lá |
+| Mostrador da semana | Enche do dia da caneta até hoje |
+| Menu | A marca desliza até o item no toque, antes de a tela chegar |
+| Escolher o local | A região do corpo aparece no desenho |
+| Registro salvo | O sinal de confirmação se desenha |
+| Linha do tempo | Os pontos surgem em ordem |
+| Botões e painéis | O botão cede ao toque; o painel abre aos poucos |
+| Apresentação | A parte nova vem do lado para onde a pessoa avançou |
+
+- Tudo é CSS, em `globals.css`, sem biblioteca. `data-stagger` anima os itens de uma lista; `data-still` desliga a entrada.
+- **A emergência não tem animação:** tudo aparece de uma vez.
+- Com `prefers-reduced-motion`, sem movimento. `tests/motion.test.ts` cobra essas regras.
+- Só o ícone de "Salvando…" gira, enquanto o app espera.
 
 ## Voz
 

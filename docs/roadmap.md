@@ -14,7 +14,7 @@ Projeto Next.js, PWA instalável, entrar e sair, banco com a primeira migration,
 
 ## Fase 2: cadastro, tratamento, aplicações e escalonamento (entregue, aguardando aprovação)
 
-Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a autorização dos autores. O Modo ED já pode ser ligado no cadastro e em Conta.
+Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a autorização dos autores. O Modo ED já pode ser ligado no cadastro e em Conta. O primeiro acesso abre com uma apresentação de três partes, antes da autorização.
 
 **Pendências, que impedem abrir ao público:**
 - autorização escrita para usar o SCOFF-BR, ou outro instrumento validado e licenciado;
