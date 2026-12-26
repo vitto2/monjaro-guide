@@ -66,7 +66,7 @@ function FilledIn({
           </button>
         </div>
       )}
-      <div ref={fields} hidden={!open}>
+      <div ref={fields} hidden={!open} className={startOpen ? undefined : "animate-rise"}>
         <div className="grid gap-6 sm:grid-cols-2">{children}</div>
       </div>
     </>

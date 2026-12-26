@@ -8,7 +8,7 @@ import {
   getEdMode,
   grantConsent,
   revokeConsent,
-  wasConsentWithdrawn,
+  getPastConsent,
 } from "@/server/records/consent";
 import {
   createInjection,
@@ -75,13 +75,13 @@ describe("consent", () => {
   });
 
   it("keeps the history when withdrawn and given again", async () => {
+    expect(await as(me, getPastConsent)).toBe("none");
     await grant();
     await as(me, revokeConsent);
     expect(await as(me, getActiveConsent)).toBeNull();
-    expect(await as(me, wasConsentWithdrawn)).toBe(true);
+    expect(await as(me, getPastConsent)).toBe("withdrawn");
     await grant();
     expect(await as(me, getActiveConsent)).not.toBeNull();
-    expect(await as(me, wasConsentWithdrawn)).toBe(false);
     expect(await test.db.$count(schema.consents, eq(schema.consents.userId, me))).toBe(2);
   });
 
@@ -90,6 +90,7 @@ describe("consent", () => {
       .insert(schema.consents)
       .values({ userId: me, purpose: "health_data", textVersion: "old" });
     expect(await as(me, getActiveConsent)).toBeNull();
+    expect(await as(me, getPastConsent)).toBe("outdated");
     await grant();
     expect(await as(me, getActiveConsent)).not.toBeNull();
   });

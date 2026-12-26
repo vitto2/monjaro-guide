@@ -58,7 +58,7 @@ export default function HomePage() {
 
       <section className="flex flex-col gap-5">
         <h2 className="text-title font-semibold">O que você vai registrar e consultar</h2>
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {FEATURES.map(({ icon, title, text, soon }) => (
             <li key={title} className="flex flex-wrap gap-4 card p-5">
               <IconBadge icon={icon} />

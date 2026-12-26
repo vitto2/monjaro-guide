@@ -6,22 +6,30 @@ import { redirect } from "next/navigation";
 import { buttonClass } from "@/components/button-link";
 import { ConsentText } from "@/components/consent-text";
 import { PageHeader } from "@/components/page-header";
+import { Tour } from "@/components/tour";
 import { ROUTES } from "@/config/app";
 import { HEALTH_CONSENT } from "@/content/legal/consent";
 import { withCurrentUser } from "@/server/auth/current-user";
-import { getActiveConsent, getEdMode, wasConsentWithdrawn } from "@/server/records/consent";
+import { getActiveConsent, getEdMode, getPastConsent } from "@/server/records/consent";
 import { OnboardingForm } from "./onboarding-form";
 
 export const metadata: Metadata = { title: "Antes de começar" };
 
-export default async function OnboardingPage() {
+/** First access: the presentation, and then the consent. Who has been here before goes straight to it. */
+export default async function OnboardingPage({ searchParams }: PageProps<"/painel/comecar">) {
   await auth.protect();
-  const { consent, withdrawn, edMode } = await withCurrentUser(async (tx, userId) => ({
+  const { consent, past, edMode } = await withCurrentUser(async (tx, userId) => ({
     consent: await getActiveConsent(tx, userId),
-    withdrawn: await wasConsentWithdrawn(tx, userId),
+    past: await getPastConsent(tx, userId),
     edMode: await getEdMode(tx, userId),
   }));
   if (consent) redirect(ROUTES.dashboard);
+  if (past === "none" && (await searchParams).etapa !== "autorizacao")
+    return (
+      <div>
+        <Tour done={{ href: ROUTES.consent, label: "Começar" }} />
+      </div>
+    );
 
   return (
     <div className="flex flex-col gap-8">
@@ -29,7 +37,12 @@ export default async function OnboardingPage() {
         <p className="font-semibold">Passo 1 de 2: sua autorização</p>
       </PageHeader>
       <div className="flex flex-col gap-3">
-        {withdrawn && (
+        {past === "outdated" && (
+          <p className="max-w-[60ch] text-pretty">
+            O texto da autorização mudou desde a última vez. Leia e autorize de novo para continuar.
+          </p>
+        )}
+        {past === "withdrawn" && (
           <p className="max-w-[60ch] text-pretty">
             Sua autorização foi retirada. O app não registra nem mostra seus dados de saúde, e o que
             já estava guardado volta a aparecer se você autorizar de novo.

@@ -16,7 +16,7 @@ export const describe = (name: string, error?: string, hint?: ReactNode) => ({
 export function FieldError({ name, error }: { name: string; error?: string }) {
   if (!error) return null;
   return (
-    <p id={errorId(name)} className="font-semibold text-emergency">
+    <p id={errorId(name)} className="animate-rise font-semibold text-emergency">
       {error}
     </p>
   );
@@ -97,7 +97,7 @@ export function ChoiceField<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-control bg-surface px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
+            className="choice relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-control bg-surface px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
           >
             <input
               type="radio"

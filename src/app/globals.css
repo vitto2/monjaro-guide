@@ -40,11 +40,56 @@
   --text-section: min(1.25rem, 7.5vw);
   --text-section--line-height: 1.3;
 
-  --animate-appear: appear 240ms ease-out;
+  /*
+   * Motion: short, small and never in a loop, because nausea is common in this treatment.
+   * "backwards" keeps the first frame during the delay and leaves nothing behind at the end.
+   */
+  --animate-appear: appear 300ms ease-out backwards;
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-draw: draw 320ms ease-out backwards;
+  --animate-mark: mark 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-grow: grow 300ms ease-out backwards;
+  --animate-from-right: from-right 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-from-left: from-left 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 
   @keyframes appear {
     from {
       opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.625rem;
+    }
+  }
+  /* For a line with pathLength="1" and a dash of 1.1. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1.1;
+    }
+  }
+  @keyframes mark {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+  @keyframes grow {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes from-right {
+    from {
+      opacity: 0;
+      translate: 1.5rem 0;
+    }
+  }
+  @keyframes from-left {
+    from {
+      opacity: 0;
+      translate: -1.5rem 0;
     }
   }
 }
@@ -54,6 +99,58 @@
   border: 1px solid var(--color-border);
   border-radius: 0.875rem;
   background-color: var(--color-surface);
+}
+
+/*
+ * Every page builds up when it opens, block after block. The deep band is already there, and only
+ * what is on it moves. A page marked with data-still does not animate.
+ */
+@layer components {
+  main > :not([data-still]) > :not([data-deep], [data-stagger], :has(> [data-deep])),
+  main > :not([data-still]) > :has(> [data-deep]) > :not([data-deep]),
+  [data-deep] > *,
+  [data-stagger] > * {
+    animation: var(--animate-rise);
+
+    &:nth-child(2) {
+      animation-delay: 60ms;
+    }
+    &:nth-child(3) {
+      animation-delay: 120ms;
+    }
+    &:nth-child(n + 4) {
+      animation-delay: 180ms;
+    }
+  }
+
+  /* The highlighted area of the body shows up when its option is chosen. */
+  .site-area {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .choice:has(:checked) .site-area {
+    animation: var(--animate-mark);
+  }
+  [data-mark-demo] .site-area {
+    animation: var(--animate-mark);
+    animation-delay: var(--mark-delay);
+  }
+
+  /* Opens smoothly where the browser can do it, and at once where it cannot. */
+  .disclosure {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 280ms ease-out,
+        content-visibility 280ms allow-discrete;
+    }
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
 }
 
 @layer base {

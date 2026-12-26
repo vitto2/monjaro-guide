@@ -1,7 +1,11 @@
 import type { TimelineEntry } from "@/lib/timeline";
 
 /** Dates in order, with "now" among them. It only orders them. */
-export function DateTimeline({ entries }: { entries: TimelineEntry[] }) {
+export function DateTimeline({
+  entries,
+}: {
+  entries: Pick<TimelineEntry, "label" | "text" | "isNow">[];
+}) {
   return (
     <ol className="flex flex-col">
       {entries.map(({ label, text, isNow }, index) => (
@@ -9,12 +13,14 @@ export function DateTimeline({ entries }: { entries: TimelineEntry[] }) {
           {index < entries.length - 1 && (
             <span
               aria-hidden="true"
-              className="absolute top-3 -bottom-2 left-[0.4375rem] w-px bg-control"
+              style={{ animationDelay: `${150 + index * 180}ms` }}
+              className="absolute top-3 -bottom-2 left-[0.4375rem] w-px origin-top animate-grow bg-control"
             />
           )}
           <span
             aria-hidden="true"
-            className={`relative mt-1 size-[0.9375rem] shrink-0 rounded-full border-2 border-primary ${isNow ? "bg-primary" : "bg-background"}`}
+            style={{ animationDelay: `${index * 180}ms` }}
+            className={`relative mt-1 size-[0.9375rem] shrink-0 animate-mark rounded-full border-2 border-primary ${isNow ? "bg-primary" : "bg-background"}`}
           />
           <div
             className={

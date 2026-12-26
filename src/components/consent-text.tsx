@@ -11,12 +11,12 @@ export function ConsentText() {
     <section aria-label="Autorização para dados de saúde" className="flex flex-col gap-5">
       <dl className="flex flex-col gap-5">
         {HEALTH_CONSENT.topics.map(({ title, text }, index) => (
-          <div key={title} className="flex gap-4">
+          <div key={title} className="flex flex-wrap gap-4">
             <dt className="contents">
               <IconBadge icon={ICONS[index] ?? Archive} />
               <span className="sr-only">{title}</span>
             </dt>
-            <dd className="min-w-0 text-pretty">
+            <dd className="min-w-0 flex-1 basis-44 text-pretty">
               <span aria-hidden="true" className="block font-display font-semibold">
                 {title}
               </span>

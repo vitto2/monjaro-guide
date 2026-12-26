@@ -45,7 +45,7 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
           <h2 className="text-section font-semibold first-letter:uppercase">
             {formatMonth(`${month}-01`)}
           </h2>
-          <ul className="divide-y divide-border card">
+          <ul data-stagger className="divide-y divide-border card">
             {injections
               .filter(({ injectedAt }) => monthOf(injectedAt) === month)
               .map((injection) => {

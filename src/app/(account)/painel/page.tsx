@@ -69,7 +69,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/painel
 
       <SavedNotice show={(await searchParams).salvo === "1"} />
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-4">
+      <div
+        data-stagger
+        className="grid grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-4"
+      >
         {last && lastDate && (
           <section className={tileClass}>
             <h2 className="font-display font-semibold">Última aplicação</h2>

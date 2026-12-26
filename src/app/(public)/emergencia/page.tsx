@@ -21,7 +21,8 @@ const SOURCES: ClinicalSource[] = [
 
 export default function EmergencyPage() {
   return (
-    <div className="flex flex-col gap-10">
+    // No entrance animation: in an emergency, everything is there at once.
+    <div data-still className="flex flex-col gap-10">
       <section className="-mx-4 -mt-6 flex flex-col gap-4 border-b border-emergency bg-emergency-soft px-4 pt-6 pb-8 md:mx-0 md:mt-0 md:rounded-xl md:border md:px-6">
         <h1 className="text-title font-semibold">Emergência</h1>
         <p className="max-w-[60ch] text-lg">Se você acha que é grave, ligue agora.</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { buttonClass } from "@/components/button-link";
 import { EMPTY_FORM, type FormState } from "@/lib/form-state";
@@ -34,6 +35,12 @@ export function ActionForm({
         {children(state)}
       </div>
       <button type="submit" disabled={pending} className={buttonClass("primary")}>
+        {pending && (
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-5 shrink-0 animate-spin motion-reduce:hidden"
+          />
+        )}
         {pending ? "Salvando…" : submitLabel}
       </button>
     </form>

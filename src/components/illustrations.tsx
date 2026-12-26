@@ -99,7 +99,15 @@ export function SitePicture({ site, className }: { site: Site; className?: strin
         <path d={HALF_BODY} transform="matrix(-1 0 0 1 80 0)" />
       </g>
       {AREAS[site].map(([cx, cy, rx, ry]) => (
-        <ellipse key={cx} cx={cx} cy={cy} rx={rx} ry={ry} fill="var(--color-primary)" />
+        <ellipse
+          key={cx}
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          fill="var(--color-primary)"
+          className="site-area"
+        />
       ))}
     </svg>
   );

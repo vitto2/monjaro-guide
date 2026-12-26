@@ -15,14 +15,16 @@ export async function getActiveConsent(db: Database, userId: string) {
   return consent ?? null;
 }
 
-export async function wasConsentWithdrawn(db: Database, userId: string) {
+/** For someone without an active consent: whether it is the first time, and why it ended if not. */
+export async function getPastConsent(db: Database, userId: string) {
   const [last] = await db
-    .select({ revokedAt: consents.revokedAt, version: consents.textVersion })
+    .select({ revokedAt: consents.revokedAt })
     .from(consents)
     .where(eq(consents.userId, userId))
     .orderBy(desc(consents.grantedAt))
     .limit(1);
-  return Boolean(last?.revokedAt);
+  if (!last) return "none";
+  return last.revokedAt ? "withdrawn" : "outdated";
 }
 
 export async function grantConsent(db: Database, userId: string, { edMode }: { edMode: boolean }) {

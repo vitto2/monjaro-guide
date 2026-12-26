@@ -14,6 +14,8 @@ export const ROUTES = {
   signUp: "/cadastro",
   dashboard: "/painel",
   onboarding: "/painel/comecar",
+  consent: "/painel/comecar?etapa=autorizacao",
+  tour: "/painel/apresentacao",
   treatment: "/painel/tratamento",
   injections: "/painel/aplicacoes",
   newInjection: "/painel/aplicacoes/nova",

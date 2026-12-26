@@ -7,6 +7,8 @@ const CENTER = { x: 170, y: 172 };
 const RADIUS = 132;
 const STEP = 180 / 7;
 const GAP = 3.5;
+/** Milliseconds between one day and the next while the gauge fills up. */
+const DRAW = 150;
 
 /** Rounded so the server and the browser write the same number. */
 function pointAt(degrees: number, radius: number) {
@@ -25,7 +27,7 @@ function segment(index: number) {
 
 /**
  * Signature element: the week as a gauge that starts on the injection day, not on Monday. It only
- * says where the week is. Color is never the only sign: the injection day has a syringe, and today
+ * says where the week is, and it fills up to today when the screen opens. Color is never the only sign: the injection day has a syringe, and today
  * is thicker and says "hoje".
  */
 export function WeekArc({ days, children }: { days: WeekDay[]; children: ReactNode }) {
@@ -46,12 +48,26 @@ export function WeekArc({ days, children }: { days: WeekDay[]; children: ReactNo
               ? "var(--color-accent)"
               : isToday
                 ? "var(--color-surface)"
-                : index < passed
-                  ? "var(--color-deep-passed)"
-                  : "var(--color-deep-track)";
+                : "var(--color-deep-passed)";
           return (
             <g key={date}>
-              <path d={segment(index)} fill="none" stroke={color} strokeWidth={isToday ? 16 : 7} />
+              <path
+                d={segment(index)}
+                fill="none"
+                stroke="var(--color-deep-track)"
+                strokeWidth="7"
+              />
+              {(index <= passed || number === 1) && (
+                <path
+                  d={segment(index)}
+                  pathLength="1"
+                  fill="none"
+                  stroke={color}
+                  strokeWidth={isToday ? 16 : 7}
+                  className="animate-draw [stroke-dasharray:1.1]"
+                  style={{ animationDelay: `${300 + index * DRAW}ms` }}
+                />
+              )}
               <text
                 x={label.x}
                 y={label.y + 5}

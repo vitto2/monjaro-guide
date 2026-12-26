@@ -1,6 +1,13 @@
 import { SignOutButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { ClipboardPenLine, CircleUserRound, EyeOff, LogOut, ShieldCheck } from "lucide-react";
+import {
+  CirclePlay,
+  ClipboardPenLine,
+  CircleUserRound,
+  EyeOff,
+  LogOut,
+  ShieldCheck,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { buttonClass } from "@/components/button-link";
 import { ConfirmAction } from "@/components/confirm-action";
@@ -33,6 +40,12 @@ export default async function AccountPage() {
           icon={ClipboardPenLine}
           title="Tratamento"
           note="Medicamento, início e doses da receita"
+        />
+        <TileLink
+          href={ROUTES.tour}
+          icon={CirclePlay}
+          title="Como o app funciona"
+          note="A apresentação do primeiro acesso"
         />
       </div>
 

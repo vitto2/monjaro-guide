@@ -30,7 +30,10 @@ export function ConfirmAction({
       <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-muted underline underline-offset-4">
         {summary}
       </summary>
-      <form action={action} className="mt-3 flex flex-col items-start gap-3">
+      <form
+        action={action}
+        className="mt-3 flex flex-col items-start gap-3 group-open:animate-rise"
+      >
         <p className="max-w-[60ch] text-pretty">{children}</p>
         <ConfirmButton>{confirmLabel}</ConfirmButton>
       </form>
