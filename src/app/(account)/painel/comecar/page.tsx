@@ -1,9 +1,11 @@
 import { SignOutButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
+import { HeartHandshake } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { buttonClass } from "@/components/button-link";
 import { ConsentText } from "@/components/consent-text";
+import { PageHeader } from "@/components/page-header";
 import { ROUTES } from "@/config/app";
 import { HEALTH_CONSENT } from "@/content/legal/consent";
 import { withCurrentUser } from "@/server/auth/current-user";
@@ -23,8 +25,10 @@ export default async function OnboardingPage() {
 
   return (
     <div className="flex flex-col gap-8">
+      <PageHeader title="Antes de começar" icon={HeartHandshake}>
+        <p className="font-semibold">Passo 1 de 2: sua autorização</p>
+      </PageHeader>
       <div className="flex flex-col gap-3">
-        <h1 className="text-title font-bold">Antes de começar</h1>
         {withdrawn && (
           <p className="max-w-[60ch] text-pretty">
             Sua autorização foi retirada. O app não registra nem mostra seus dados de saúde, e o que

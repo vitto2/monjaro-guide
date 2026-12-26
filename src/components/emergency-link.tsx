@@ -9,7 +9,7 @@ export function EmergencyLink() {
   return (
     <a
       href={ROUTES.emergency}
-      className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold text-emergency transition-colors duration-150 hover:bg-surface"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emergency-soft px-4 font-display font-semibold text-emergency transition-colors duration-150 hover:bg-emergency hover:text-surface"
     >
       <Phone aria-hidden="true" className="size-5 shrink-0" />
       Emergência

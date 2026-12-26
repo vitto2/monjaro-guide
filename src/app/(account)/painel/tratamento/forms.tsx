@@ -1,12 +1,24 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { ActionForm } from "@/components/form/action-form";
 import { ChoiceField, TextField } from "@/components/form/field";
 import type { FormState } from "@/lib/form-state";
+import { PenPicture, VialPicture } from "@/components/illustrations";
 import { PRESENTATIONS, type Presentation } from "@/lib/records";
 import { addDose, editTreatment, startTreatment } from "./actions";
 
 const DOSE_HINT = "Copie da sua receita, em mg. O app não sugere nem confere a dose.";
+
+const PICTURES: Record<Presentation, ReactNode> = {
+  pen: (
+    <span className="flex h-20 items-center">
+      <PenPicture className="w-28 max-w-full" />
+    </span>
+  ),
+  vial: <VialPicture className="h-20" />,
+};
+const OPTIONS = PRESENTATIONS.map((option) => ({ ...option, picture: PICTURES[option.value] }));
 
 type Defaults = { presentation?: Presentation; startedOn?: string };
 
@@ -24,7 +36,7 @@ function TreatmentFields({
       <ChoiceField
         name="presentation"
         label="Como é o seu medicamento?"
-        options={PRESENTATIONS}
+        options={OPTIONS}
         error={errors.presentation}
         defaultValue={values.presentation ?? defaults.presentation}
       />

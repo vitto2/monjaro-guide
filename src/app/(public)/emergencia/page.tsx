@@ -22,17 +22,17 @@ const SOURCES: ClinicalSource[] = [
 export default function EmergencyPage() {
   return (
     <div className="flex flex-col gap-10">
-      <section className="flex flex-col gap-4">
-        <h1 className="text-title font-bold">Emergência</h1>
+      <section className="-mx-4 -mt-6 flex flex-col gap-4 rounded-b-[2.5rem] bg-emergency-soft px-4 pt-6 pb-8 md:mx-0 md:mt-0 md:rounded-[2.5rem] md:px-8">
+        <h1 className="text-[min(2.25rem,11vw)] leading-tight font-extrabold">Emergência</h1>
         <p className="max-w-[60ch] text-lg">Se você acha que é grave, ligue agora.</p>
         <a
           href="tel:192"
-          className="flex min-h-20 items-center justify-center gap-4 rounded-xl bg-emergency px-5 py-4 text-3xl font-bold text-surface transition-colors duration-150 hover:bg-emergency-hover active:bg-emergency-hover"
+          className="flex min-h-20 flex-wrap items-center justify-center gap-4 rounded-[2.5rem] bg-emergency px-5 py-4 text-center font-display text-[min(1.875rem,10vw)] leading-tight font-bold text-surface transition-colors duration-150 hover:bg-emergency-hover active:bg-emergency-hover"
         >
           <Phone aria-hidden="true" className="size-8 shrink-0" />
           Ligar 192 (SAMU)
         </a>
-        <p className="text-muted">{EMERGENCY_CALL.text}</p>
+        <p>{EMERGENCY_CALL.text}</p>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -43,10 +43,10 @@ export default function EmergencyPage() {
             esteja aqui.
           </ReviewNotice>
         )}
-        <ul className="divide-y divide-border">
+        <ul className="flex flex-col gap-3">
           {EMERGENCY_SIGNS.map((item) => (
-            <li key={item.id} className="py-4">
-              <h3 className="font-semibold">{item.title}</h3>
+            <li key={item.id} className="rounded-3xl bg-panel p-5">
+              <h3 className="text-lg leading-tight font-bold">{item.title}</h3>
               <p className="mt-1 max-w-[60ch] text-pretty">{item.text}</p>
               {item.phone && (
                 <a

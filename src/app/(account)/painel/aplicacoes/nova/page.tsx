@@ -1,6 +1,9 @@
 import { auth } from "@clerk/nextjs/server";
+import { Syringe } from "lucide-react";
 import type { Metadata } from "next";
+import { Disclosure } from "@/components/disclosure";
 import { LeafletRule } from "@/components/leaflet-rule";
+import { PageHeader } from "@/components/page-header";
 import { ROUTES } from "@/config/app";
 import { LEAFLET_RULES } from "@/content/clinical/rules";
 import { toLocalDateTime } from "@/lib/dates";
@@ -27,7 +30,7 @@ export default async function NewInjectionPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-title font-bold">Registrar aplicação</h1>
+      <PageHeader title="Registrar aplicação" icon={Syringe} />
       <InjectionForm
         action={addInjection}
         submitLabel="Salvar aplicação"
@@ -46,10 +49,9 @@ export default async function NewInjectionPage() {
         </a>
         .
       </p>
-      <section className="flex flex-col gap-3">
-        <h2 className="text-section font-bold">O que a bula diz sobre o local</h2>
+      <Disclosure summary="O que a bula diz sobre o local">
         <LeafletRule rule={LEAFLET_RULES[treatment.presentation].site} />
-      </section>
+      </Disclosure>
     </div>
   );
 }

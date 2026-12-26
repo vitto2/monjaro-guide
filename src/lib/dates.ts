@@ -45,9 +45,30 @@ const shortWeekday = weekday("short");
 const longWeekday = weekday("long");
 const noon = (date: string) => new Date(`${date}T12:00:00Z`);
 
+/** 0 is Sunday. */
+export const weekdayOf = (date: string) => noon(date).getUTCDay();
+
 export const formatShortWeekday = (date: string) =>
   shortWeekday.format(noon(date)).replace(".", "");
 export const formatLongWeekday = (date: string) => longWeekday.format(noon(date));
+
+const monthAndYear = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "UTC",
+  month: "long",
+  year: "numeric",
+});
+export const formatMonth = (date: string) => monthAndYear.format(noon(date));
+
+const longDay = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "UTC",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+/** "quinta-feira, 8 de janeiro" */
+export const formatLongDay = (date: string) => longDay.format(noon(date));
+
+export const formatTime = (instant: Date) => toLocalDateTime(instant).slice(11);
 
 /** "quinta-feira, 08/01/2026, às 09:00" */
 export function formatDateTime(instant: Date) {

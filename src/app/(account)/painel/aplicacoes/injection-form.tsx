@@ -1,8 +1,73 @@
 "use client";
 
+import { CalendarClock, Syringe } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ActionForm, type FormAction } from "@/components/form/action-form";
 import { ChoiceField, describe, Field, inputClass, TextField } from "@/components/form/field";
+import { SitePicture } from "@/components/illustrations";
+import { formatDate } from "@/lib/dates";
 import { NOTES_MAX, SITES, type Site } from "@/lib/records";
+
+/**
+ * Shows the values that come filled in, and the fields only when someone wants to change them.
+ * The fields are always in the form, so what is on the screen is what gets saved.
+ */
+function FilledIn({
+  injectedAt,
+  doseMg,
+  startOpen,
+  children,
+}: {
+  injectedAt: string;
+  doseMg: string;
+  startOpen: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  const fields = useRef<HTMLDivElement>(null);
+  const [date = "", time = ""] = injectedAt.split("T");
+
+  return (
+    <>
+      {!open && (
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-3xl bg-panel p-5">
+          <dl className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <dt>
+                <CalendarClock aria-hidden="true" className="size-6 text-primary" />
+                <span className="sr-only">Data e hora</span>
+              </dt>
+              <dd className="font-semibold">
+                {formatDate(date)}, às {time}
+              </dd>
+            </div>
+            <div className="flex items-center gap-3">
+              <dt>
+                <Syringe aria-hidden="true" className="size-6 text-primary" />
+                <span className="sr-only">Dose aplicada</span>
+              </dt>
+              <dd className="font-semibold">{doseMg} mg, a dose da receita</dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+            onClick={() => {
+              flushSync(() => setOpen(true));
+              fields.current?.querySelector("input")?.focus();
+            }}
+            className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary underline underline-offset-4"
+          >
+            Mudar data, hora ou dose
+          </button>
+        </div>
+      )}
+      <div ref={fields} hidden={!open}>
+        <div className="grid gap-6 sm:grid-cols-2">{children}</div>
+      </div>
+    </>
+  );
+}
 
 /** Date, time and dose come filled in, so the usual record is: choose the site and save. */
 export function InjectionForm({
@@ -22,12 +87,13 @@ export function InjectionForm({
 }) {
   const options = SITES.map((site) => ({
     ...site,
+    picture: <SitePicture site={site.value} className="h-24" />,
     note: site.value === lastSite ? "Local da última vez" : undefined,
   }));
 
   return (
     <ActionForm action={action} submitLabel={submitLabel}>
-      {({ errors, values }) => (
+      {({ errors, values, attempt }) => (
         <>
           <ChoiceField
             name="site"
@@ -37,7 +103,11 @@ export function InjectionForm({
             error={errors.site}
             defaultValue={values.site ?? defaults.site}
           />
-          <div className="grid gap-6 sm:grid-cols-2">
+          <FilledIn
+            {...defaults}
+            // Open when correcting a record, and after an error: the message may be in here.
+            startOpen={attempt > 0 || defaults.site !== undefined}
+          >
             <TextField
               name="injectedAt"
               type="datetime-local"
@@ -55,12 +125,12 @@ export function InjectionForm({
               error={errors.doseMg}
               defaultValue={values.doseMg ?? defaults.doseMg}
             />
-          </div>
+          </FilledIn>
           <Field name="notes" label="Observações (opcional)" error={errors.notes}>
             <textarea
               id="notes"
               name="notes"
-              rows={3}
+              rows={2}
               maxLength={NOTES_MAX}
               autoComplete="off"
               className={inputClass}

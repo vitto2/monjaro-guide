@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP, ROUTES } from "@/config/app";
 import { EmergencyLink } from "./emergency-link";
+import { SunShape } from "./illustrations";
 
 const FOOTER_LINKS = [
   { href: ROUTES.privacy, label: "Privacidade" },
@@ -11,19 +12,20 @@ const FOOTER_LINKS = [
 /** Shared frame: skip link, brand, always-visible emergency link and footer. */
 export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] max-md:has-data-bottom-bar:pb-[calc(3.75rem+env(safe-area-inset-bottom))]">
+    <div className="group/shell flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] max-md:has-data-bottom-bar:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
       <a
         href="#conteudo"
-        className="sr-only z-10 rounded-lg bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+        className="sr-only z-10 rounded-lg bg-surface px-4 py-3 font-semibold text-primary focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-full"
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-[5] border-b border-border bg-background pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-2 px-4 py-2 md:px-6">
+      <header className="sticky top-0 z-[5] bg-background pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-2 px-4 py-2 group-has-data-wide/shell:max-w-5xl md:px-6">
           <Link
             href={ROUTES.home}
-            className="inline-flex min-h-11 items-center font-bold text-primary"
+            className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-bold text-primary"
           >
+            <SunShape fill="var(--color-day-0)" className="size-7" />
             {APP.name}
           </Link>
           <EmergencyLink />
@@ -33,12 +35,12 @@ export function SiteShell({ children, nav }: { children: ReactNode; nav?: ReactN
       <main
         id="conteudo"
         tabIndex={-1}
-        className="mx-auto w-full max-w-2xl grow px-4 py-8 outline-none md:px-6 md:py-12"
+        className="mx-auto w-full max-w-2xl grow px-4 py-6 outline-none group-has-data-wide/shell:max-w-5xl md:px-6 md:py-8"
       >
         {children}
       </main>
-      <footer className="border-t border-border">
-        <div className="mx-auto w-full max-w-2xl px-4 py-6 text-sm text-muted md:px-6">
+      <footer className="mt-6 bg-panel">
+        <div className="mx-auto w-full max-w-2xl px-4 py-6 text-sm text-muted group-has-data-wide/shell:max-w-5xl md:px-6">
           <p>
             Este app não faz diagnóstico, não prescreve e não substitui o profissional que acompanha
             você.

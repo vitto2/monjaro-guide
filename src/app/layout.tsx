@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Gabarito } from "next/font/google";
 import type { ReactNode } from "react";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { APP } from "@/config/app";
@@ -16,6 +16,9 @@ const atkinson = Atkinson_Hyperlegible_Next({
   fallback: ["system-ui", "sans-serif"],
 });
 
+// Titles, buttons and big numbers.
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
+
 export const metadata: Metadata = {
   title: { default: APP.name, template: `%s | ${APP.name}` },
   description: APP.description,
@@ -25,13 +28,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f6f8",
+  themeColor: "#ffffff",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={atkinson.variable}>
+    <html lang="pt-BR" className={`${atkinson.variable} ${gabarito.variable}`}>
       <body>
         {children}
         <ServiceWorkerRegister />

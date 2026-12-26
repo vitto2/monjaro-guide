@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputClass =
-  "min-h-12 w-full rounded-lg border border-control bg-surface px-3 py-2 text-base aria-invalid:border-2 aria-invalid:border-emergency";
+  "min-h-13 w-full rounded-2xl border-2 border-control bg-surface px-4 py-2 text-base aria-invalid:border-emergency";
 
 export const errorId = (name: string) => `${name}-erro`;
 const hintId = (name: string) => `${name}-ajuda`;
@@ -33,7 +33,7 @@ export function Field({
 }: FieldProps & { children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="font-semibold">
+      <label htmlFor={name} className="font-display text-lg font-semibold">
         {label}
       </label>
       {hint && (
@@ -82,22 +82,22 @@ export function ChoiceField<T extends string>({
   options,
   defaultValue,
 }: FieldProps & {
-  options: readonly { value: T; label: string; note?: string }[];
+  options: readonly { value: T; label: string; note?: string; picture?: ReactNode }[];
   defaultValue?: string;
 }) {
   return (
     <fieldset className="flex min-w-0 flex-col gap-2" {...describe(name, error, hint)}>
-      <legend className="mb-2 font-semibold">{label}</legend>
+      <legend className="mb-2 font-display text-section font-bold">{label}</legend>
       {hint && (
         <p id={hintId(name)} className="max-w-[60ch] text-sm text-muted">
           {hint}
         </p>
       )}
-      <div className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(5.25rem,100%),1fr))] gap-2 sm:gap-3">
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-control bg-surface px-4 py-2 transition-colors duration-150 hover:bg-primary-soft has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
+            className="relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-3xl border-2 border-border bg-panel px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-control has-checked:border-foreground has-checked:bg-today"
           >
             <input
               type="radio"
@@ -105,11 +105,16 @@ export function ChoiceField<T extends string>({
               value={option.value}
               defaultChecked={defaultValue === option.value}
               required
-              className="size-5 shrink-0 accent-primary"
+              className="absolute top-3 right-3 size-5 accent-foreground"
             />
-            <span>
-              <span className="block font-semibold">{option.label}</span>
-              {option.note && <span className="block text-sm text-muted">{option.note}</span>}
+            {option.picture}
+            <span className="min-w-0">
+              <span className="block font-display leading-tight font-semibold hyphens-auto">
+                {option.label}
+              </span>
+              {option.note && (
+                <span className="mt-1 block text-sm leading-tight">{option.note}</span>
+              )}
             </span>
           </label>
         ))}
@@ -128,18 +133,18 @@ export function CheckField({
 }: FieldProps & { defaultChecked?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
+      <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 border-border p-4 transition-colors duration-150 hover:border-control has-checked:border-foreground has-checked:bg-today-soft">
         <input
           type="checkbox"
           name={name}
           defaultChecked={defaultChecked}
-          className="mt-0.5 size-5 shrink-0 accent-primary"
+          className="mt-0.5 size-5 shrink-0 accent-foreground"
           {...describe(name, error, hint)}
         />
         <span className="max-w-[60ch] font-semibold">{label}</span>
       </label>
       {hint && (
-        <p id={hintId(name)} className="max-w-[60ch] pl-8 text-sm text-muted">
+        <p id={hintId(name)} className="max-w-[60ch] px-1 pt-1 text-sm text-muted">
           {hint}
         </p>
       )}

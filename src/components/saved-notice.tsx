@@ -2,10 +2,15 @@ import { Check } from "lucide-react";
 
 export function SavedNotice({ show }: { show: boolean }) {
   return (
-    <div role="status">
+    <div role="status" className="empty:hidden">
       {show && (
-        <p className="flex items-center gap-2 font-semibold text-success">
-          <Check aria-hidden="true" className="size-5 shrink-0" />
+        <p className="flex animate-pop items-center gap-3 rounded-2xl bg-success-soft px-4 py-3 font-semibold text-success">
+          <span
+            aria-hidden="true"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-success text-surface"
+          >
+            <Check strokeWidth={3} className="size-5" />
+          </span>
           Registro salvo
         </p>
       )}

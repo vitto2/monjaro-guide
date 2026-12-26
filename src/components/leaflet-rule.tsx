@@ -1,15 +1,19 @@
+import { FileClock } from "lucide-react";
 import type { ClinicalItem } from "@/content/clinical/schema";
 import { formatDate } from "@/lib/dates";
-import { ReviewNotice } from "./review-notice";
 
 /** A word-for-word quote with its source. The status is always next to a draft. */
 export function LeafletRule({ rule }: { rule: ClinicalItem }) {
   const { source } = rule;
   return (
-    <figure className="flex flex-col gap-3">
-      <blockquote className="max-w-[60ch] border-l-4 border-control pl-4 text-pretty">
-        “{rule.text}”
-      </blockquote>
+    <figure className="flex flex-col items-start gap-3 rounded-3xl bg-panel p-5">
+      {rule.review.status === "draft" && (
+        <p className="inline-flex items-center gap-2 rounded-full bg-notice px-3 py-1 text-sm font-semibold text-notice-text">
+          <FileClock aria-hidden="true" className="size-4 shrink-0" />
+          Conteúdo em revisão
+        </p>
+      )}
+      <blockquote className="max-w-[60ch] text-pretty">“{rule.text}”</blockquote>
       <figcaption className="text-sm text-muted">
         <a
           href={source.url}
@@ -24,13 +28,13 @@ export function LeafletRule({ rule }: { rule: ClinicalItem }) {
             ? `Aprovada pela Anvisa em ${formatDate(source.documentDate)}.`
             : "O documento não informa a data de aprovação."}
         </span>
+        {rule.review.status === "draft" && (
+          <span className="block">
+            Ainda não foi conferido por um profissional de saúde. Confira com a bula do seu
+            medicamento.
+          </span>
+        )}
       </figcaption>
-      {rule.review.status === "draft" && (
-        <ReviewNotice title="Conteúdo em revisão">
-          Ainda não foi conferido por um profissional de saúde. Confira com a bula do seu
-          medicamento.
-        </ReviewNotice>
-      )}
     </figure>
   );
 }
