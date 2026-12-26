@@ -6,45 +6,50 @@ A pesquisa por trás destas escolhas está em `docs/pesquisa-ui.md`.
 
 ## Conceito
 
-A vida de quem usa o app gira em torno da semana entre uma aplicação e outra. **Cada dia da semana tem uma cor**, e o app inteiro muda de cor conforme o dia de hoje: amarelo no domingo, azul na segunda, verde-limão no sábado.
+Um app de saúde para adultos: **sóbrio, preciso e calmo, sem ser frio**. A vida de quem usa gira em torno da semana entre uma aplicação e outra, e a tela responde primeiro a isso.
 
-O elemento marcante é o **arco da semana** (`WeekArc`): sete círculos que começam no dia da caneta, não na segunda-feira, com o dia atual em letras grandes no centro. O resto usa formas simples e fundo claro, para a cor não cansar quem está enjoado.
+O elemento marcante é o **mostrador da semana** (`WeekArc`): um arco fino de sete trechos que começa no dia da caneta, não na segunda-feira, com o dia atual em letras grandes no centro. O resto é quieto.
+
+A versão anterior dava uma cor viva a cada dia da semana. Foi trocada em dezembro de 2026, porque parecia um app infantil. Não volte a ela.
 
 ## Cores
 
+Um tom profundo domina, um único destaque aparece pouco, e o resto é neutro.
+
 | Token | Valor | Uso |
 |---|---|---|
-| `day-0` a `day-6` | `#FFCB3D` `#74C7FF` `#5EDCAB` `#C3ABFF` `#FFA552` `#FF9FC6` `#C3E34F` | Domingo a sábado, sempre com texto `foreground` |
-| `today` | cor do dia | `bg-today`: topo das telas, ícones, item atual do menu. Nas páginas públicas, vira `primary-soft` |
-| `background`, `surface` | `#FFFFFF` | Fundo da página, campos |
-| `panel` | `#EEF6F7` | Blocos de conteúdo |
-| `foreground` | `#10313B` | Texto principal e o dia de hoje no arco |
-| `muted` | `#45606A` | Texto secundário |
-| `border`, `control` | `#D5E3E6`, `#6A838C` | Divisória decorativa; contorno de campo |
-| `primary`, `primary-hover`, `primary-soft` | `#00596B`, `#003F4D`, `#D6EEF1` | Ação principal, links e foco |
-| `emergency`, `-hover`, `-soft` | `#B3261E`, `#8F1E18`, `#FDE8E5` | Só emergência, erro e exclusão |
-| `success`, `success-soft` | `#0F5F3C`, `#D3F5E4` | Registro salvo |
-| `notice`, `notice-text` | `#FFF0C2`, `#5C4100` | Conteúdo em revisão |
+| `deep`, `deep-text` | `#0B3B47`, `#C3D9DE` | Topo das telas e o texto de apoio sobre ele |
+| `deep-passed`, `deep-track` | `#9BCAD3`, `#5F8D99` | Dias que passaram e dias que faltam no mostrador |
+| `accent`, `accent-hover` | `#E9B15F`, `#F3C684` | Âmbar: só o dia da caneta e a ação principal sobre o topo escuro |
+| `primary`, `-hover`, `-soft` | `#0B5566`, `#083F4C`, `#E2EDF0` | Botões, links, foco e item escolhido |
+| `background`, `surface` | `#F4F7F8`, `#FFFFFF` | Fundo da página; cartões e campos |
+| `foreground`, `muted` | `#14282F`, `#50636B` | Texto principal e secundário |
+| `border`, `control` | `#D9E2E5`, `#6B7F87` | Contorno de cartão; contorno de campo |
+| `figure` | `#B4C8CE` | Corpo no desenho dos locais de aplicação |
+| `emergency`, `-hover`, `-soft` | `#B3261E`, `#8F1E18`, `#FBEAE8` | Só emergência, erro e exclusão |
+| `success`, `success-soft` | `#0F5F3C`, `#E0F1E8` | Registro salvo |
+| `notice`, `notice-text` | `#FBF1D9`, `#5C4100` | Conteúdo em revisão |
 
 Regras:
 
-- A cor do dia só diz qual é o dia da semana. **Nunca** indica dose, sintoma, prazo ou se algo está bom ou ruim.
-- Vermelho não é cor de nenhum dia. Assim, vermelho na tela sempre quer dizer emergência ou erro.
-- Cor nunca é o único sinal: o dia da caneta tem forma própria e seringa; hoje é escuro, maior e diz "hoje".
+- O mostrador só diz em que dia da semana a pessoa está. Cor **nunca** indica dose, sintoma, prazo ou se algo está bom ou ruim.
+- Vermelho na tela sempre quer dizer emergência, erro ou exclusão.
+- Cor nunca é o único sinal: o dia da caneta tem uma seringa; hoje é mais grosso e diz "hoje".
+- Não acrescente uma segunda cor de destaque. Se algo precisa de atenção, use tamanho e posição.
 - `tests/contrast.test.ts` barra combinações abaixo de 4,5:1 em texto e 3:1 em formas. As cores do login ficam repetidas em `src/app/(account)/layout.tsx`.
 - Tema claro apenas no MVP.
 
 ## Tipografia
 
-- **Gabarito** (`font-display`): títulos, botões, menu e números grandes. Arredondada e forte, dá a voz do app.
+- **Instrument Sans** (`font-display`): títulos, botões, menu e números grandes. Discreta e precisa, em peso médio.
 - **Atkinson Hyperlegible Next** (`font-sans`): textos e formulários. Desenhada para baixa visão, com letras difíceis de confundir.
 
 | Papel | Tamanho | Peso |
 |---|---|---|
-| Número do dia | até 60 px | 800 |
-| Título da página | 32 px | 800 |
-| Título de seção | 22 px | 700 |
-| Rótulo e botão | 18 px | 600 |
+| Número do dia | até 60 px | 500 |
+| Título da página | 28 px | 600 |
+| Título de seção | 20 px | 600 |
+| Rótulo e botão | 16 a 18 px | 600 |
 | Texto | 16 px, linha 1,5 | 400 |
 | Apoio | 14 px | 400 |
 
@@ -54,13 +59,13 @@ As duas fontes são servidas pelo app. Tamanhos em `rem`; títulos e números gr
 
 - Escala: 4, 8, 12, 16, 24, 32, 48 px. Margem lateral: 16 px no celular, 24 px a partir de 768 px.
 - Uma coluna de até 640 px. Só a página inicial usa `data-wide`, de até 1024 px.
-- Raio: botão em pílula, campo 16 px, bloco 24 px, topo colorido 32 a 40 px. Sem sombra e sem gradiente.
+- Raio: botão e campo 8 a 10 px, cartão 14 px. O topo escuro é reto. Cartão branco com contorno de 1 px, sem sombra e sem gradiente.
 - Alvo de toque: mínimo de 44 × 44 px.
 
 ## Componentes
 
-- **`PageHeader`:** topo colorido com título e um ícone decorativo grande. Toda tela da conta começa com ele, menos Hoje, que tem o arco.
-- **`IconBadge`:** ícone dentro de um quadrado arredondado colorido, sempre ao lado do texto.
+- **`PageHeader`:** faixa escura com título e um ícone pequeno de contorno. Toda tela da conta começa com ela, menos Hoje, que tem o mostrador.
+- **`IconBadge`:** ícone de contorno sobre fundo `primary-soft`, sempre ao lado do texto.
 - **`Disclosure`:** guarda formulário ou texto longo até a pessoa pedir. Uma tela mostra primeiro o que já se sabe e só depois os campos.
 - **`DateTimeline`:** datas em ordem, com "Agora" entre elas. Só ordena; não diz o que fazer.
 - **Escolha com desenho (`ChoiceField`):** cartões grandes, com o botão de seleção sempre visível.
@@ -74,13 +79,13 @@ As duas fontes são servidas pelo app. Tamanhos em `rem`; títulos e números gr
 
 ## Ícones e desenhos
 
-- Ícones só Lucide, traço arredondado com preenchimento leve, sempre com texto. Sem emoji.
-- Desenhos próprios em `src/components/illustrations.tsx`, feitos de círculos e retângulos arredondados. Caneta e frasco são genéricos, sem forma, cor ou rótulo de marca.
-- O local da aplicação usa um boneco de sinalização, como o das portas. Ele não representa tipo de corpo, peso ou medida.
+- Ícones só Lucide, de contorno, sem preenchimento, sempre com texto. Sem emoji.
+- Desenhos próprios em `src/components/illustrations.tsx`, no estilo de bula: linha fina e poucas cores. Caneta e frasco são genéricos, sem forma, cor ou rótulo de marca.
+- O local da aplicação usa um diagrama neutro do corpo, com a região destacada. Ele não representa tipo de corpo, peso ou medida, e é sempre o mesmo.
 
 ## Movimento
 
-O arco surge dia a dia ao abrir a tela, em menos de 1 segundo. Fora isso, só transições de cor de 150 ms e a confirmação de registro salvo. Com `prefers-reduced-motion`, sem movimento.
+O mostrador aparece com uma transição curta ao abrir a tela. Fora isso, só mudanças de cor de 150 ms e a confirmação de registro salvo. Nada salta nem quica. Com `prefers-reduced-motion`, sem movimento.
 
 ## Voz
 
@@ -94,7 +99,7 @@ Português simples, frases curtas, "você". Descreve, não julga.
 
 ## Não usar
 
-Balança, fita métrica, prato vazio, foto ou silhueta que sugira peso, "antes e depois"; sequências, medalhas, confete e metas; gradientes, vidro e cards dentro de cards; termos como "emagreça" e "queime"; nomes ou cores de marcas de medicamentos.
+Balança, fita métrica, prato vazio, foto ou silhueta que sugira peso, "antes e depois"; sequências, medalhas, confete e metas; gradientes, vidro e cards dentro de cards; várias cores vivas na mesma tela, formas de brinquedo, letras muito redondas e mascotes; termos como "emagreça" e "queime"; nomes ou cores de marcas de medicamentos.
 
 ## Modo ED
 

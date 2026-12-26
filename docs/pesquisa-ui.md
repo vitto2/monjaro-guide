@@ -16,12 +16,18 @@ Feita em dezembro de 2026, a partir das capturas de tela na App Store do Brasil 
 | Shotsy | Arco com "é dia de aplicação" | Uma cor por dose | Resumo, Resultados, Calendário |
 | Canetinha, Monju | Boneco para escolher o local; anel até a próxima aplicação | Pastel; verde-escuro e dourado | Aplicação, Nutrição, Tratamento |
 
+## Segunda rodada: apps de saúde para adultos
+
+A primeira versão feita com esta pesquisa dava uma cor viva a cada dia e formas arredondadas, como Duolingo e Headspace. O retorno foi que parecia um app de criança. Olhamos então as capturas de Oura, WHOOP, Clue e Function Health. As de outros 8 apps não abriram.
+
+O que os quatro têm em comum: um tom profundo domina; há um só destaque; o dado principal é um número grande em peso médio, com um mostrador de linha fina; ícones são de contorno; cartões são discretos. Nenhum usa uma cor por dia.
+
 ## O que adotamos
 
-1. **Uma resposta grande no topo:** "Dia 3 da sua semana", em arco, como Flo, Clue e Shotsy fazem.
-2. **Cor que informa:** uma por dia da semana. A Shotsy colore a dose; evitamos isso, porque sugeriria que uma dose é melhor que outra.
-3. **Azul-petróleo nos botões, cores vivas no resto.** Estudos associam azul e verde a calma e amarelo a alegria, com variação entre pessoas e culturas. Vermelho fica só para emergência.
-4. **Formas arredondadas e desenhos simples.**
+1. **Uma resposta grande no topo:** "Dia 3 da sua semana", em um mostrador fino.
+2. **Azul-petróleo profundo e um único destaque âmbar**, que marca o dia da caneta e a ação principal. A Shotsy colore a dose; evitamos isso, porque sugeriria que uma dose é melhor que outra.
+3. **Vermelho só para emergência, erro e exclusão.**
+4. **Desenhos no estilo de bula**, em linha fina, no lugar de bonecos.
 5. **Registrar no centro do menu**, como no Daylio.
 6. **Nomes do dia a dia, sempre visíveis:** Hoje, Histórico, Registrar, Bula, Conta.
 
