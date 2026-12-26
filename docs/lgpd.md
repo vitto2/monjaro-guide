@@ -1,0 +1,69 @@
+# LGPD
+
+> **Revisar com advogado.** Este é um mapa de trabalho para a equipe técnica, não um texto jurídico.
+
+Saber que alguém usa este app já sugere uma informação de saúde. Por isso, até o cadastro merece cuidado.
+
+## Dados, finalidade e base legal
+
+| Dado | Finalidade | Sensível | Base legal proposta |
+|---|---|---|---|
+| E-mail e credenciais (só no Clerk) | Entrar na conta | Indiretamente | Execução de contrato (art. 7º, V) |
+| Identificador da conta | Ligar a pessoa aos registros | Indiretamente | Execução de contrato |
+| Confirmação de 18 anos ou mais | Público adulto da bula | Não | Execução de contrato |
+| Consentimentos: versão, data, revogação | Provar e respeitar a escolha | Não | Obrigação legal |
+| Tratamento, doses e aplicações | Histórico e guia de datas | Sim | Consentimento (art. 11, I) |
+| Sintomas e resultado da triagem | Diário e orientação de procurar ajuda | Sim | Consentimento |
+| Fome, vontade de comer e proteína | Mapa da semana e relatório | Sim | Consentimento |
+| Resultado do rastreio e Modo ED | Oferecer apoio e adaptar a interface | Sim | Consentimento |
+
+**Não coletamos:** CPF, documentos, endereço, data de nascimento, peso, localização, contatos, fotos nem as respostas individuais do rastreio.
+
+## Consentimento
+
+- Específico, destacado, separado dos termos e desmarcado por padrão.
+- Guardamos a versão do texto e a data. Texto novo pede novo consentimento.
+- Revogar é tão fácil quanto aceitar. Ao revogar, o app para de registrar e oferece exportar e excluir.
+- Recusar o rastreio de transtorno alimentar não impede o uso.
+
+## Retenção
+
+- Os dados ficam enquanto a conta existir. Excluir a conta apaga tudo em cascata, no banco e no Clerk.
+- O histórico de restauração do Neon guarda os dados por um período após a exclusão. O prazo depende do plano e precisa constar na política de privacidade.
+- **A definir com advogado:** prazo para contas inativas e se é preciso manter prova do consentimento após a exclusão.
+
+## Direitos do titular (art. 18)
+
+| Direito | Como atendemos | Fase |
+|---|---|---|
+| Acesso e portabilidade | Exportação em formato aberto (JSON e CSV) | 4 |
+| Correção | Editar os próprios registros | 2 e 3 |
+| Exclusão | Botão em "Meus dados" | 4 |
+| Revogação do consentimento | Botão em "Meus dados" | 2 |
+| Informação sobre compartilhamento | Lista de subprocessadores na política | 1 (rascunho) |
+
+## Subprocessadores
+
+| Serviço | O que recebe | Onde | Pendência |
+|---|---|---|---|
+| Clerk | E-mail, sessão, IP. **Nunca dados de saúde** | EUA, [sem escolha de região](https://clerk.com/security) | Transferência internacional (art. 33) e contrato |
+| Neon | Todos os registros | São Paulo ([`aws-sa-east-1`](https://neon.com/docs/introduction/regions)) | Contrato |
+| Hospedagem | Dados em trânsito, IP | A definir; preferir São Paulo | Escolha e contrato |
+
+Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e ícones são servidos pelo próprio app. Telemetria do Clerk e do Next desligada.
+
+## Medidas técnicas
+
+- Toda consulta filtra pelo usuário da sessão, no servidor. Nunca por um `userId` enviado pelo navegador.
+- Dados de saúde não vão para logs, URLs, mensagens de erro, analytics ou metadados do Clerk.
+- O service worker guarda só o shell e a página de emergência.
+- Respostas com dados pessoais usam `Cache-Control: no-store`.
+- Desenvolvimento e testes usam somente dados fictícios.
+
+## Pendências para o advogado
+
+1. Bases legais da tabela acima.
+2. Mecanismo de transferência internacional para o Clerk.
+3. Relatório de impacto à proteção de dados (RIPD).
+4. Encarregado de dados e canal de contato.
+5. Plano e prazos de comunicação em caso de incidente.
