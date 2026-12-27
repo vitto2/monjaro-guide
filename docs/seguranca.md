@@ -17,7 +17,8 @@ Como protegemos os dados, o que falta e o que fazer se algo der errado. Referên
 | A07 Sessão de outro site | Com `APP_URL`, só vale a sessão criada no endereço do app. Com chaves de produção, as contas não abrem sem ela | `src/lib/app-origin.ts` |
 | A08 Conta apagada no Clerk | O Clerk avisa, com assinatura conferida, e os registros somem do banco | `src/app/api/webhooks/clerk/` |
 | A08 Integridade | Migrations versionadas, CodeQL a cada envio | `drizzle/`, `.github/workflows/security.yml` |
-| A09 Eventos de segurança | Uma linha no log por limite atingido, aviso falso ou login não encerrado, sem dizer de quem | `src/server/security-log.ts` |
+| A07 Conta da pessoa | Trocar e-mail, ver e encerrar aparelhos e ligar a segunda etapa, quando ela estiver ativa no Clerk | `/painel/seguranca` |
+| A09 Eventos de segurança | Uma linha no log por cópia, exclusão, tentativa em registro de outra pessoa, limite atingido ou aviso falso, sem dizer de quem | `src/server/security-log.ts` |
 | A09 e A10 Logs e erros | Erro de banco perde os valores antes de ir para o log; a tela nunca mostra o erro | `src/server/db/safe-error.ts` |
 
 ### Isolamento por linha
@@ -45,12 +46,16 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 
 ## Antes de abrir ao público
 
+`pnpm launch:check` confere as chaves, os textos e os dados que faltam, e falha enquanto houver pendência. Na hospedagem, use `pnpm launch:check && pnpm build` como comando de build de produção: assim uma versão incompleta não vai ao ar.
+
 - [ ] Chaves e bancos de produção separados dos de desenvolvimento
 - [ ] `APP_URL` na hospedagem com o endereço final ([Clerk](https://clerk.com/docs/guides/development/deployment/production))
 - [ ] Clerk, em Webhooks: criar um endpoint para `https://SEU-ENDERECO/api/webhooks/clerk`, só com o evento `user.deleted`, e guardar o Signing Secret em `CLERK_WEBHOOK_SIGNING_SECRET`
 - [ ] Clerk, em Protect > [Sign-in security](https://clerk.com/docs/guides/protect/user-enumeration-protection): conferir bloqueio em 10 tentativas e mudar "User enumeration" para **Strict**. No padrão, a tela de entrada diz se um e-mail tem conta, e ter conta aqui já sugere um tratamento
 - [ ] Clerk, em Sessions: ligar o tempo máximo sem uso, que vem desligado
-- [ ] Clerk: login social desligado
+- [ ] Clerk: login social desligado e "Allow users to delete their accounts" desligado; quem exclui é o app, em Meus dados
+- [ ] Clerk Pro, se for oferecer a verificação em duas etapas: em Multi-factor, ligar aplicativo autenticador e códigos de reserva. Nas chaves de teste ela funciona de graça
+- [ ] Guardar os registros de acesso por tempo suficiente: a Vercel Pro guarda 1 dia e o Clerk Pro, 7. O Marco Civil pede 6 meses de quem tem CNPJ
 - [ ] Limite de requisições por endereço na hospedagem. O limite por conta não segura muitas contas nem visitas sem login
 - [ ] `pnpm db:app-user` rodado no banco de produção, e só esse endereço na hospedagem
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade

@@ -27,8 +27,8 @@ Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a aut
 Itens 5 a 8 do MVP.
 
 **Antes de começar:**
-- **parecer regulatório:** a triagem pode fazer do app um software como dispositivo médico ([RDC 657/2022](https://antigo.anvisa.gov.br/documents/10181/5141677/RDC_657_2022_COMP.pdf/d2da154d-bd76-40ba-87ee-3d9baadb5dd3)), o que exigiria regularização. Um [guia jurídico](https://www.machadomeyer.com.br/images/ebooks/Regulacao_saude_Digital_2026.pdf) cita triagem de sintomas como exemplo. A Anvisa publicou novas [perguntas e respostas](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-nova-versao-de-perguntas-e-respostas-sobre-software-como-dispositivo-medico) em dezembro de 2026. A resposta pode mudar o escopo;
-- regras de triagem e textos de emergência aprovados por profissional de saúde.
+- **decidir se a triagem fica.** O [guia da Anvisa de outubro de 2026](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/p-r-software.pdf) diz que um app de lembrete com registro de sintomas, sem interpretação, não é dispositivo médico (itens 2.5 e 2.6). Já sugerir procurar um médico a partir dos sintomas registrados pode ser, e exige regularização. **Recomendação:** registrar sem interpretar e mostrar sempre os mesmos sinais de alerta da bula e o acesso à emergência, qualquer que seja o registro. Os exemplos da Anvisa são de outros medicamentos: confirme por escrito com especialista ou na própria Anvisa;
+- textos de emergência aprovados por profissional de saúde, e as regras de triagem, se ela ficar.
 
 ## Fase 4: lembretes e estoque
 
@@ -49,5 +49,6 @@ Lembretes por notificação, lote e validade. No iPhone, notificação exige o a
 - [ ] Dados de quem oferece o app preenchidos em `src/config/operator.ts` (`docs/juridico.md`)
 - [ ] Contratos de tratamento de dados assinados com Clerk, Neon e hospedagem
 - [ ] Banco sempre ligado: plano pago do Neon com "scale to zero" desligado, e hospedagem também em São Paulo
+- [ ] `pnpm launch:check` sem pendências
 - [ ] Listas de `docs/seguranca.md` concluídas, incluindo teste de invasão
 - [ ] Nome pesquisado no INPI

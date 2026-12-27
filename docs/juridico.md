@@ -35,11 +35,11 @@ Tudo fica em `src/config/operator.ts` e aparece sozinho no rodapé e nos documen
 Os documentos prometem isto, e o código não faz sozinho:
 
 1. Responder pedidos sobre dados em até 15 dias (LGPD, art. 19).
-2. Trocar o e-mail da conta quando pedirem, no painel do Clerk.
+2. Ajudar quem não conseguir trocar o e-mail sozinho, em Login e segurança.
 3. Avisar pessoas e ANPD em caso de incidente (`docs/seguranca.md`).
 4. Avisar antes de mudar os termos ou encerrar o app.
 5. Manter o login **só por e-mail**. Com login social ligado no Clerk, a política fica errada.
-6. Excluir contas sempre pelo app. Apagar só no painel do Clerk deixa os registros de saúde no banco.
+6. Excluir contas sempre pelo app até o aviso do Clerk estar ligado (`docs/seguranca.md`). Antes disso, apagar só no painel do Clerk deixa os registros de saúde no banco.
 
 ## Pagamentos
 
