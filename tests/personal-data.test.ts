@@ -63,7 +63,7 @@ describe("erasing health records", () => {
     await asUser(db, owner, (tx) => eraseHealthData(tx, owner));
 
     for (const { name, table } of tables) {
-      const kept = name === "users" || name === "consents";
+      const kept = ["users", "consents", "account_activity"].includes(name);
       const rows = await asUser(db, owner, (tx) => tx.$count(table));
       expect(rows > 0, name).toBe(kept);
     }

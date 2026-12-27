@@ -8,7 +8,7 @@ import type { LegalText } from "./document";
  */
 export const PRIVACY: LegalText = {
   title: "Política de privacidade",
-  version: "2026-12-27.1-rascunho",
+  version: "2026-12-27.2-rascunho",
   summary: [
     "Guardamos o mínimo: o seu e-mail para entrar e, só com a sua autorização, o tratamento e as aplicações que você registrar.",
     "Não há publicidade, ferramenta de análise de uso nem venda de dados.",
@@ -77,7 +77,7 @@ export const PRIVACY: LegalText = {
           "O servidor confere quem você é em cada página, e o próprio banco só entrega as linhas da sua conta.",
           "Baixar ou excluir dados pede uma confirmação recente de quem você é.",
           "Em Conta, Login e segurança, você vê os aparelhos conectados e encerra os que não reconhece.",
-          "O servidor registra ações como baixar, excluir ou tentar abrir um registro que não existe, sem anotar de quem e sem dados de saúde.",
+          "O app anota ações como baixar, excluir ou tentar abrir um registro que não existe, sem dados de saúde. A lista da sua conta aparece em Login e segurança.",
           "Dados de saúde não vão para registros de erro, endereços de páginas nem para o serviço de login.",
           "O app não guarda os seus registros no aparelho. Sem internet, só abre a página de emergência.",
         ],
@@ -91,6 +91,7 @@ export const PRIVACY: LegalText = {
         [
           "Registros de saúde: até você excluir. Se você só retirar a autorização, eles ficam guardados, sem uso, até você excluir ou autorizar de novo.",
           "Conta e histórico de autorizações: até você excluir a conta.",
+          "Atividade da conta: 6 meses, ou até você excluir a conta.",
           `Contas sem uso: ${operator("inactiveAccounts")}.`,
           `Recuperação do banco de dados: depois de uma exclusão, uma cópia ainda existe por um período curto e some sozinha. Prazo: ${operator("databaseHistory")}.`,
           `Prova da autorização depois de excluir a conta: hoje nada é mantido. ${operator("consentProof")}.`,

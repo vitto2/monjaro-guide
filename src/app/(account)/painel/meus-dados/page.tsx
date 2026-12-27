@@ -39,15 +39,15 @@ export default async function MyDataPage() {
 
       <Section title="Excluir só os registros de saúde">
         <p className="max-w-[60ch] text-pretty">
-          Sua conta continua aberta, e você pode começar de novo quando quiser. Fica guardado apenas
-          o histórico das suas autorizações, com versão e data.
+          Sua conta continua aberta, e você pode começar de novo quando quiser. Ficam guardados
+          apenas os históricos das suas autorizações e da atividade da conta.
         </p>
         <EraseMyRecords />
       </Section>
 
       <Section title="Excluir a conta">
         <p className="max-w-[60ch] text-pretty">
-          Apaga os registros, o histórico de autorizações e o seu e-mail de entrada.
+          Apaga os registros, os históricos e o seu e-mail de entrada.
         </p>
         <DeleteMyAccount />
       </Section>

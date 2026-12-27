@@ -53,6 +53,13 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     ],
   },
   {
+    what: "Atividade da conta: cópia ou exclusão de dados e tentativas barradas, com data e hora",
+    why: "Mostrar a você o que aconteceu na sua conta e investigar um acesso indevido. Não inclui dados de saúde.",
+    basis: "Legítimo interesse na segurança da conta (LGPD, art. 7º, IX)",
+    sensitive: false,
+    columns: ["account_activity.event", "account_activity.created_at"],
+  },
+  {
     what: "Tratamento: medicamento, apresentação (caneta ou frasco) e data de início",
     why: "Mostrar o seu histórico e as datas ao lado das regras da bula.",
     basis: "Consentimento específico e destacado (LGPD, art. 11, I)",

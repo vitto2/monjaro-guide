@@ -73,6 +73,15 @@ export const triageOutcome = pgEnum("triage_outcome", [
   "contact_prescriber",
 ]);
 
+/** What the person did with the account, or what was refused in it. Nothing about their health. */
+export const accountEvent = pgEnum("account_event", [
+  "data_exported",
+  "health_records_erased",
+  "recent_sign_in_required",
+  "unknown_record_refused",
+  "hourly_limit_reached",
+]);
+
 const id = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -140,6 +149,26 @@ export const edScreenings = pgTable(
     answeredAt: timestamp("answered_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [ownRows("ed_screenings", t.userId), index("ed_screenings_user_idx").on(t.userId)],
+);
+
+/**
+ * Lets the person, and whoever investigates an incident, see what happened in one account.
+ * Add-only: "app_user" cannot change or erase it. forget_old_activity(), created by hand in
+ * migration 0005, removes what is older than 6 months.
+ */
+export const accountActivity = pgTable(
+  "account_activity",
+  {
+    id: id(),
+    userId: ownerId(),
+    event: accountEvent("event").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    ownRows("account_activity", t.userId),
+    index("account_activity_user_idx").on(t.userId, t.createdAt),
+    index("account_activity_created_idx").on(t.createdAt),
+  ],
 );
 
 export const treatments = pgTable(

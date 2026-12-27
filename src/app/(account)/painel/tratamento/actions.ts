@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { ROUTES } from "@/config/app";
 import { formatDate } from "@/lib/dates";
 import { formError, parseForm, type FormState } from "@/lib/form-state";
@@ -13,9 +13,9 @@ import {
   treatmentSchema,
 } from "@/lib/records";
 import { withHealthConsent, withTreatment } from "@/server/auth/health-access";
+import { refuseUnknownRecord } from "@/server/auth/refuse-unknown-record";
 import { hasReachedLimit } from "@/server/records/limits";
 import { createTreatment, deleteDose, saveDose, updateTreatment } from "@/server/records/treatment";
-import { reportSecurityEvent } from "@/server/security-log";
 
 const SAVED = `${ROUTES.treatment}?salvo=1`;
 
@@ -62,9 +62,6 @@ export async function removeDose(id: string) {
   const known =
     doseId !== undefined &&
     (await withHealthConsent((tx, userId) => deleteDose(tx, userId, doseId)));
-  if (!known) {
-    reportSecurityEvent("unknown_record_refused");
-    notFound();
-  }
+  if (!known) await refuseUnknownRecord();
   redirect(ROUTES.treatment);
 }

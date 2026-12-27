@@ -14,6 +14,7 @@ export async function seedFictionalPerson(db: Database) {
   await db
     .insert(schema.consents)
     .values({ userId, purpose: "health_data", textVersion: "fictional-0" });
+  await db.insert(schema.accountActivity).values({ userId, event: "data_exported" });
   await db.insert(schema.edScreenings).values({
     userId,
     instrument: "fictional",

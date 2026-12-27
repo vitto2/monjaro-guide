@@ -3,6 +3,7 @@
 import { auth, reverificationError } from "@clerk/nextjs/server";
 import { withCurrentUser } from "@/server/auth/current-user";
 import { deleteSignInAccount, getSignInData } from "@/server/auth/sign-in-account";
+import { recordActivity } from "@/server/records/activity";
 import { reportSecurityEvent } from "@/server/security-log";
 import { eraseAccount, eraseHealthData, exportPersonalData } from "@/server/records/personal-data";
 
@@ -13,8 +14,8 @@ import { eraseAccount, eraseHealthData, exportPersonalData } from "@/server/reco
  */
 const RECENT = "strict";
 
-function askForSignIn() {
-  reportSecurityEvent("recent_sign_in_required");
+async function askForSignIn() {
+  await withCurrentUser((tx, userId) => recordActivity(tx, userId, "recent_sign_in_required"));
   return reverificationError(RECENT);
 }
 
@@ -22,16 +23,21 @@ export async function downloadMyData() {
   const { has } = await auth.protect();
   if (!has({ reverification: RECENT })) return askForSignIn();
   const signIn = await getSignInData();
-  const data = await withCurrentUser((tx, userId) => exportPersonalData(tx, userId, signIn));
-  reportSecurityEvent("data_exported");
+  // In the same transaction: no copy leaves without a trace.
+  const data = await withCurrentUser(async (tx, userId) => {
+    await recordActivity(tx, userId, "data_exported");
+    return exportPersonalData(tx, userId, signIn);
+  });
   return { file: JSON.stringify(data, null, 2) };
 }
 
 export async function eraseMyRecords() {
   const { has } = await auth.protect();
   if (!has({ reverification: RECENT })) return askForSignIn();
-  await withCurrentUser(eraseHealthData);
-  reportSecurityEvent("health_records_erased");
+  await withCurrentUser(async (tx, userId) => {
+    await eraseHealthData(tx, userId);
+    await recordActivity(tx, userId, "health_records_erased");
+  });
   return { erased: true };
 }
 

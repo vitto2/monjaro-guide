@@ -1,7 +1,9 @@
 import { asc, eq } from "drizzle-orm";
 import { APP } from "@/config/app";
+import { ACTIVITY_LABELS } from "@/lib/activity";
 import { labelOf, PRESENTATIONS, SITES } from "@/lib/records";
 import {
+  accountActivity,
   consents,
   dailyCheckins,
   edScreenings,
@@ -52,6 +54,13 @@ export async function exportPersonalData(db: Database, userId: string, signIn: S
       .from(consents)
       .where(eq(consents.userId, userId))
       .orderBy(asc(consents.grantedAt)),
+    atividade_da_conta: (
+      await db
+        .select({ o_que: accountActivity.event, quando: accountActivity.createdAt })
+        .from(accountActivity)
+        .where(eq(accountActivity.userId, userId))
+        .orderBy(asc(accountActivity.createdAt))
+    ).map((row) => ({ ...row, o_que: ACTIVITY_LABELS[row.o_que] })),
     preferencias: await db
       .select({ modo_ed: userPreferences.edMode, alterado_em: userPreferences.updatedAt })
       .from(userPreferences)
@@ -140,7 +149,8 @@ export async function exportPersonalData(db: Database, userId: string, signIn: S
 
 /**
  * Erases every health record and ends the consent, because there is nothing left to authorize.
- * The account and the consent history (versions and dates) stay until the account is deleted.
+ * The account, the consent history (versions and dates) and the activity of the account, which
+ * say nothing about health, stay until the account is deleted.
  */
 export async function eraseHealthData(db: Database, userId: string) {
   // Doses and injections go with the treatment.
