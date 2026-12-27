@@ -131,7 +131,7 @@ describe("treatment", () => {
     await as(other, (tx, id) =>
       saveDose(tx, id, others.id, { doseMg: 5, doseStartedOn: "2026-02-01" }),
     );
-    await as(other, (tx, id) => deleteDose(tx, id, treatment.currentDose.id));
+    expect(await as(other, (tx, id) => deleteDose(tx, id, treatment.currentDose.id))).toBe(false);
     expect((await treatmentOf(me)).doses).toHaveLength(2);
 
     await as(me, (tx, id) => deleteDose(tx, id, treatment.currentDose.id));
@@ -182,25 +182,27 @@ describe("injections", () => {
     const [newest, previous] = await as(me, listInjections);
     const move = (id: string, day: string) =>
       as(me, (tx, userId) => updateInjection(tx, userId, id, injection(day)));
-    expect(await move(newest!.id, "2026-01-08")).toBe(false);
-    expect(await move(previous!.id, "2026-01-09")).toBe(true);
+    expect(await move(newest!.id, "2026-01-08")).toBe("duplicate");
+    expect(await move(previous!.id, "2026-01-09")).toBe("saved");
     expect(await as(me, listInjections)).toHaveLength(3);
   });
 
   it("cannot be read, changed or deleted by someone else", async () => {
     const { id } = (await as(me, getLastInjection))!;
     expect(await as(other, (tx, userId) => getInjection(tx, userId, id))).toBeNull();
-    await as(other, (tx, userId) =>
-      updateInjection(tx, userId, id, { ...injection("2026-01-20"), doseMg: 9 }),
+    const change = { ...injection("2026-01-20"), doseMg: 9 };
+    expect(await as(other, (tx, userId) => updateInjection(tx, userId, id, change))).toBe(
+      "missing",
     );
-    await as(other, (tx, userId) => deleteInjection(tx, userId, id));
+    expect(await as(other, (tx, userId) => deleteInjection(tx, userId, id))).toBe(false);
     // The filter in the query must hold by itself, without the database protection.
     expect(await getInjection(test.db, other, id)).toBeNull();
-    await deleteInjection(test.db, other, id);
+    expect(await updateInjection(test.db, other, id, change)).toBe("missing");
+    expect(await deleteInjection(test.db, other, id)).toBe(false);
     expect(await as(me, (tx, userId) => getInjection(tx, userId, id))).toMatchObject({
       doseMg: 2.5,
     });
-    await as(me, (tx, userId) => deleteInjection(tx, userId, id));
+    expect(await as(me, (tx, userId) => deleteInjection(tx, userId, id))).toBe(true);
     expect(await as(me, listInjections)).toHaveLength(2);
   });
 });

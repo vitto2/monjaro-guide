@@ -43,7 +43,8 @@ const dose = z
   .refine((value) => value > 0, "A dose precisa ser maior que zero.")
   .refine(
     (value) => value <= LEAFLET_MAX_DOSE_MG,
-    `A maior dose da bula é ${LEAFLET_MAX_DOSE_MG} mg. Confira o número na sua receita.`,
+    // Anvisa asks for the source of a refusal like this one: docs/seguranca-clinica.md.
+    `A bula, na seção 6, traz ${LEAFLET_MAX_DOSE_MG} mg como dose máxima. Confira o número na sua receita.`,
   );
 
 const pastDate = z.iso

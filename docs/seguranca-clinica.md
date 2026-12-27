@@ -39,6 +39,8 @@ Não diagnostica, não prescreve, não calcula nem sugere dose, não diz que um 
 
 **Como mostrar:** a bula fala em aumentar a dose, mas o app não pode sugerir isso. Formato: regra citada com fonte, datas da pessoa e "quem decide é o profissional que acompanha você". Nunca "você já pode aumentar".
 
+**Por que a recusa acima de 15 mg cita a seção 6:** o [guia da Anvisa de outubro de 2026](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/p-r-software.pdf) (item 5.8) trata o bloqueio de dose como função de software médico, a menos que ele só reproduza a bula e informe a fonte e a seção. A mensagem não diz qual dose usar: pede para conferir a receita. Confirme esse enquadramento com o especialista regulatório.
+
 ## Sinais de alerta a validar
 
 Extraídos da F-26. A coluna "o que a bula diz" não é o desfecho do app: **o desfecho será definido pelo revisor** e, até lá, é procurar atendimento.
