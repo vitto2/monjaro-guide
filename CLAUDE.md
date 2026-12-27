@@ -68,6 +68,7 @@ pnpm start
 pnpm db:generate  # cria migration a partir do schema
 pnpm db:migrate   # aplica migrations
 pnpm db:app-user  # cria o usuário restrito do banco e troca a DATABASE_URL
+pnpm launch:check # lista o que impede abrir ao público
 pnpm db:seed      # dados fictícios, só em desenvolvimento
 ```
 

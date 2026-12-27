@@ -21,6 +21,12 @@ const FIELDS = {
 
 export type OperatorField = keyof typeof FIELDS;
 
+/** What each empty field is, for "pnpm launch:check". */
+export const missingOperatorFields = () =>
+  Object.entries(FIELDS)
+    .filter(([, { value }]: [string, { value: string | null }]) => value === null)
+    .map(([field, { label }]) => `${field} (${label})`);
+
 export const PLACEHOLDER = /(\[PREENCHER: [^\]]+\])/;
 
 export function operator(field: OperatorField): string {

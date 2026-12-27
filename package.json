@@ -19,6 +19,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:app-user": "tsx scripts/create-app-login.ts",
+    "launch:check": "tsx scripts/launch-check.ts",
     "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {

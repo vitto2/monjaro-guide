@@ -59,19 +59,20 @@ Sem as chaves, as páginas públicas funcionam (início, emergência, privacidad
 
 ## Comandos
 
-| Comando            | O que faz                                                        |
-| ------------------ | ---------------------------------------------------------------- |
-| `pnpm dev`         | Abre o app em modo de desenvolvimento                            |
-| `pnpm build`       | Gera a versão de produção                                        |
-| `pnpm start`       | Roda a versão de produção (necessário para testar offline)       |
-| `pnpm lint`        | Confere regras de código e formatação                            |
-| `pnpm format`      | Corrige a formatação                                             |
-| `pnpm typecheck`   | Confere os tipos do TypeScript                                   |
-| `pnpm test`        | Roda os testes. Usa um banco em memória, sem precisar do Neon    |
-| `pnpm db:generate` | Cria uma migration depois de mudar `src/server/db/schema.ts`     |
-| `pnpm db:migrate`  | Aplica as migrations no banco                                    |
-| `pnpm db:app-user` | Cria o usuário restrito do banco ou troca a senha dele           |
-| `pnpm db:seed`     | Grava uma pessoa fictícia. Apaga e recria essa pessoa a cada vez |
+| Comando             | O que faz                                                        |
+| ------------------- | ---------------------------------------------------------------- |
+| `pnpm dev`          | Abre o app em modo de desenvolvimento                            |
+| `pnpm build`        | Gera a versão de produção                                        |
+| `pnpm start`        | Roda a versão de produção (necessário para testar offline)       |
+| `pnpm lint`         | Confere regras de código e formatação                            |
+| `pnpm format`       | Corrige a formatação                                             |
+| `pnpm typecheck`    | Confere os tipos do TypeScript                                   |
+| `pnpm test`         | Roda os testes. Usa um banco em memória, sem precisar do Neon    |
+| `pnpm db:generate`  | Cria uma migration depois de mudar `src/server/db/schema.ts`     |
+| `pnpm db:migrate`   | Aplica as migrations no banco                                    |
+| `pnpm db:app-user`  | Cria o usuário restrito do banco ou troca a senha dele           |
+| `pnpm launch:check` | Lista o que ainda impede abrir o app ao público                  |
+| `pnpm db:seed`      | Grava uma pessoa fictícia. Apaga e recria essa pessoa a cada vez |
 
 ## Testar como app instalado e offline
 
