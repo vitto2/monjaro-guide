@@ -35,6 +35,22 @@ O que os quatro têm em comum: um tom profundo domina; há um só destaque; o da
 
 Os concorrentes destacam peso perdido, "antes e depois", calorias e metas. O Duolingo usa sequências de dias e cobrança. Nada disso entra aqui: pode fazer mal a quem tem ou teve transtorno alimentar.
 
+## Referências do próximo visual (dezembro de 2026)
+
+**Situação: rascunho, à espera da escolha do usuário.** O app ainda usa o visual descrito em `docs/design-system.md`.
+
+O que parece genérico hoje: blocos brancos iguais com ícone em quadradinho, página inicial em grade de quatro cartões, rodapé sem desenho próprio e registro com cara de formulário.
+
+| Peça | Referência | O que veio dela |
+|---|---|---|
+| Sistema visual | [Wise, no Refero](https://styles.refero.design/style/367c0c6e-73a7-441c-a8ff-91d139ac60dc) | Um tom muito escuro, um só destaque e o resto claro e quieto |
+| Componente | [A Week on Sunday, no Scrolltide](https://www.scrolltide.co/components/a-week-on-sunday) | A semana em uma bandeja, com luz no dia atual e o dia em letras grandes |
+| Chamada para ação | [Aya](https://www.cta.gallery/cta/aya) e [Heron](https://www.cta.gallery/cta/heronaiapp), no CTA Gallery | Bloco de cor cheia, frase curta e um desenho técnico |
+| Rodapé | [Atmos](https://www.footer.design/sites/atmos), no Footer Design | O nome em letras enormes, cortado na base |
+| Movimento | [Contour, no Scrollshaders](https://scrollshaders.com/shaders/waves-lines/contour) | Linhas de relevo, redesenhadas em SVG e paradas |
+
+Nenhum código foi copiado. Scrolltide e Scrollshaders são pagos e serviram só para olhar.
+
 ## Fontes
 
 - Duolingo: https://blog.duolingo.com/shape-language-duolingos-art-style/

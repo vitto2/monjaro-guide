@@ -27,6 +27,7 @@ Antes de toda decisão de produto, tela, texto, preço, divulgação ou lançame
 | Decisão sobre | Skill |
 |---|---|
 | Tela, componente, texto de interface, relatório, diagrama (**sempre**) | `ui-ux` |
+| Visual novo ou refeito: referência e rascunho antes do código | `design-com-referencias` |
 | Página inicial, post, pauta, anúncio, vídeo | `marketing` |
 | O que oferecer, preço, posicionamento, lançamento, escolha difícil | `estrategia` |
 | Usuários, concorrentes, o que se diz sobre um tema | `pesquisa` |

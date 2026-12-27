@@ -15,6 +15,7 @@ Estas regras vêm antes do texto geral abaixo e prevalecem em caso de conflito:
 4. Texto clínico não se escreve na tela: vem dos dados versionados, com fonte e status (`docs/seguranca-clinica.md`).
 5. Linguagem sem culpa: nada de "você falhou", "faltou", "parabéns por comer menos", medalhas ou comemorações.
 6. Métodos extras em `.claude/skills/ui-ux/metodos-de-design.md`: criticar e polir tela existente (seção 3), tirar a cara de IA (2), direção de arte (4) e diagramas (5 e 6). Leia a seção quando a tarefa pedir.
+7. Visual novo ou refeito começa por referência e rascunho: skill `design-com-referencias`.
 
 ## PAPEL E MISSÃO
 
