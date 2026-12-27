@@ -5,7 +5,7 @@ Apoio da skill `ui-ux`. Leia só a seção que a tarefa pede. **`docs/design-sys
 Como se aplica ao Dia da Caneta:
 
 - **Dials:** variação 3, movimento 2, densidade 4. É app de saúde, para quem pode estar com enjoo. O visual sóbrio foi escolha do usuário: refine, não substitua.
-- **Elemento-assinatura:** o mostrador da semana. O resto fica quieto.
+- **Elemento-assinatura:** a régua da semana (`WeekTray`). O resto fica quieto.
 - `PRODUCT.md` é `docs/PRD.md`, e `DESIGN.md` ou `MASTER.md` é `docs/design-system.md`. Não crie outros.
 - **Modo da tela:** a página inicial convence; as telas da conta servem para operar; bula e textos legais, para ler. A emergência só orienta, sem enfeite e sem animação.
 - Diagramas em `docs/` usam texto ou SVG, sem marca de medicamento e sem dado real.

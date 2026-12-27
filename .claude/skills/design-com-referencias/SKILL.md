@@ -11,7 +11,7 @@ Vêm antes do texto original abaixo e prevalecem em caso de conflito:
 
 1. **Ordem:** regras de segurança e LGPD do `CLAUDE.md`, acessibilidade, `docs/design-system.md` e só então a referência.
 2. **Redesign amplo espera o ok:** mostre as referências e um rascunho renderizado, com textos reais do app e a palavra "rascunho". Ajuste pequeno segue o design system, sem nova rodada de referências.
-3. **Cores:** valem as de `docs/design-system.md`. A paleta do texto abaixo entra se o usuário a escolher para este app. Vermelho continua só para emergência, erro e exclusão.
+3. **Cores:** valem as de `docs/design-system.md`. A paleta do texto abaixo não vale para este app: o usuário comparou as duas e escolheu petróleo e âmbar. Ela serve para outros projetos. Vermelho continua só para emergência, erro e exclusão.
 4. **Movimento:** o fundo em loop não se aplica, porque enjoo é comum neste tratamento. Um momento forte por tela, que acontece uma vez e para. A emergência não tem animação.
 5. **Nada externo:** a CSP barra script, fonte e imagem de fora. Recrie a ideia em CSS ou SVG próprio, sem biblioteca. Scrolltide e Scrollshaders são pagos: servem só para olhar.
 6. **Imagens:** não invente foto, depoimento nem pessoa usuária. Sem mascote, porque o visual infantil já foi recusado. Sem foto de corpo, peso, "antes e depois" ou caneta de marca.

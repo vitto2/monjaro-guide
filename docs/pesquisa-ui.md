@@ -24,7 +24,7 @@ O que os quatro têm em comum: um tom profundo domina; há um só destaque; o da
 
 ## O que adotamos
 
-1. **Uma resposta grande no topo:** "Dia 3 da sua semana", em um mostrador fino.
+1. **Uma resposta grande no topo:** "Dia 3 da sua semana", em uma régua com sete dias.
 2. **Azul-petróleo profundo e um único destaque âmbar**, que marca o dia da caneta e a ação principal. A Shotsy colore a dose; evitamos isso, porque sugeriria que uma dose é melhor que outra.
 3. **Vermelho só para emergência, erro e exclusão.**
 4. **Desenhos no estilo de bula**, em linha fina, no lugar de bonecos.
@@ -35,11 +35,11 @@ O que os quatro têm em comum: um tom profundo domina; há um só destaque; o da
 
 Os concorrentes destacam peso perdido, "antes e depois", calorias e metas. O Duolingo usa sequências de dias e cobrança. Nada disso entra aqui: pode fazer mal a quem tem ou teve transtorno alimentar.
 
-## Referências do próximo visual (dezembro de 2026)
+## Referências do visual atual (dezembro de 2026)
 
-**Situação: rascunho, à espera da escolha do usuário.** O app ainda usa o visual descrito em `docs/design-system.md`.
+**Situação: aplicado em todas as telas.** O usuário viu dois rascunhos com o mesmo desenho e escolheu a opção B, petróleo e âmbar. A opção A, oliva e limão, foi recusada.
 
-O que parece genérico hoje: blocos brancos iguais com ícone em quadradinho, página inicial em grade de quatro cartões, rodapé sem desenho próprio e registro com cara de formulário.
+O que parecia genérico antes: blocos brancos iguais com ícone em quadradinho, página inicial em grade de quatro cartões, rodapé sem desenho próprio e registro com cara de formulário.
 
 | Peça | Referência | O que veio dela |
 |---|---|---|
