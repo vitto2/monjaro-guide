@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputClass =
-  "min-h-12 w-full rounded-lg border border-control bg-surface px-3.5 py-2 text-base aria-invalid:border-emergency aria-invalid:ring-1 aria-invalid:ring-emergency";
+  "min-h-13 w-full rounded-xl border border-control bg-surface px-3.5 py-2 text-base aria-invalid:border-emergency aria-invalid:ring-1 aria-invalid:ring-emergency";
 
 export const errorId = (name: string) => `${name}-erro`;
 const hintId = (name: string) => `${name}-ajuda`;
@@ -97,7 +97,7 @@ export function ChoiceField<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="choice relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-xl border border-control bg-surface px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
+            className="choice relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-2xl border border-control bg-surface px-2 pt-9 pb-4 text-center transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft has-checked:ring-1 has-checked:ring-primary"
           >
             <input
               type="radio"
@@ -133,7 +133,7 @@ export function CheckField({
 }: FieldProps & { defaultChecked?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-control bg-surface p-4 transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft">
+      <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-control bg-surface p-4 transition-colors duration-150 hover:border-primary has-checked:border-primary has-checked:bg-primary-soft">
         <input
           type="checkbox"
           name={name}

@@ -1,9 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
-import { CalendarDays, ClipboardPenLine, Syringe } from "lucide-react";
 import type { Metadata } from "next";
 import { ConfirmAction } from "@/components/confirm-action";
 import { Disclosure } from "@/components/disclosure";
-import { IconBadge } from "@/components/icon-badge";
 import { PenPicture, VialPicture } from "@/components/illustrations";
 import { PageHeader } from "@/components/page-header";
 import { SavedNotice } from "@/components/saved-notice";
@@ -24,7 +22,7 @@ export default async function TreatmentPage({ searchParams }: PageProps<"/painel
   if (!treatment) {
     return (
       <div className="flex flex-col gap-6">
-        <PageHeader title="Seu tratamento" icon={ClipboardPenLine}>
+        <PageHeader title="Seu tratamento">
           <p className="font-semibold">Passo 2 de 2: o que está na sua receita</p>
         </PageHeader>
         <p className="max-w-[60ch] text-pretty">
@@ -39,41 +37,38 @@ export default async function TreatmentPage({ searchParams }: PageProps<"/painel
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
-        <PageHeader title="Seu tratamento" icon={ClipboardPenLine} />
+        <PageHeader title="Seu tratamento">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[1.625rem] border border-deep-figure bg-deep-panel px-6 py-7">
+            <p>
+              <span className="block font-display text-[min(4.5rem,18vw)] leading-[0.9] tracking-[-0.05em] text-surface">
+                {formatDose(currentDose.doseMg)}
+              </span>
+              <span className="mt-3 block">
+                dose da receita, desde {formatDate(currentDose.startedOn)}
+              </span>
+            </p>
+            {treatment.presentation === "pen" ? (
+              <PenPicture className="w-56 max-w-full" />
+            ) : (
+              <VialPicture className="h-32" />
+            )}
+          </div>
+        </PageHeader>
         <SavedNotice show={(await searchParams).salvo === "1"} />
-        <div className="flex flex-col items-center gap-5 card px-5 py-8 text-center">
-          {treatment.presentation === "pen" ? (
-            <PenPicture className="w-60 max-w-full" />
-          ) : (
-            <VialPicture className="h-36" />
-          )}
-          <p>
-            <span className="block font-display text-5xl font-medium tracking-tight">
-              {formatDose(currentDose.doseMg)}
-            </span>
-            <span className="mt-2 block text-muted">
-              dose da receita, desde {formatDate(currentDose.startedOn)}
-            </span>
-          </p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
           {[
-            {
-              icon: Syringe,
-              term: "Medicamento",
-              value: `Tirzepatida, ${labelOf(PRESENTATIONS, treatment.presentation).toLowerCase()}`,
-            },
-            { icon: CalendarDays, term: "Início", value: formatDate(treatment.startedOn) },
-          ].map(({ icon, term, value }) => (
-            <li key={term} className="flex items-center gap-4">
-              <IconBadge icon={icon} />
-              <div>
-                <p className="text-sm text-muted">{term}</p>
-                <p className="font-semibold">{value}</p>
-              </div>
-            </li>
+            [
+              "Medicamento",
+              `Tirzepatida, ${labelOf(PRESENTATIONS, treatment.presentation).toLowerCase()}`,
+            ],
+            ["Início", formatDate(treatment.startedOn)],
+          ].map(([term, value]) => (
+            <div key={term}>
+              <dt className="font-display font-semibold text-muted">{term}</dt>
+              <dd className="font-display text-section font-medium">{value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
         <Disclosure
           // A saved change closes the form.
           key={`${treatment.presentation} ${treatment.startedOn}`}

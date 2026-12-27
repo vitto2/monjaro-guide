@@ -1,23 +1,13 @@
 import { SignOutButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import {
-  CirclePlay,
-  ClipboardPenLine,
-  CircleUserRound,
-  EyeOff,
-  FolderDown,
-  KeyRound,
-  LogOut,
-  ShieldCheck,
-} from "lucide-react";
+import { CirclePlay, ClipboardPenLine, FolderDown, KeyRound, LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { buttonClass } from "@/components/button-link";
 import { ConfirmAction } from "@/components/confirm-action";
 import { ConsentText } from "@/components/consent-text";
 import { Disclosure } from "@/components/disclosure";
-import { IconBadge } from "@/components/icon-badge";
+import { LinkList } from "@/components/link-list";
 import { PageHeader } from "@/components/page-header";
-import { TileLink } from "@/components/tile-link";
 import { ROUTES } from "@/config/app";
 import { formatDate, toLocalDate } from "@/lib/dates";
 import { withHealthConsent } from "@/server/auth/health-access";
@@ -35,44 +25,41 @@ export default async function AccountPage() {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-6">
-        <PageHeader title="Conta" icon={CircleUserRound} />
-        <TileLink
-          href={ROUTES.treatment}
-          icon={ClipboardPenLine}
-          title="Tratamento"
-          note="Medicamento, início e doses da receita"
-        />
-        <TileLink
-          href={ROUTES.tour}
-          icon={CirclePlay}
-          title="Como o app funciona"
-          note="A apresentação do primeiro acesso"
-        />
-        <TileLink
-          href={ROUTES.myData}
-          icon={FolderDown}
-          title="Meus dados"
-          note="Baixar uma cópia ou excluir"
-        />
-        <TileLink
-          href={ROUTES.security}
-          icon={KeyRound}
-          title="Login e segurança"
-          note="E-mail, aparelhos conectados e proteção da conta"
-        />
-      </div>
+      <PageHeader title="Conta" />
+      <LinkList
+        items={[
+          {
+            href: ROUTES.treatment,
+            icon: ClipboardPenLine,
+            title: "Tratamento",
+            note: "Medicamento, início e doses da receita",
+          },
+          {
+            href: ROUTES.myData,
+            icon: FolderDown,
+            title: "Meus dados",
+            note: "Baixar uma cópia ou excluir",
+          },
+          {
+            href: ROUTES.security,
+            icon: KeyRound,
+            title: "Login e segurança",
+            note: "E-mail, aparelhos conectados e proteção da conta",
+          },
+          {
+            href: ROUTES.tour,
+            icon: CirclePlay,
+            title: "Como o app funciona",
+            note: "A apresentação do primeiro acesso",
+          },
+        ]}
+      />
 
-      <section className="flex flex-col items-start gap-3">
-        <div className="flex items-center gap-4">
-          <IconBadge icon={EyeOff} />
-          <div>
-            <h2 className="text-section font-semibold">Modo ED</h2>
-            <p>
-              Agora está <strong>{edMode ? "ligado" : "desligado"}</strong>.
-            </p>
-          </div>
-        </div>
+      <section className="flex flex-col items-start gap-3 border-b border-border pb-10">
+        <h2 className="text-section font-semibold">Modo ED</h2>
+        <p>
+          Agora está <strong>{edMode ? "ligado" : "desligado"}</strong>.
+        </p>
         <p className="max-w-[60ch] text-pretty">
           Para quem tem ou já teve um transtorno alimentar, ou prefere não ver certos números.
           Esconde peso, números de proteína e sequências de dias em todo o app.
@@ -84,14 +71,9 @@ export default async function AccountPage() {
         </form>
       </section>
 
-      <section className="flex flex-col gap-3">
-        <div className="flex items-center gap-4">
-          <IconBadge icon={ShieldCheck} />
-          <div>
-            <h2 className="text-section font-semibold">Autorização para dados de saúde</h2>
-            {consent && <p>Dada em {formatDate(toLocalDate(consent.grantedAt))}.</p>}
-          </div>
-        </div>
+      <section className="flex flex-col gap-3 border-b border-border pb-10">
+        <h2 className="text-section font-semibold">Autorização para dados de saúde</h2>
+        {consent && <p>Dada em {formatDate(toLocalDate(consent.grantedAt))}.</p>}
         <Disclosure summary="Ler o texto que você aceitou">
           <ConsentText />
         </Disclosure>

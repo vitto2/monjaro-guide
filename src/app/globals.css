@@ -2,23 +2,24 @@
 
 /* Tokens documented in docs/design-system.md. */
 @theme static {
-  --color-background: #f4f7f8;
+  --color-background: #ebf1f2;
   --color-surface: #ffffff;
-  --color-foreground: #14282f;
-  --color-muted: #50636b;
-  --color-border: #d9e2e5;
+  --color-foreground: #10252c;
+  --color-muted: #4d626a;
+  --color-border: #d0dcdf;
   --color-control: #6b7f87;
   --color-primary: #0b5566;
   --color-primary-hover: #083f4c;
-  --color-primary-soft: #e2edf0;
+  --color-primary-soft: #dbe9ed;
 
-  /* The deep ground of the page tops, and what sits on it. */
-  --color-deep: #0b3b47;
-  --color-deep-text: #c3d9de;
-  --color-deep-passed: #9bcad3;
+  /* The dark ground of every page top and of the footer, and what sits on it. */
+  --color-deep: #06222a;
+  --color-deep-panel: #0b3440;
+  --color-deep-text: #a9c4cb;
   --color-deep-track: #5f8d99;
+  --color-deep-figure: #2a5562;
 
-  /* The only accent: the injection day, and the action that records it. */
+  /* The only accent: today, the injection day, and the action that records it. */
   --color-accent: #e9b15f;
   --color-accent-hover: #f3c684;
 
@@ -32,13 +33,15 @@
   --color-notice-text: #5c4100;
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-display: var(--font-instrument), var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), var(--font-atkinson), system-ui, sans-serif;
 
   /* The vw part keeps long words whole when the person makes the text larger. */
-  --text-title: min(1.75rem, 9vw);
-  --text-title--line-height: 1.2;
-  --text-section: min(1.25rem, 7.5vw);
-  --text-section--line-height: 1.3;
+  --text-title: min(2rem, 9vw);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.035em;
+  --text-section: min(1.375rem, 7.5vw);
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.02em;
 
   /*
    * Motion: short, small and never in a loop, because nausea is common in this treatment.
@@ -49,6 +52,8 @@
   --animate-draw: draw 320ms ease-out backwards;
   --animate-mark: mark 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --animate-grow: grow 300ms ease-out backwards;
+  --animate-glide: glide 750ms cubic-bezier(0.3, 0.7, 0.2, 1) 250ms backwards;
+  --animate-lit: lit 250ms ease-out 650ms backwards;
   --animate-from-right: from-right 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --animate-from-left: from-left 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 
@@ -80,6 +85,17 @@
       scale: 1 0;
     }
   }
+  /* The light of the week goes from the injection day to today, once. */
+  @keyframes glide {
+    from {
+      translate: calc(var(--days-passed) * -100%) 0;
+    }
+  }
+  @keyframes lit {
+    from {
+      color: var(--color-deep-text);
+    }
+  }
   @keyframes from-right {
     from {
       opacity: 0;
@@ -94,11 +110,27 @@
   }
 }
 
-/* One look for every block of content. */
+/* One look for every block of content: a white sheet on the tinted page, without a line around it. */
 @utility card {
-  border: 1px solid var(--color-border);
-  border-radius: 0.875rem;
+  border-radius: 1.25rem;
   background-color: var(--color-surface);
+}
+
+/*
+ * A strip of color from side to side of the window. The shadow paints outside the column without
+ * making the page wider, and the clip keeps it from going up or down.
+ */
+@utility band {
+  --band: var(--color-deep);
+  background-color: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+/* What is on a dark ground: light text and a light focus ring. */
+@utility on-deep {
+  --focus: var(--color-surface);
+  color: var(--color-surface);
 }
 
 /*
@@ -128,12 +160,9 @@
     transform-box: fill-box;
     transform-origin: center;
   }
+  .site-area.is-chosen,
   .choice:has(:checked) .site-area {
     animation: var(--animate-mark);
-  }
-  [data-mark-demo] .site-area {
-    animation: var(--animate-mark);
-    animation-delay: var(--mark-delay);
   }
 
   /* Opens smoothly where the browser can do it, and at once where it cannot. */
@@ -177,12 +206,8 @@
   /* The second one is the calendar button inside a date field. */
   :focus-visible,
   input:focus-within {
-    outline: 3px solid var(--color-primary);
+    outline: 3px solid var(--focus, var(--color-primary));
     outline-offset: 2px;
-  }
-
-  [data-deep] :focus-visible {
-    outline-color: var(--color-surface);
   }
 }
 

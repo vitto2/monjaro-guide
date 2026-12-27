@@ -1,9 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
-import { Syringe } from "lucide-react";
 import type { Metadata } from "next";
 import { Disclosure } from "@/components/disclosure";
 import { LeafletRule } from "@/components/leaflet-rule";
-import { PageHeader } from "@/components/page-header";
 import { ROUTES } from "@/config/app";
 import { LEAFLET_RULES } from "@/content/clinical/rules";
 import { toLocalDateTime } from "@/lib/dates";
@@ -30,8 +28,8 @@ export default async function NewInjectionPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title="Registrar aplicação" icon={Syringe} />
       <InjectionForm
+        title="Registrar aplicação"
         action={addInjection}
         submitLabel="Salvar aplicação"
         now={now}

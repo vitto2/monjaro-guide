@@ -6,7 +6,7 @@ export function ReviewNotice({ title, children }: { title: string; children: Rea
   return (
     <div
       role="note"
-      className="flex gap-3 rounded-lg bg-notice px-4 py-3 text-pretty text-notice-text"
+      className="flex gap-3 rounded-xl bg-notice px-4 py-3 text-pretty text-notice-text"
     >
       <FileClock strokeWidth={1.75} aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
       <div>

@@ -1,6 +1,5 @@
 import { SignOutButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { HeartHandshake } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { buttonClass } from "@/components/button-link";
@@ -34,7 +33,7 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/paine
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title="Antes de começar" icon={HeartHandshake}>
+      <PageHeader title="Antes de começar">
         <p className="font-semibold">Passo 1 de 2: sua autorização</p>
       </PageHeader>
       <div className="flex flex-col gap-3">

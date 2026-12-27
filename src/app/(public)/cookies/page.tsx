@@ -1,4 +1,3 @@
-import { Cookie } from "lucide-react";
 import type { Metadata } from "next";
 import { CookiePreferences } from "@/components/cookie-consent";
 import { LegalDocument } from "@/components/legal-document";
@@ -15,7 +14,7 @@ const CATEGORIES = Object.keys(COOKIE_CATEGORIES) as CookieCategory[];
 
 export default function CookiesPage() {
   return (
-    <LegalDocument text={COOKIE_POLICY} icon={Cookie}>
+    <LegalDocument text={COOKIE_POLICY}>
       <section aria-labelledby="preferencias" className="flex flex-col gap-4">
         <h2 id="preferencias" tabIndex={-1} className="scroll-mt-20 text-section font-semibold">
           Suas preferências

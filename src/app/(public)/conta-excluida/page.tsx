@@ -1,4 +1,3 @@
-import { CircleCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/button-link";
 import { PageHeader } from "@/components/page-header";
@@ -12,7 +11,7 @@ export default function AccountDeletedPage() {
   return (
     <div className="flex flex-col items-start gap-6">
       <div className="w-full">
-        <PageHeader title="Sua conta foi excluída" icon={CircleCheck} />
+        <PageHeader title="Sua conta foi excluída" />
       </div>
       <p className="max-w-[60ch] text-pretty">
         Seus registros e o seu login foram apagados. O histórico de recuperação do banco de dados

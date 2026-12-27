@@ -1,9 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
-import { BookOpen, CalendarRange, CalendarSync, Clock, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DateTimeline } from "@/components/date-timeline";
-import { IconBadge } from "@/components/icon-badge";
 import { LeafletRule } from "@/components/leaflet-rule";
 import { PageHeader } from "@/components/page-header";
 import { LEAFLET_RULES, type RuleId } from "@/content/clinical/rules";
@@ -46,10 +44,9 @@ export default async function GuidePage() {
   const fourWeeks = fourWeeksAtDose(currentDose.startedOn);
   const missed = last && missedDoseWindow(last.injectedAt, now);
 
-  const sections: { id: RuleId; icon: LucideIcon; dates: ReactNode }[] = [
+  const sections: { id: RuleId; dates: ReactNode }[] = [
     {
       id: "missed-dose",
-      icon: Clock,
       dates: missed ? (
         <>
           <DateTimeline
@@ -75,7 +72,6 @@ export default async function GuidePage() {
     },
     {
       id: "changing-day",
-      icon: CalendarSync,
       dates: last ? (
         <DateTimeline
           entries={withNow(
@@ -93,7 +89,6 @@ export default async function GuidePage() {
     },
     {
       id: "escalation",
-      icon: CalendarRange,
       dates: (
         <DateTimeline
           entries={withNow(
@@ -115,19 +110,19 @@ export default async function GuidePage() {
 
   return (
     <div className="flex flex-col gap-10">
-      <PageHeader title="Regras da bula" icon={BookOpen}>
+      <PageHeader title="Regras da bula">
         <p>
           O texto da bula e as suas datas, lado a lado. Quem decide sobre a dose e sobre o que fazer
           é o profissional que acompanha você.
         </p>
       </PageHeader>
-      {sections.map(({ id, icon, dates }) => (
-        <section key={id} className="flex flex-col gap-5">
-          <div className="flex items-center gap-4">
-            <IconBadge icon={icon} />
-            <h2 className="text-section font-semibold">{rules[id].title}</h2>
-          </div>
-          {dates}
+      {sections.map(({ id, dates }) => (
+        <section
+          key={id}
+          className="flex flex-col gap-5 not-last:border-b not-last:border-border not-last:pb-10"
+        >
+          <h2 className="text-title font-medium">{rules[id].title}</h2>
+          <div className="flex flex-col gap-4 card p-6">{dates}</div>
           <LeafletRule rule={rules[id]} />
         </section>
       ))}

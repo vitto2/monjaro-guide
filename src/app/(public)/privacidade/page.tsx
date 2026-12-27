@@ -1,4 +1,3 @@
-import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/legal-document";
 import { DATA_INVENTORY } from "@/content/legal/data-inventory";
@@ -26,5 +25,5 @@ function DataInventory() {
 }
 
 export default function PrivacyPage() {
-  return <LegalDocument text={PRIVACY} icon={ShieldCheck} extra={{ dados: <DataInventory /> }} />;
+  return <LegalDocument text={PRIVACY} extra={{ dados: <DataInventory /> }} />;
 }

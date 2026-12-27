@@ -1,4 +1,3 @@
-import { FileText, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { PLACEHOLDER } from "@/config/operator";
 import type { Block, LegalText } from "@/content/legal/document";
@@ -50,24 +49,22 @@ function LegalBlock({ block }: { block: Block }) {
 /** "extra" adds what is not plain text, such as a table of data, after the section with that id. */
 export function LegalDocument({
   text,
-  icon = FileText,
   extra = {},
   children,
 }: {
   text: LegalText;
-  icon?: LucideIcon;
   extra?: Record<string, ReactNode>;
   children?: ReactNode;
 }) {
   return (
     <article className="flex flex-col gap-8">
-      <PageHeader title={text.title} icon={icon}>
+      <PageHeader title={text.title}>
         <p>Versão {text.version}</p>
       </PageHeader>
       <ReviewNotice title="Revisar com advogado">
         Este é um rascunho. Os trechos destacados esperam uma informação de quem oferece o app.
       </ReviewNotice>
-      <section aria-labelledby="resumo" className="card p-5">
+      <section aria-labelledby="resumo" className="card p-6">
         <h2 id="resumo" className="text-section font-semibold">
           Em resumo
         </h2>

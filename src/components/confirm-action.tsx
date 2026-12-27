@@ -27,7 +27,7 @@ export function ConfirmAction({
 }) {
   return (
     <details className="group">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-muted underline underline-offset-4">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary underline underline-offset-4">
         {summary}
       </summary>
       <form

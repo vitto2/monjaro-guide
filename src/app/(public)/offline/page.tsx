@@ -1,4 +1,3 @@
-import { CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import { ROUTES } from "@/config/app";
 import { buttonClass } from "@/components/button-link";
@@ -9,7 +8,7 @@ export const metadata: Metadata = { title: "Sem conexão", robots: { index: fals
 export default function OfflinePage() {
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Você está sem conexão" icon={CloudOff} />
+      <PageHeader title="Você está sem conexão" />
       <p className="max-w-[60ch]">
         Seus registros não ficam guardados neste aparelho, então esta página precisa de internet.
         Conecte e abra de novo.

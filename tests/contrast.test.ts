@@ -34,7 +34,9 @@ const TEXT: [text: string, background: string][] = [
   ["surface", "primary"],
   ["surface", "primary-hover"],
   ["surface", "deep"],
+  ["surface", "deep-panel"],
   ["deep-text", "deep"],
+  ["deep-text", "deep-panel"],
   ["surface", "emergency"],
   ["surface", "emergency-hover"],
   ["emergency", "surface"],
@@ -53,8 +55,10 @@ describe("color contrast (WCAG 2.2 AA)", () => {
     ["control", "background"],
     ["primary", "figure"],
     ["accent", "deep"],
-    ["deep-passed", "deep"],
+    ["accent", "deep-panel"],
+    ["accent", "deep-figure"],
     ["deep-track", "deep"],
+    ["surface", "primary"],
   ])("shape %s on %s has at least 3:1", (shape, background) => {
     expect(contrast(shape!, background!)).toBeGreaterThanOrEqual(3);
   });

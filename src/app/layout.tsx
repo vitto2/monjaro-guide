@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Instrument_Sans } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { APP } from "@/config/app";
@@ -17,9 +17,9 @@ const atkinson = Atkinson_Hyperlegible_Next({
 });
 
 // Titles, buttons and big numbers.
-const instrument = Instrument_Sans({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -27,18 +27,18 @@ export const metadata: Metadata = {
   title: { default: APP.name, template: `%s | ${APP.name}` },
   description: APP.description,
   applicationName: APP.name,
-  appleWebApp: { capable: true, title: APP.name, statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: APP.name, statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#06222a",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${atkinson.variable} ${instrument.variable}`}>
+    <html lang="pt-BR" className={`${atkinson.variable} ${schibsted.variable}`}>
       <body>
         {children}
         <ServiceWorkerRegister />

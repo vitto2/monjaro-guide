@@ -1,9 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
-import { Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ConfirmAction } from "@/components/confirm-action";
-import { PageHeader } from "@/components/page-header";
 import { toLocalDateTime } from "@/lib/dates";
 import { doseToInput, recordIdSchema } from "@/lib/records";
 import { withTreatment } from "@/server/auth/health-access";
@@ -23,8 +21,8 @@ export default async function EditInjectionPage({ params }: PageProps<"/painel/a
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title="Corrigir aplicação" icon={Pencil} />
       <InjectionForm
+        title="Corrigir aplicação"
         action={editInjection.bind(null, injection.id)}
         submitLabel="Salvar correção"
         now={toLocalDateTime(new Date())}

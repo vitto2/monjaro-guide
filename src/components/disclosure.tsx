@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function Disclosure({ summary, children }: { summary: string; children: ReactNode }) {
   return (
     <details className="disclosure group card">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-[0.8125rem] px-5 py-3 font-display leading-tight font-semibold text-primary transition-colors duration-150 hover:bg-primary-soft [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 rounded-[1.25rem] px-5 py-3 font-display leading-tight font-semibold text-primary transition-colors duration-150 hover:bg-primary-soft [&::-webkit-details-marker]:hidden">
         {summary}
         <ChevronDown
           aria-hidden="true"

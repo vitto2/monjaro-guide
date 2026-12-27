@@ -23,12 +23,12 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
       appearance={{
         variables: {
           colorPrimary: "#0b5566",
-          colorForeground: "#14282f",
-          colorMutedForeground: "#50636b",
+          colorForeground: "#10252c",
+          colorMutedForeground: "#4d626a",
           colorDanger: "#b3261e",
           colorBorder: "#6b7f87",
           fontSize: "1rem",
-          borderRadius: "0.625rem",
+          borderRadius: "0.75rem",
           fontFamily: "inherit",
         },
       }}

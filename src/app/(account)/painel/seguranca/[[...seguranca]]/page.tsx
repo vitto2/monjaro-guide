@@ -1,6 +1,5 @@
 import { UserProfile } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
-import { KeyRound } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ROUTES } from "@/config/app";
@@ -18,7 +17,7 @@ export default async function SignInSecurityPage() {
   await auth.protect();
   return (
     <div className="flex flex-col gap-10">
-      <PageHeader title="Login e segurança" icon={KeyRound}>
+      <PageHeader title="Login e segurança">
         <p className="max-w-[60ch] text-pretty">
           Troque o e-mail, veja em quais aparelhos sua conta está aberta e encerre os que você não
           reconhece.

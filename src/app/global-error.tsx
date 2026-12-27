@@ -13,8 +13,8 @@ export default function GlobalError() {
         style={{
           margin: 0,
           padding: "2rem 1rem",
-          background: "#f4f7f8",
-          color: "#14282f",
+          background: "#ebf1f2",
+          color: "#10252c",
           font: "1.125rem/1.5 system-ui, sans-serif",
         }}
       >

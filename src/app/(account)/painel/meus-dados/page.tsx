@@ -1,5 +1,4 @@
 import { auth } from "@clerk/nextjs/server";
-import { FolderDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -11,7 +10,7 @@ export const metadata: Metadata = { title: "Meus dados" };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col items-start gap-3">
+    <section className="flex flex-col items-start gap-3 border-b border-border pb-8">
       <h2 className="text-section font-semibold">{title}</h2>
       {children}
     </section>
@@ -22,8 +21,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default async function MyDataPage() {
   await auth.protect();
   return (
-    <div className="flex flex-col gap-10">
-      <PageHeader title="Meus dados" icon={FolderDown}>
+    <div className="flex flex-col gap-8">
+      <PageHeader title="Meus dados">
         <p>
           Baixar e excluir são gratuitos. Por segurança, o app pode pedir para confirmar quem é.
         </p>

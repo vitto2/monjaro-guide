@@ -1,5 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
-import { History, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClass } from "@/components/button-link";
@@ -27,8 +27,8 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
   const months = [...new Set(injections.map(({ injectedAt }) => monthOf(injectedAt)))];
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Suas aplicações" icon={History} />
+    <div className="flex flex-col gap-8">
+      <PageHeader title="Suas aplicações" />
       <SavedNotice show={(await searchParams).salvo === "1"} />
       {injections.length === 0 && (
         <div className="flex flex-col items-center gap-5 py-6 text-center">
@@ -53,14 +53,18 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
                 return (
                   <li
                     key={injection.id}
-                    className="@container flex flex-wrap items-start gap-4 px-4 py-3"
+                    className="@container flex flex-wrap items-start gap-4 px-5 py-4"
                   >
-                    <span className="flex w-12 shrink-0 flex-col items-center gap-1 py-1 font-display leading-none text-primary">
-                      <span className="text-2xl leading-none font-medium">{date.slice(8)}</span>
+                    <span className="flex w-16 shrink-0 flex-col gap-1 py-1 font-display leading-none">
+                      <span className="text-[2.5rem] leading-none tracking-[-0.05em] tabular-nums">
+                        {date.slice(8)}
+                      </span>
                       <span className="text-sm text-muted">{formatShortWeekday(date)}</span>
                     </span>
                     <div className="min-w-0 flex-1 basis-28 py-1">
-                      <p className="font-display font-semibold">{labelOf(SITES, injection.site)}</p>
+                      <p className="font-display text-lg leading-tight font-semibold">
+                        {labelOf(SITES, injection.site)}
+                      </p>
                       <p>
                         {formatDose(injection.doseMg)}, às {formatTime(injection.injectedAt)}
                       </p>
@@ -79,7 +83,7 @@ export default async function InjectionsPage({ searchParams }: PageProps<"/paine
                     </div>
                     <SitePicture
                       site={injection.site}
-                      className="hidden h-20 shrink-0 @3xs:block"
+                      className="hidden h-24 shrink-0 @3xs:block"
                     />
                   </li>
                 );

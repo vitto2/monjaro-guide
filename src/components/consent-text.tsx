@@ -1,27 +1,17 @@
-import { Archive, CalendarHeart, MapPin, Undo2 } from "lucide-react";
 import { HEALTH_CONSENT } from "@/content/legal/consent";
-import { IconBadge } from "./icon-badge";
 import { ReviewNotice } from "./review-notice";
-
-/** Same order as the topics of the text. */
-const ICONS = [Archive, CalendarHeart, MapPin, Undo2] as const;
 
 export function ConsentText() {
   return (
     <section aria-label="Autorização para dados de saúde" className="flex flex-col gap-5">
-      <dl className="flex flex-col gap-5">
-        {HEALTH_CONSENT.topics.map(({ title, text }, index) => (
-          <div key={title} className="flex flex-wrap gap-4">
-            <dt className="contents">
-              <IconBadge icon={ICONS[index] ?? Archive} />
-              <span className="sr-only">{title}</span>
-            </dt>
-            <dd className="min-w-0 flex-1 basis-44 text-pretty">
-              <span aria-hidden="true" className="block font-display font-semibold">
-                {title}
-              </span>
-              {text}
-            </dd>
+      <dl className="divide-y divide-border">
+        {HEALTH_CONSENT.topics.map(({ title, text }) => (
+          <div
+            key={title}
+            className="grid gap-x-6 gap-y-1 py-4 first:pt-0 sm:grid-cols-[11rem_1fr]"
+          >
+            <dt className="font-display text-lg leading-tight font-semibold">{title}</dt>
+            <dd className="text-pretty">{text}</dd>
           </div>
         ))}
       </dl>

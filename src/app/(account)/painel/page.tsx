@@ -5,7 +5,7 @@ import Link from "next/link";
 import { buttonClass } from "@/components/button-link";
 import { PenPicture, SitePicture, VialPicture } from "@/components/illustrations";
 import { SavedNotice } from "@/components/saved-notice";
-import { WeekArc, WeekPosition } from "@/components/week-arc";
+import { WeekPosition, WeekTray } from "@/components/week-tray";
 import { ROUTES } from "@/config/app";
 import { formatDate, formatLongDay, formatLongWeekday, formatTime, toLocalDate } from "@/lib/dates";
 import { formatDose, labelOf, otherSites, SITES } from "@/lib/records";
@@ -15,9 +15,8 @@ import { getLastInjection } from "@/server/records/injections";
 
 export const metadata: Metadata = { title: "Hoje" };
 
-const linkClass =
-  "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4";
-const tileClass = "flex min-w-0 flex-col gap-4 card p-5";
+const headingClass = "font-display font-semibold text-muted";
+const valueClass = "font-display text-title font-medium";
 
 export default async function DashboardPage({ searchParams }: PageProps<"/painel">) {
   await auth.protect();
@@ -30,28 +29,30 @@ export default async function DashboardPage({ searchParams }: PageProps<"/painel
   const week = lastDate ? weekSince(lastDate, today) : null;
   const inWeek = week && week.daysSince < 7;
   const { currentDose, presentation } = treatment;
+  const shortToday = `${formatLongWeekday(today)}, ${formatDate(today).slice(0, 5)}`;
 
   return (
     <div className="flex flex-col gap-6">
       <section
         data-deep
-        className="-mx-4 -mt-6 flex flex-col items-center gap-6 bg-deep px-4 pt-5 pb-7 text-surface md:mx-0 md:mt-0 md:rounded-xl"
+        className="-mt-6 flex flex-col gap-4 band pt-2 pb-6 on-deep md:-mt-8 md:pt-6 md:pb-10"
       >
-        <p className="text-deep-text first-letter:uppercase">{formatLongDay(today)}</p>
         {week ? (
-          <WeekArc days={week.days}>
-            <h1 className="flex flex-col items-center">
-              {inWeek ? (
-                <WeekPosition value={`Dia ${week.daysSince + 1}`} note="da sua semana" />
-              ) : (
-                <WeekPosition value={`${week.daysSince} dias`} note="desde a última aplicação" />
-              )}
-            </h1>
-          </WeekArc>
+          <WeekTray days={week.days}>
+            <WeekPosition
+              as="h1"
+              value={inWeek ? `Dia ${week.daysSince + 1}` : `${week.daysSince} dias`}
+              note={inWeek ? "da sua semana" : "desde a última aplicação"}
+              detail={shortToday}
+            />
+          </WeekTray>
         ) : (
-          <h1 className="max-w-[20ch] py-4 text-center text-title font-semibold">
-            Sua semana começa na próxima aplicação
-          </h1>
+          <div className="py-6">
+            <p className="text-deep-text first-letter:uppercase">{formatLongDay(today)}</p>
+            <h1 className="mt-3 max-w-[14ch] font-display text-[min(2.75rem,11vw)] leading-[1.05] font-medium tracking-[-0.04em]">
+              Sua semana começa na próxima aplicação
+            </h1>
+          </div>
         )}
         <Link href={ROUTES.newInjection} className={buttonClass("accent")}>
           <Plus aria-hidden="true" strokeWidth={2.25} className="size-5 shrink-0" />
@@ -60,7 +61,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/painel
         {week && !inWeek && (
           <Link
             href={ROUTES.guide}
-            className="-my-2 inline-flex min-h-11 items-center text-center underline underline-offset-4"
+            className="inline-flex min-h-11 items-center self-center text-center underline underline-offset-4"
           >
             Ver o que a bula diz sobre dose esquecida
           </Link>
@@ -69,55 +70,53 @@ export default async function DashboardPage({ searchParams }: PageProps<"/painel
 
       <SavedNotice show={(await searchParams).salvo === "1"} />
 
-      <div
-        data-stagger
-        className="grid grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-4"
-      >
+      <div data-stagger className="flex flex-col divide-y divide-border">
         {last && lastDate && (
-          <section className={tileClass}>
-            <h2 className="font-display font-semibold">Última aplicação</h2>
-            <div className="flex flex-wrap items-center gap-4">
-              <SitePicture site={last.site} className="h-28 shrink-0" />
-              <div className="min-w-0 flex-1 basis-36">
-                <p className="font-semibold">{labelOf(SITES, last.site)}</p>
-                <p>{formatDose(last.doseMg)}</p>
-                <p className="text-muted">
-                  {formatLongWeekday(lastDate)}, {formatDate(lastDate)}, às{" "}
-                  {formatTime(last.injectedAt)}
-                </p>
-              </div>
+          <section className="flex flex-wrap items-center gap-x-8 gap-y-4 pb-7">
+            <SitePicture site={last.site} className="h-40 shrink-0" />
+            <div className="min-w-0 flex-1 basis-44">
+              <h2 className={headingClass}>Última aplicação</h2>
+              <p className={`${valueClass} mt-2`}>{labelOf(SITES, last.site)}</p>
+              <p className="mt-2">{formatDose(last.doseMg)}</p>
+              <p className="text-pretty text-muted">
+                {formatLongWeekday(lastDate)}, {formatDate(lastDate)}, às{" "}
+                {formatTime(last.injectedAt)}
+              </p>
             </div>
           </section>
         )}
         {last && (
-          <section className={tileClass}>
-            <h2 className="font-display font-semibold">Para alternar o local</h2>
-            <ul className="flex flex-wrap gap-6">
+          <section className="py-7">
+            <h2 className={headingClass}>Para alternar o local</h2>
+            <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-4">
               {otherSites(last.site).map(({ value, label }) => (
-                <li key={value} className="flex flex-col items-center gap-2 text-center">
-                  <SitePicture site={value} className="h-28" />
-                  {label}
+                <li key={value} className="flex min-w-0 items-center gap-4">
+                  <SitePicture site={value} className="h-28 shrink-0" />
+                  <span className="min-w-0 font-display text-lg leading-tight font-medium">
+                    {label}
+                  </span>
                 </li>
               ))}
             </ul>
           </section>
         )}
-        <section className={`${tileClass} col-span-full`}>
-          <h2 className="font-display font-semibold">Dose da receita que você informou</h2>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <section className={last ? "pt-7" : undefined}>
+          <h2 className={headingClass}>Dose da receita que você informou</h2>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p className={valueClass}>{formatDose(currentDose.doseMg)}</p>
             {presentation === "pen" ? (
-              <PenPicture className="w-40 max-w-full" />
+              <PenPicture className="w-44 max-w-full" />
             ) : (
               <VialPicture className="h-20 shrink-0" />
             )}
-            <div>
-              <p className="font-display text-2xl font-medium">{formatDose(currentDose.doseMg)}</p>
-              <p className="text-muted">desde {formatDate(currentDose.startedOn)}</p>
-              <Link href={ROUTES.treatment} className={linkClass}>
-                Ver tratamento
-              </Link>
-            </div>
           </div>
+          <p className="text-muted">desde {formatDate(currentDose.startedOn)}</p>
+          <Link
+            href={ROUTES.treatment}
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+          >
+            Ver tratamento
+          </Link>
         </section>
       </div>
     </div>

@@ -20,15 +20,15 @@ export function DateTimeline({
           <span
             aria-hidden="true"
             style={{ animationDelay: `${index * 180}ms` }}
-            className={`relative mt-1 size-[0.9375rem] shrink-0 animate-mark rounded-full border-2 border-primary ${isNow ? "bg-primary" : "bg-background"}`}
+            className={`relative mt-1 size-[0.9375rem] shrink-0 animate-mark rounded-full border-2 border-primary ${isNow ? "bg-accent" : "bg-surface"}`}
           />
           <div
             className={
-              isNow ? "-mt-2 min-w-0 rounded-lg bg-primary-soft px-3 py-2 text-primary" : "min-w-0"
+              isNow ? "-mt-2 min-w-0 rounded-xl bg-primary-soft px-3 py-2 text-primary" : "min-w-0"
             }
           >
             <p className={isNow ? "text-sm font-semibold" : "text-sm text-muted"}>{label}</p>
-            <p className="font-medium first-letter:uppercase">{text}</p>
+            <p className="font-display font-medium first-letter:uppercase">{text}</p>
           </div>
         </li>
       ))}

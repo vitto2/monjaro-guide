@@ -63,19 +63,20 @@ export function RecordsNav() {
     <nav
       aria-label="Seus registros"
       data-bottom-bar
-      className="fixed inset-x-0 bottom-0 z-[5] border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:pt-2"
+      className="fixed inset-x-0 bottom-0 z-[5] border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:bg-deep md:on-deep"
     >
-      <div className="mx-auto max-w-2xl px-1 md:px-6">
+      <div className="relative mx-auto max-w-2xl px-1 md:px-5">
         {marked >= 0 && (
-          <div
-            aria-hidden="true"
-            style={{ translate: `${marked * 100}%` }}
-            className="h-0.5 w-1/5 px-3 transition-[translate] duration-300 ease-out"
-          >
-            <div className="h-full bg-primary" />
+          <div aria-hidden="true" className="absolute inset-x-1 top-2.5 md:inset-x-5 md:top-1.5">
+            <div
+              style={{ translate: `${marked * 100}%` }}
+              className="flex w-1/5 justify-center transition-[translate] duration-300 ease-out md:px-1"
+            >
+              <div className="h-8 w-[min(3.25rem,88%)] rounded-xl bg-primary-soft md:h-11 md:w-full md:bg-deep-panel" />
+            </div>
           </div>
         )}
-        <ul className="grid grid-cols-5">
+        <ul className="relative grid grid-cols-5">
           {ITEMS.map(({ href, label, icon: Icon, isCurrent }, index) => {
             const isAction = href === ROUTES.newInjection;
             return (
@@ -85,19 +86,19 @@ export function RecordsNav() {
                   onNavigate={() => setTap({ path, index })}
                   aria-current={isCurrent(path) ? "page" : undefined}
                   data-marked={index === marked || undefined}
-                  className="group flex min-h-17 min-w-0 flex-col items-center justify-center gap-1 font-display text-[min(0.875rem,4.2vw)] text-muted transition-colors duration-150 hover:text-foreground data-marked:font-semibold data-marked:text-primary"
+                  className="group flex min-h-18 min-w-0 flex-col items-center justify-center gap-1 font-display text-[min(0.875rem,4.2vw)] text-muted -outline-offset-3 transition-colors duration-150 hover:text-foreground data-marked:font-semibold data-marked:text-foreground md:min-h-14 md:flex-row md:gap-2 md:text-base md:text-deep-text md:hover:text-surface md:data-marked:text-surface"
                 >
                   <span
-                    className={`inline-flex h-8 w-[min(3rem,88%)] items-center justify-center rounded-lg transition-[background-color,scale] duration-150 group-active:scale-90 ${
+                    className={`inline-flex h-8 w-[min(3.25rem,88%)] items-center justify-center rounded-xl transition-[background-color,scale] duration-150 group-active:scale-90 md:w-auto ${
                       isAction
-                        ? "bg-primary text-surface group-hover:bg-primary-hover"
-                        : "group-hover:bg-primary-soft"
+                        ? "bg-primary text-surface group-hover:bg-primary-hover md:bg-accent md:px-1.5 md:text-foreground md:group-hover:bg-accent-hover"
+                        : ""
                     }`}
                   >
                     <Icon
                       aria-hidden="true"
                       strokeWidth={isAction ? 2.25 : 1.75}
-                      className="size-6 shrink-0"
+                      className="size-6 shrink-0 md:size-5"
                     />
                   </span>
                   {label}

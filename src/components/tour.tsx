@@ -1,68 +1,17 @@
 "use client";
 
-import { BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
-import { SITES } from "@/lib/records";
 import { buttonClass } from "./button-link";
-import { DateTimeline } from "./date-timeline";
-import { SitePicture } from "./illustrations";
-import { SavedMessage } from "./saved-notice";
-import { WeekArcExample } from "./week-arc";
-
-/** The record screen in small: the three sites light up in turn, one is chosen, and it is saved. */
-function RecordExample() {
-  return (
-    <div className="flex w-full max-w-sm flex-col gap-3 text-foreground">
-      <div className="grid grid-cols-3 gap-2">
-        {SITES.map(({ value, label }, index) => (
-          <div
-            key={value}
-            data-mark-demo
-            style={{ "--mark-delay": `${300 + index * 250}ms` } as React.CSSProperties}
-            className="relative flex min-w-0 flex-col items-center gap-2 rounded-xl bg-surface px-1 py-4 text-center"
-          >
-            <SitePicture site={value} className="h-28 max-w-full" />
-            <span className="max-w-full font-display text-[min(0.875rem,3.6vw)] leading-tight font-semibold">
-              {label}
-            </span>
-            {index === 1 && (
-              <span className="absolute inset-0 animate-appear rounded-xl ring-3 ring-deep-passed [animation-delay:1100ms]" />
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="animate-rise text-left [animation-delay:1400ms]">
-        <SavedMessage drawDelay={1600} />
-      </div>
-    </div>
-  );
-}
-
-function LeafletExample() {
-  return (
-    <div className="flex w-full max-w-sm flex-col gap-5 card p-5 text-left text-foreground">
-      <DateTimeline
-        entries={[
-          { label: "Última aplicação", text: "Quinta-feira", isNow: false },
-          { label: "Agora", text: "Sábado", isNow: true },
-          { label: "7 dias depois", text: "Quinta-feira", isNow: false },
-        ]}
-      />
-      <p className="flex animate-rise items-center gap-3 border-t border-border pt-4 font-semibold text-primary [animation-delay:700ms]">
-        <BookOpen aria-hidden="true" strokeWidth={1.75} className="size-6 shrink-0" />
-        Texto da bula, com a fonte
-      </p>
-    </div>
-  );
-}
+import { LeafletExample, RecordExample } from "./examples";
+import { WeekTrayExample } from "./week-tray";
 
 const SLIDES: { title: string; text: string; picture: ReactNode }[] = [
   {
     title: "Veja em que dia da sua semana você está",
     text: "A contagem começa na sua última aplicação, não na segunda-feira.",
-    picture: <WeekArcExample />,
+    picture: <WeekTrayExample />,
   },
   {
     title: "Registre em poucos toques",
@@ -122,7 +71,7 @@ export function Tour({ done }: { done: { href: string; label: string } }) {
         if (start) touch.current = { x: start.clientX, y: start.clientY };
       }}
       onTouchEnd={onTouchEnd}
-      className="-mx-4 -mt-6 flex min-h-[calc(100svh-3.75rem)] touch-pan-y flex-col gap-6 overflow-x-clip bg-deep px-4 pt-2 pb-6 text-surface md:mx-0 md:mt-0 md:min-h-[40rem] md:rounded-xl md:px-8 md:pt-4 md:pb-8"
+      className="-my-6 flex min-h-[calc(100svh-3.75rem)] touch-pan-y flex-col gap-6 band pt-2 pb-6 on-deep md:-my-8 md:pt-4 md:pb-10"
     >
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4">
         <p className="flex items-center gap-1.5">
@@ -135,9 +84,9 @@ export function Tour({ done }: { done: { href: string; label: string } }) {
               aria-hidden="true"
               className={`h-1 rounded-full transition-[width,background-color] duration-300 ${
                 position === index
-                  ? "w-10 bg-surface"
+                  ? "w-10 bg-accent"
                   : position < index
-                    ? "w-5 bg-deep-passed"
+                    ? "w-5 bg-deep-text"
                     : "w-5 bg-deep-track"
               }`}
             />
@@ -168,7 +117,7 @@ export function Tour({ done }: { done: { href: string; label: string } }) {
           <h1
             ref={heading}
             tabIndex={-1}
-            className="max-w-[22ch] text-title font-semibold outline-none"
+            className="max-w-[22ch] text-title font-medium outline-none"
           >
             {title}
           </h1>
