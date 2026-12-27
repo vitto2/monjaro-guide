@@ -6,6 +6,7 @@ import {
   CircleUserRound,
   EyeOff,
   FolderDown,
+  KeyRound,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
@@ -53,6 +54,12 @@ export default async function AccountPage() {
           icon={FolderDown}
           title="Meus dados"
           note="Baixar uma cópia ou excluir"
+        />
+        <TileLink
+          href={ROUTES.security}
+          icon={KeyRound}
+          title="Login e segurança"
+          note="E-mail, aparelhos conectados e proteção da conta"
         />
       </div>
 

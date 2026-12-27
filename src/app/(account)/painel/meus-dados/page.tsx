@@ -1,6 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { FolderDown } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/page-header";
 import { ROUTES } from "@/config/app";
@@ -52,8 +53,14 @@ export default async function MyDataPage() {
       </Section>
 
       <p className="max-w-[60ch] text-pretty text-muted">
-        Para corrigir um registro, abra Histórico ou Tratamento. Os outros direitos e o contato
-        estão na{" "}
+        Para corrigir um registro, abra Histórico ou Tratamento. Para trocar o e-mail, abra{" "}
+        <Link
+          href={ROUTES.security}
+          className="font-semibold text-primary underline underline-offset-4"
+        >
+          Login e segurança
+        </Link>
+        . Os outros direitos e o contato estão na{" "}
         <a
           href={ROUTES.privacy}
           className="font-semibold text-primary underline underline-offset-4"

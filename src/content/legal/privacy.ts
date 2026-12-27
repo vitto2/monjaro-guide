@@ -8,7 +8,7 @@ import type { LegalText } from "./document";
  */
 export const PRIVACY: LegalText = {
   title: "Política de privacidade",
-  version: "2026-12-26.1-rascunho",
+  version: "2026-12-27.1-rascunho",
   summary: [
     "Guardamos o mínimo: o seu e-mail para entrar e, só com a sua autorização, o tratamento e as aplicações que você registrar.",
     "Não há publicidade, ferramenta de análise de uso nem venda de dados.",
@@ -76,6 +76,8 @@ export const PRIVACY: LegalText = {
           "A conexão com o app e com o banco de dados é criptografada.",
           "O servidor confere quem você é em cada página, e o próprio banco só entrega as linhas da sua conta.",
           "Baixar ou excluir dados pede uma confirmação recente de quem você é.",
+          "Em Conta, Login e segurança, você vê os aparelhos conectados e encerra os que não reconhece.",
+          "O servidor registra ações como baixar, excluir ou tentar abrir um registro que não existe, sem anotar de quem e sem dados de saúde.",
           "Dados de saúde não vão para registros de erro, endereços de páginas nem para o serviço de login.",
           "O app não guarda os seus registros no aparelho. Sem internet, só abre a página de emergência.",
         ],
@@ -102,7 +104,7 @@ export const PRIVACY: LegalText = {
         "A LGPD (art. 18) garante, de graça:",
         [
           "Saber se usamos os seus dados e ter acesso a eles: em Meus dados, baixe uma cópia na hora.",
-          "Corrigir: edite em Histórico ou em Tratamento. Para trocar o e-mail da conta, fale com a gente.",
+          "Corrigir: edite em Histórico ou em Tratamento. O e-mail da conta você troca em Conta, Login e segurança.",
           "Levar para outro serviço (portabilidade): o arquivo de Meus dados está em formato aberto.",
           "Excluir: em Meus dados, apague só os registros de saúde ou a conta inteira.",
           "Retirar a autorização: em Conta, com dois toques.",

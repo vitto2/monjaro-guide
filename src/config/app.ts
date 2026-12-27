@@ -27,4 +27,5 @@ export const ROUTES = {
   guide: "/painel/guia",
   account: "/painel/conta",
   myData: "/painel/meus-dados",
+  security: "/painel/seguranca",
 } as const;

@@ -20,7 +20,7 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     columns: [],
   },
   {
-    what: "Endereço IP, navegador, aparelho e horários de entrada",
+    what: "Endereço IP, cidade aproximada, navegador, aparelho e horários de entrada",
     why: "Manter a sessão aberta e barrar robôs e acessos indevidos. Ficam na Clerk.",
     basis: "Legítimo interesse na segurança da conta (LGPD, art. 7º, IX)",
     sensitive: false,
