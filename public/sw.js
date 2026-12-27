@@ -9,6 +9,8 @@ const EMERGENCY_PAGE = "/emergencia";
 const OFFLINE_PAGE = "/offline";
 const SHELL_PAGES = [EMERGENCY_PAGE, OFFLINE_PAGE];
 const STATIC_PREFIX = "/_next/static/";
+/** With a weak signal the browser can wait for a minute, and an emergency cannot. */
+const MAX_WAIT_MS = 2000;
 
 /** Decides what the worker may do with a request: "page", "asset", "navigation" or null. */
 function classifyRequest({ method, mode, url }, origin) {
@@ -77,17 +79,20 @@ async function storeShell() {
   }
 }
 
+/** The newest page when it arrives soon, and the stored copy when the signal or the server fails. */
 async function openPage(event, path) {
-  try {
-    const response = await fetch(event.request);
-    // A new deploy changes file names, so refresh the stored copy in the background.
-    if (response.ok) event.waitUntil(storeShell().catch(() => {}));
-    return response;
-  } catch (error) {
-    const cached = await caches.match(path, { cacheName: CACHE_NAME });
-    if (cached) return cached;
-    throw error;
-  }
+  const network = fetch(event.request);
+  // A new deploy changes file names, so refresh the stored copy in the background.
+  event.waitUntil(network.then((response) => response.ok && storeShell()).catch(() => {}));
+
+  const cached = await caches.match(path, { cacheName: CACHE_NAME });
+  if (!cached) return network;
+  const fresh = network.then(
+    (response) => (response.ok ? response : cached),
+    () => cached,
+  );
+  const late = new Promise((resolve) => setTimeout(() => resolve(cached), MAX_WAIT_MS));
+  return Promise.race([fresh, late]);
 }
 
 self.addEventListener("install", (event) => {

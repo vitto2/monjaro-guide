@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const ORIGIN = "https://app.example";
 
@@ -40,5 +40,49 @@ describe("service worker policy", () => {
 
   it("allows build assets", () => {
     expect(classify("/_next/static/chunks/a.js", { mode: "no-cors" })).toBe("asset");
+  });
+});
+
+describe("opening the emergency page", () => {
+  type Answer = { ok: boolean; from: string };
+  const STORED: Answer = { ok: true, from: "phone" };
+  const open = (network: Promise<Answer>, stored: Answer | null = STORED) => {
+    context.fetch = () => network;
+    context.caches = { match: () => Promise.resolve(stored) };
+    context.storeShell = () => Promise.resolve();
+    const openPage = context.openPage as (event: object, path: string) => Promise<Answer>;
+    return openPage({ request: {}, waitUntil: () => {} }, "/emergencia");
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    context.setTimeout = setTimeout;
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("shows the newest page when the network answers", async () => {
+    expect(await open(Promise.resolve({ ok: true, from: "network" }))).toMatchObject({
+      from: "network",
+    });
+  });
+
+  it("shows the stored copy after 2 seconds of a weak signal", async () => {
+    const page = open(new Promise(() => {}));
+    let answer: Answer | undefined;
+    void page.then((value) => (answer = value));
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(answer).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(answer).toBe(STORED);
+  });
+
+  it("shows the stored copy when the server fails or there is no connection", async () => {
+    expect(await open(Promise.resolve({ ok: false, from: "network" }))).toBe(STORED);
+    expect(await open(Promise.reject(new Error("offline")))).toBe(STORED);
+  });
+
+  it("waits for the network when nothing is stored yet", async () => {
+    const failed = { ok: false, from: "network" };
+    expect(await open(Promise.resolve(failed), null)).toBe(failed);
   });
 });
