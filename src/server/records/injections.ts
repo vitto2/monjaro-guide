@@ -56,7 +56,7 @@ export async function updateInjection(
   userId: string,
   id: string,
   input: InjectionInput,
-) {
+): Promise<"saved" | "duplicate" | "missing"> {
   const [sameTime] = await db
     .select({ id: injections.id })
     .from(injections)
@@ -67,11 +67,20 @@ export async function updateInjection(
         ne(injections.id, id),
       ),
     );
-  if (sameTime) return false;
-  await db.update(injections).set(input).where(own(userId, id));
-  return true;
+  if (sameTime) return "duplicate";
+  const updated = await db
+    .update(injections)
+    .set(input)
+    .where(own(userId, id))
+    .returning({ id: injections.id });
+  return updated.length > 0 ? "saved" : "missing";
 }
 
+/** False when there is no such injection for this person. */
 export async function deleteInjection(db: Database, userId: string, id: string) {
-  await db.delete(injections).where(own(userId, id));
+  const deleted = await db
+    .delete(injections)
+    .where(own(userId, id))
+    .returning({ id: injections.id });
+  return deleted.length > 0;
 }

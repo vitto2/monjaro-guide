@@ -8,6 +8,7 @@ import { toLocalDateTime } from "@/lib/dates";
 import { doseToInput, recordIdSchema } from "@/lib/records";
 import { withTreatment } from "@/server/auth/health-access";
 import { getInjection } from "@/server/records/injections";
+import { reportSecurityEvent } from "@/server/security-log";
 import { editInjection, removeInjection } from "../actions";
 import { InjectionForm } from "../injection-form";
 
@@ -18,7 +19,10 @@ export default async function EditInjectionPage({ params }: PageProps<"/painel/a
   const id = recordIdSchema.safeParse((await params).id);
   if (!id.success) notFound();
   const injection = await withTreatment((tx, userId) => getInjection(tx, userId, id.data));
-  if (!injection) notFound();
+  if (!injection) {
+    reportSecurityEvent("unknown_record_refused");
+    notFound();
+  }
 
   return (
     <div className="flex flex-col gap-8">

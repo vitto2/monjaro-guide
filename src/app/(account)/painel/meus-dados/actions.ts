@@ -13,26 +13,34 @@ import { eraseAccount, eraseHealthData, exportPersonalData } from "@/server/reco
  */
 const RECENT = "strict";
 
+function askForSignIn() {
+  reportSecurityEvent("recent_sign_in_required");
+  return reverificationError(RECENT);
+}
+
 export async function downloadMyData() {
   const { has } = await auth.protect();
-  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  if (!has({ reverification: RECENT })) return askForSignIn();
   const signIn = await getSignInData();
   const data = await withCurrentUser((tx, userId) => exportPersonalData(tx, userId, signIn));
+  reportSecurityEvent("data_exported");
   return { file: JSON.stringify(data, null, 2) };
 }
 
 export async function eraseMyRecords() {
   const { has } = await auth.protect();
-  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  if (!has({ reverification: RECENT })) return askForSignIn();
   await withCurrentUser(eraseHealthData);
+  reportSecurityEvent("health_records_erased");
   return { erased: true };
 }
 
 /** Health data goes first: if closing the sign-in fails, nothing sensitive is left behind. */
 export async function deleteMyAccount() {
   const { has } = await auth.protect();
-  if (!has({ reverification: RECENT })) return reverificationError(RECENT);
+  if (!has({ reverification: RECENT })) return askForSignIn();
   await withCurrentUser(eraseAccount);
+  reportSecurityEvent("account_deleted");
   try {
     await deleteSignInAccount();
   } catch {

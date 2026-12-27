@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ROUTES } from "@/config/app";
 import { formatDate, toLocalDate } from "@/lib/dates";
 import { formError, parseForm, type FormState } from "@/lib/form-state";
@@ -10,6 +10,7 @@ import { withHealthConsent, withTreatment } from "@/server/auth/health-access";
 import { createInjection, deleteInjection, updateInjection } from "@/server/records/injections";
 import { hasReachedLimit } from "@/server/records/limits";
 import type { Treatment } from "@/server/records/treatment";
+import { reportSecurityEvent } from "@/server/security-log";
 
 const DUPLICATE = "Já existe uma aplicação nesse mesmo horário.";
 
@@ -17,6 +18,12 @@ const beforeStart = (input: InjectionInput, { startedOn }: Treatment) =>
   toLocalDate(input.injectedAt) < startedOn
     ? `O tratamento começou em ${formatDate(startedOn)}. Escolha essa data ou uma posterior.`
     : null;
+
+/** The answer is the same for a record of someone else and for one that does not exist. */
+function refuseUnknownRecord(): never {
+  reportSecurityEvent("unknown_record_refused");
+  notFound();
+}
 
 export async function addInjection(_previous: FormState, formData: FormData): Promise<FormState> {
   await auth.protect();
@@ -38,21 +45,26 @@ export async function editInjection(
   formData: FormData,
 ): Promise<FormState> {
   await auth.protect();
-  const injectionId = recordIdSchema.parse(id);
+  const injectionId = recordIdSchema.safeParse(id).data ?? refuseUnknownRecord();
   const { data, error } = parseForm(injectionSchema, formData);
   if (error) return error;
+  let missing = false;
   const injectedAt = await withTreatment(async (tx, userId, treatment) => {
     const problem = beforeStart(data, treatment);
     if (problem) return problem;
-    return (await updateInjection(tx, userId, injectionId, data)) ? null : DUPLICATE;
+    const result = await updateInjection(tx, userId, injectionId, data);
+    missing = result === "missing";
+    return result === "duplicate" ? DUPLICATE : null;
   });
+  if (missing) refuseUnknownRecord();
   if (injectedAt) return formError(formData, { injectedAt });
   redirect(`${ROUTES.injections}?salvo=1`);
 }
 
 export async function removeInjection(id: string) {
   await auth.protect();
-  const injectionId = recordIdSchema.parse(id);
-  await withHealthConsent((tx, userId) => deleteInjection(tx, userId, injectionId));
+  const injectionId = recordIdSchema.safeParse(id).data ?? refuseUnknownRecord();
+  const deleted = await withHealthConsent((tx, userId) => deleteInjection(tx, userId, injectionId));
+  if (!deleted) refuseUnknownRecord();
   redirect(ROUTES.injections);
 }

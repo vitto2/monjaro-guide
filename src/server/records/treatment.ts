@@ -96,7 +96,7 @@ export async function saveDose(
     });
 }
 
-/** The last dose left stays: a treatment always has one. */
+/** The last dose left stays: a treatment always has one. False when the dose is not this person's. */
 export async function deleteDose(db: Database, userId: string, doseId: string) {
   const doses = await db
     .select({ id: treatmentDoses.id })
@@ -104,8 +104,10 @@ export async function deleteDose(db: Database, userId: string, doseId: string) {
     .where(eq(treatmentDoses.userId, userId))
     .orderBy(asc(treatmentDoses.startedOn))
     .for("update");
-  if (doses.length < 2) return;
+  if (!doses.some((dose) => dose.id === doseId)) return false;
+  if (doses.length < 2) return true;
   await db
     .delete(treatmentDoses)
     .where(and(eq(treatmentDoses.id, doseId), eq(treatmentDoses.userId, userId)));
+  return true;
 }
