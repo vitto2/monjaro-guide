@@ -2,14 +2,14 @@
 
 PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, sintomas, fome e proteína, mostra as regras da bula e gera um relatório para a consulta. Nome: **Dia da Caneta** (falta pesquisa no INPI).
 
-**Fase atual: 2 (tratamento e aplicações) entregue sem o rastreio SCOFF, com exportação e exclusão antecipadas, aguardando aprovação.** Não comece a próxima fase sem aprovação explícita. Ver `docs/roadmap.md`.
+**Momento atual: preparar o primeiro lançamento, só com tratamento e aplicações, para um grupo pequeno** (`docs/lancamento.md`). A Fase 3 vem depois e não começa sem aprovação explícita. Ver `docs/roadmap.md`.
 
 ## Leia antes de mexer
 
 | Assunto | Arquivo |
 |---|---|
 | Escopo e critérios de aceite | `docs/PRD.md` |
-| Texto clínico, triagem, Modo ED | `docs/seguranca-clinica.md` |
+| Texto clínico, sintomas, Modo ED | `docs/seguranca-clinica.md` |
 | Dados pessoais e consentimento | `docs/lgpd.md` |
 | Termos, identificação, pagamentos, cookies | `docs/juridico.md` |
 | Proteções, tabela nova, incidentes | `docs/seguranca.md` |
@@ -17,15 +17,29 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 | Cores, tipografia, componentes, voz | `docs/design-system.md` |
 | Por que o visual é assim | `docs/pesquisa-ui.md` |
 | Fases e pré-requisitos | `docs/roadmap.md` |
+| Etapas e critérios do lançamento | `docs/lancamento.md` |
+| Público, concorrentes, provas, aprendizados | `docs/contexto-do-negocio.md` |
 
-**Toda tarefa de interface usa a skill `ui-ux`** (`.claude/skills/ui-ux/SKILL.md`), do início ao fim do produto.
+## Skills: consulte antes de decidir
+
+Antes de toda decisão de produto, tela, texto, preço, divulgação ou lançamento, veja se uma skill ajuda. Se ajudar, abra só a seção necessária e diga ao usuário qual método usou. Se não ajudar, siga sem ela.
+
+| Decisão sobre | Skill |
+|---|---|
+| Tela, componente, texto de interface, relatório, diagrama (**sempre**) | `ui-ux` |
+| Página inicial, post, pauta, anúncio, vídeo | `marketing` |
+| O que oferecer, preço, posicionamento, lançamento, escolha difícil | `estrategia` |
+| Usuários, concorrentes, o que se diz sobre um tema | `pesquisa` |
+| Cadastro, conversão, e-mail, venda a clínicas, medição | `funil` |
+
+Cada skill começa com "NESTE PROJETO". **As regras de segurança e LGPD abaixo vencem qualquer método**, mesmo que ele prometa mais resultado.
 
 ## Regras de segurança (não negociáveis)
 
 1. O app não diagnostica, não prescreve e **nunca sugere aumentar ou reduzir dose**. A dose é a que a pessoa informa a partir da receita.
 2. Conteúdo clínico vem da bula oficial, com fonte e status. **Nunca complete de memória.** Se falta informação, registre a lacuna.
 3. Item em rascunho mostra "conteúdo em revisão". Só um profissional de saúde identificado muda para "revisado". O Claude nunca faz essa mudança por conta própria.
-4. Triagem: regras fixas em dados versionados. Na dúvida, procurar atendimento. Nunca "está tudo bem".
+4. **Sem triagem:** o app registra sintomas e não os interpreta. Mostra sempre os mesmos sinais de alerta da bula e a emergência, qualquer que seja o registro. Na dúvida, procurar atendimento. Nunca "está tudo bem".
 5. `/emergencia` é pública, gratuita, funciona offline e não depende de login nem banco. SAMU (192) em destaque.
 6. Modo ED esconde peso, números de proteína e sequências de dias em toda tela e no relatório, com teste automatizado.
 7. Perguntas do SCOFF não entram no repositório sem autorização escrita dos autores.
@@ -119,5 +133,5 @@ Lint, typecheck, testes e build passando; textos em pt-BR; conteúdo clínico co
 - Adicionar analytics, publicidade ou SDK de terceiros.
 - Guardar resposta com dado pessoal em cache.
 - Criar metas de peso, contagem de calorias, sequências, medalhas ou linguagem de culpa.
-- Cobrar por emergência, triagem, Modo ED, exportação ou exclusão de dados.
+- Cobrar por emergência, sinais de alerta, Modo ED, exportação ou exclusão de dados.
 - Pular, desativar ou afrouxar teste para o CI passar.

@@ -19,6 +19,7 @@ Como protegemos os dados, o que falta e o que fazer se algo der errado. Referên
 | A08 Integridade | Migrations versionadas, CodeQL a cada envio | `drizzle/`, `.github/workflows/security.yml` |
 | A07 Conta da pessoa | Trocar e-mail, ver e encerrar aparelhos e ligar a segunda etapa, quando ela estiver ativa no Clerk | `/painel/seguranca` |
 | A09 Eventos de segurança | Uma linha no log por cópia, exclusão, tentativa em registro de outra pessoa, limite atingido ou aviso falso, sem dizer de quem | `src/server/security-log.ts` |
+| A09 Histórico por conta | Os mesmos eventos ficam no banco por 6 meses, e a pessoa vê os dela em Login e segurança. Mostra de qual conta partiu uma tentativa, o que ajuda a investigar um incidente | `src/server/records/activity.ts` |
 | A09 e A10 Logs e erros | Erro de banco perde os valores antes de ir para o log; a tela nunca mostra o erro | `src/server/db/safe-error.ts` |
 
 ### Isolamento por linha
@@ -59,6 +60,7 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 - [ ] Limite de requisições por endereço na hospedagem. O limite por conta não segura muitas contas nem visitas sem login
 - [ ] `pnpm db:app-user` rodado no banco de produção, e só esse endereço na hospedagem
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade
+- [ ] Tarefa diária que rode `SELECT forget_old_activity()`. Hoje a limpeza só acontece quando alguém gera um evento novo
 - [ ] Alertas de erro e das linhas `"type":"security"` do log, sem dado de saúde
 - [ ] Private vulnerability reporting ligado no GitHub: é o contato publicado em `/.well-known/security.txt`
 - [ ] Teste de invasão independente
@@ -71,7 +73,7 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 ## Se houver um incidente
 
 1. **Conter.** Trocar as chaves: Neon (Reset password), Clerk (nova Secret Key) e hospedagem. Encerrar sessões no Clerk.
-2. **Preservar.** Não apagar logs. Anotar data, hora e o que se sabe.
+2. **Preservar.** Não apagar logs nem a tabela `account_activity`. Anotar data, hora e o que se sabe.
 3. **Avaliar** quais dados e quantas pessoas, com advogado e encarregado.
 4. **Comunicar.** Com risco ou dano relevante, avisar a ANPD e as pessoas em **3 dias úteis** ([Resolução CD/ANPD 15/2024](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis)). Agente de pequeno porte pode ter prazo em dobro: **confirmar com advogado**.
 5. **Registrar** o incidente e guardar por no mínimo 5 anos, mesmo sem comunicação.

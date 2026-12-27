@@ -49,7 +49,7 @@ Não existe pagamento, plano, assinatura nem dado de cartão no código. Antes d
 - [ ] Resumo do contrato, confirmação e cópia para guardar
 - [ ] Cancelar tão fácil quanto assinar
 - [ ] Desistência em 7 dias com devolução (CDC, art. 49; Decreto 7.962, art. 5º)
-- [ ] Nunca cobrar por emergência, Modo ED, triagem, exportação ou exclusão
+- [ ] Nunca cobrar por emergência, Modo ED, sinais de alerta, exportação ou exclusão
 - [ ] Provedor de pagamento na política de privacidade e nos termos, em nova versão
 
 ## Cookies

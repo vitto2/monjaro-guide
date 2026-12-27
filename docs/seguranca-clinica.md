@@ -59,11 +59,19 @@ Extraídos da F-26. A coluna "o que a bula diz" não é o desfecho do app: **o d
 | Uso de quantidade maior que a indicada | Procurar rapidamente socorro médico e levar a embalagem; 0800 722 6001 | 9 |
 | Anestesia ou sedação marcada | Avisar o médico sobre o uso antes do procedimento | 4 |
 
-**Lacuna crítica:** nenhuma das três bulas descreve os sintomas de pancreatite. O revisor precisa indicar uma segunda fonte oficial. Até lá, na triagem, dor abdominal de qualquer intensidade leva a procurar atendimento.
+**Lacuna crítica:** nenhuma das três bulas descreve os sintomas de pancreatite. O revisor precisa indicar uma segunda fonte oficial. Até lá, a lista de sinais mostrada no app inclui dor abdominal, de qualquer intensidade, como motivo para procurar atendimento, com texto aprovado pelo revisor.
 
-## Triagem (Fase 3)
+## Sintomas sem triagem (Fase 3)
 
-Regras fixas em dados versionados, com testes para cada uma. Desfechos possíveis: ligar 192, procurar atendimento hoje, falar com quem prescreveu. Não existe desfecho "tudo bem". Combinação sem regra, dado ausente ou erro caem em procurar atendimento. O registro guarda a versão das regras usada.
+Decidido em 27/12/2026. O app registra sintomas e **não os interpreta**:
+
+1. A tela mostra **sempre a mesma lista** de sinais de alerta e o acesso à emergência, antes e depois do registro, qualquer que seja o sintoma ou a intensidade.
+2. Nada muda conforme a resposta: nem texto, nem cor, nem ordem, nem aviso.
+3. A lista termina em procurar atendimento em caso de dúvida. Não existe "está tudo bem", "é normal" nem "é leve".
+4. O relatório repete o que foi registrado, sem conclusão.
+5. Um teste cobra o item 2: a tela é idêntica para todas as combinações.
+
+Reagir ao registro é o que transformaria o app em triagem. Voltar a isso é mudança de escopo e depende da Anvisa.
 
 ## Emergência
 

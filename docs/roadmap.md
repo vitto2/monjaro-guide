@@ -12,7 +12,7 @@ Projeto Next.js, PWA instalável, entrar e sair, banco com a primeira migration,
 
 **Antes de começar:** aprovação da Fase 0. Para testar login e banco: contas no Clerk e no Neon (região São Paulo) e chaves no `.env.local`.
 
-## Fase 2: cadastro, tratamento, aplicações e escalonamento (entregue, aguardando aprovação)
+## Fase 2: cadastro, tratamento, aplicações e escalonamento (concluída, sem o rastreio)
 
 Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a autorização dos autores. O Modo ED já pode ser ligado no cadastro e em Conta. O primeiro acesso abre com uma apresentação de três partes, antes da autorização.
 
@@ -22,13 +22,20 @@ Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a aut
 - bula vigente conferida para dose, dose esquecida e intervalo entre doses, nas duas apresentações;
 - textos de consentimento revisados por advogado.
 
-## Fase 3: sintomas, triagem, fome, proteína e relatório
+## Primeiro lançamento: tratamento e aplicações
 
-Itens 5 a 8 do MVP.
+Itens 1 a 4 e 9 do MVP, primeiro para um grupo pequeno de convidados. Vem **antes** da Fase 3, por decisão do usuário em 27/12/2026: uma coisa inteira e bem-feita ensina mais do que várias pela metade. Etapas e critérios em [lancamento.md](lancamento.md).
+
+## Fase 3: sintomas, fome, proteína e relatório
+
+Itens 5 a 8 do MVP, **sem triagem**. Só começa depois do primeiro lançamento e com aprovação do usuário.
+
+**Por que sem triagem:** o [guia da Anvisa de outubro de 2026](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/p-r-software.pdf) diz que um app de lembrete com registro de sintomas, sem interpretação, não é dispositivo médico (itens 2.5 e 2.6). Já sugerir procurar um médico a partir dos sintomas registrados pode ser, e exige regularização.
 
 **Antes de começar:**
-- **decidir se a triagem fica.** O [guia da Anvisa de outubro de 2026](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/p-r-software.pdf) diz que um app de lembrete com registro de sintomas, sem interpretação, não é dispositivo médico (itens 2.5 e 2.6). Já sugerir procurar um médico a partir dos sintomas registrados pode ser, e exige regularização. **Recomendação:** registrar sem interpretar e mostrar sempre os mesmos sinais de alerta da bula e o acesso à emergência, qualquer que seja o registro. Os exemplos da Anvisa são de outros medicamentos: confirme por escrito com especialista ou na própria Anvisa;
-- textos de emergência aprovados por profissional de saúde, e as regras de triagem, se ela ficar.
+- confirmação por escrito desse enquadramento, com especialista ou na própria Anvisa: os exemplos do guia são de outros medicamentos;
+- sinais de alerta e textos de emergência aprovados por profissional de saúde;
+- migration para retirar as colunas de triagem de `symptom_entries`, que nunca foram usadas pelo app. Mostrar antes ao usuário.
 
 ## Fase 4: lembretes e estoque
 
@@ -42,6 +49,7 @@ Lembretes por notificação, lote e validade. No iPhone, notificação exige o a
 
 ## Antes de abrir ao público, em qualquer fase
 
+- [ ] Etapas de `docs/lancamento.md` cumpridas
 - [ ] Pendências da Fase 2 resolvidas
 - [ ] Conteúdo clínico com status "revisado"
 - [ ] Política de privacidade e termos revisados por advogado

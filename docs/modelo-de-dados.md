@@ -11,6 +11,7 @@ users 1─1 user_preferences
       1─N symptom_entries
       1─N daily_checkins
       1─N protein_entries
+      1─N account_activity
 ```
 
 ## Entidades
@@ -29,6 +30,11 @@ Todas têm `id` (uuid) e `created_at`, salvo indicação.
 | `symptom_entries` | `symptom` **[S]**, `intensity` **[S]**, `occurred_at` **[S]**, `triage_outcome` **[S]**, `triage_rules_version` | Intensidade: `mild`, `moderate`, `severe` |
 | `daily_checkins` | `local_date`, `hunger` **[S]**, `craving` **[S]** | 0 a 10; uma linha por pessoa e dia |
 | `protein_entries` | `local_date`, `grams` **[S]** | Sem calorias e sem meta |
+| `account_activity` | `event` | Só acrescenta: o app não altera nem apaga linhas recentes. Eventos: `data_exported`, `health_records_erased`, `recent_sign_in_required`, `unknown_record_refused`, `hourly_limit_reached` |
+
+`triage_outcome` e `triage_rules_version` não são usados: a triagem saiu do escopo em 27/12/2026. Saem do banco em uma migration da Fase 3, com aprovação do usuário.
+
+Em `account_activity`, cerca de 20 linhas por hora do mesmo evento, para que um ataque não encha o banco. A função `forget_old_activity()` apaga o que passou de 6 meses.
 
 `treatment_doses` existe porque a regra da bula conta semanas **na dose atual**. Guardar só a última dose apagaria a data em que ela começou.
 
@@ -50,7 +56,7 @@ Todas têm `id` (uuid) e `created_at`, salvo indicação.
 
 ## Fora do banco
 
-- **Conteúdo clínico e regras de triagem:** arquivos versionados no repositório.
+- **Conteúdo clínico:** arquivos versionados no repositório.
 - **Peso:** não é coletado no MVP.
 - **Lote, validade e lembretes:** Fase 4.
 

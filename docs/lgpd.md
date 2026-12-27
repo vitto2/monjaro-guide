@@ -13,8 +13,9 @@ Saber que alguém usa este app já sugere uma informação de saúde. Por isso, 
 | Confirmação de 18 anos ou mais | Público adulto da bula | Não | Execução de contrato |
 | Consentimentos: versão, data, revogação | Provar e respeitar a escolha | Não | Obrigação legal |
 | Tratamento, doses e aplicações | Histórico e guia de datas | Sim | Consentimento (art. 11, I) |
-| Sintomas e resultado da triagem | Diário e orientação de procurar ajuda | Sim | Consentimento |
+| Sintomas e intensidade (Fase 3) | Diário e relatório, sem interpretação | Sim | Consentimento |
 | Fome, vontade de comer e proteína | Mapa da semana e relatório | Sim | Consentimento |
+| Atividade da conta: tipo do evento e data | Perceber e investigar uso indevido | Não | Legítimo interesse (art. 7º, IX) |
 | Resultado do rastreio e Modo ED | Oferecer apoio e adaptar a interface | Sim | Consentimento |
 
 **Não coletamos:** CPF, documentos, endereço, data de nascimento, peso, localização, contatos, fotos nem as respostas individuais do rastreio.
@@ -32,6 +33,7 @@ A versão pública desta tabela está em `src/content/legal/data-inventory.ts`. 
 ## Retenção
 
 - Os dados ficam enquanto a conta existir. Excluir a conta apaga tudo em cascata, no banco e no Clerk.
+- A atividade da conta é apagada depois de 6 meses, e antes disso se a conta for excluída. O registro não diz o que a pessoa anotou, nem guarda IP ou aparelho. A pessoa vê a lista em Login e segurança.
 - O histórico de restauração do Neon guarda os dados por um período após a exclusão. O prazo depende do plano e precisa constar na política de privacidade.
 - **A definir com advogado:** prazo para contas inativas e se é preciso manter prova do consentimento após a exclusão.
 
@@ -40,7 +42,7 @@ A versão pública desta tabela está em `src/content/legal/data-inventory.ts`. 
 | Direito | Como atendemos | Situação |
 |---|---|---|
 | Acesso e portabilidade | Meus dados: arquivo em formato aberto (JSON) com todas as tabelas e os dados do Clerk | Pronto |
-| Correção | Editar os próprios registros; troca de e-mail por contato | Pronto |
+| Correção | Editar os próprios registros; trocar o e-mail em Login e segurança | Pronto |
 | Exclusão | Meus dados: só os registros de saúde, ou a conta inteira no banco e no Clerk | Pronto |
 | Revogação do consentimento | Botão em Conta | Pronto |
 | Informação sobre compartilhamento | Lista na política de privacidade | Rascunho |

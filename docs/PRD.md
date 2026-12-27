@@ -1,6 +1,6 @@
 # PRD: Dia da Caneta
 
-Atualizado em 26/12/2026. Fases em [roadmap.md](roadmap.md).
+Atualizado em 27/12/2026. Fases em [roadmap.md](roadmap.md).
 
 ## Problema
 
@@ -24,7 +24,7 @@ Quem usa tirzepatida aplica uma injeção por semana durante meses. Entre uma co
 | 2 | Tratamento | A pessoa informa apresentação, dose da receita e início. A interface deixa claro que a dose vem da receita. |
 | 3 | Aplicações | Registro em até 4 toques. O app sugere alternar o local com base no último registro. |
 | 4 | Escalonamento e dose esquecida | Mostra a regra da bula com fonte e status, e só datas calculadas em America/Sao_Paulo. Nenhuma frase diz "aumente", "pode aumentar", "aplique" ou "pule" como orientação do app. |
-| 5 | Sintomas | Seis sintomas com intensidade. Todo registro passa pela triagem e nunca termina em "está tudo bem". |
+| 5 | Sintomas | Seis sintomas com intensidade. O app registra sem interpretar: mostra sempre os mesmos sinais de alerta da bula e o acesso à emergência, qualquer que seja o registro. Nunca diz "está tudo bem". |
 | 6 | Fome e vontade de comer | Duas escalas de 0 a 10 por dia e um mapa da semana, contada a partir do dia da aplicação. |
 | 7 | Proteína | Registro em até 3 toques, sem meta calórica. No Modo ED, os números não aparecem. |
 | 8 | Relatório | Período escolhido, legível em preto e branco numa folha A4. Respeita o Modo ED. |
@@ -32,13 +32,19 @@ Quem usa tirzepatida aplica uma injeção por semana durante meses. Entre uma co
 
 Valem para todas: a página de emergência fica a um toque de qualquer tela; funciona por teclado e leitor de tela; contraste AA; uso a partir de 320 px de largura.
 
+## Primeiro lançamento
+
+Itens 1 a 4 e 9, para um grupo pequeno de convidados. Os itens 5 a 8 vêm depois. O plano está em [lancamento.md](lancamento.md).
+
 ## Fora do MVP
+
+**Triagem de sintomas:** decidido em 27/12/2026. Sugerir uma conduta a partir do que a pessoa registrou pode tornar o app um dispositivo médico.
 
 Lote e validade com alertas, lembretes por notificação, WhatsApp, painel para nutricionistas e clínicas, outras medicações, testes de dicas e plano de saída. **Também não coletamos peso:** nenhuma função do MVP precisa dele. O Modo ED já prevê escondê-lo se um dia existir.
 
 ## Gratuito e pago
 
-As funções básicas são gratuitas. Extras pagos serão discutidos depois. **Nunca serão pagos:** página de emergência, triagem, Modo ED, exportar e excluir dados.
+As funções básicas são gratuitas. Extras pagos serão discutidos depois. **Nunca serão pagos:** página de emergência, sinais de alerta, Modo ED, exportar e excluir dados.
 
 ## Métricas de uso
 
@@ -54,4 +60,4 @@ Não medimos nem otimizamos sequência de dias, tempo de tela ou perda de peso.
 
 - O nome foi escolhido, mas ainda precisa de pesquisa no INPI.
 - O SCOFF depende de autorização dos autores (ver [seguranca-clinica.md](seguranca-clinica.md)).
-- A triagem pode ser enquadrada como software médico (ver [roadmap.md](roadmap.md), antes da Fase 3).
+- O registro de sintomas sem interpretação não seria dispositivo médico, segundo o guia da Anvisa. Falta confirmar por escrito (ver [roadmap.md](roadmap.md), antes da Fase 3).
