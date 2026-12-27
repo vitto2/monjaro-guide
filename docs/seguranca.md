@@ -60,7 +60,7 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 - [ ] Limite de requisições por endereço na hospedagem. O limite por conta não segura muitas contas nem visitas sem login
 - [ ] `pnpm db:app-user` rodado no banco de produção, e só esse endereço na hospedagem
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade
-- [ ] Tarefa diária que rode `SELECT forget_old_activity()`. Hoje a limpeza só acontece quando alguém gera um evento novo
+- [ ] Tarefa diária que rode `SELECT forget_old_activity()`. Hoje a limpeza só acontece quando alguém gera um evento novo ou abre Login e segurança
 - [ ] Alertas de erro e das linhas `"type":"security"` do log, sem dado de saúde
 - [ ] Private vulnerability reporting ligado no GitHub: é o contato publicado em `/.well-known/security.txt`
 - [ ] Teste de invasão independente
