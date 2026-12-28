@@ -56,7 +56,7 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 - [ ] Clerk, em Sessions: ligar o tempo máximo sem uso, que vem desligado
 - [ ] Clerk: login social desligado e "Allow users to delete their accounts" desligado; quem exclui é o app, em Meus dados
 - [ ] Clerk Pro, se for oferecer a verificação em duas etapas: em Multi-factor, ligar aplicativo autenticador e códigos de reserva. Nas chaves de teste ela funciona de graça
-- [ ] Guardar os registros de acesso por tempo suficiente: a Vercel Pro guarda 1 dia e o Clerk Pro, 7. O Marco Civil pede 6 meses de quem tem CNPJ
+- [ ] Guardar os registros de acesso por tempo suficiente: a Fly.io guarda 7 dias, com cópia de 30, e o Clerk Pro, 7. O Marco Civil pede 6 meses de quem tem CNPJ
 - [ ] Limite de requisições por endereço na hospedagem. O limite por conta não segura muitas contas nem visitas sem login
 - [ ] `pnpm db:app-user` rodado no banco de produção, e só esse endereço na hospedagem
 - [ ] Neon pago: branch de produção protegida e restauração testada de verdade

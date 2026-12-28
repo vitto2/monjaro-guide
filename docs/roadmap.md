@@ -18,8 +18,8 @@ Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a aut
 
 **Pendências, que impedem abrir ao público:**
 - autorização escrita para usar o SCOFF-BR, ou outro instrumento validado e licenciado;
-- hospedagem definida (sugestão: Vercel com funções em São Paulo);
-- bula vigente conferida para dose, dose esquecida e intervalo entre doses, nas duas apresentações;
+- hospedagem definida (sugestão: Fly.io em São Paulo; motivo em `docs/juridico.md`);
+- bulas de 2026 confirmadas no Bulário da Anvisa: as citações já foram conferidas com cópias, nas duas apresentações;
 - textos de consentimento revisados por advogado.
 
 ## Primeiro lançamento: tratamento e aplicações
@@ -59,4 +59,4 @@ Lembretes por notificação, lote e validade. No iPhone, notificação exige o a
 - [ ] Banco sempre ligado: plano pago do Neon com "scale to zero" desligado, e hospedagem também em São Paulo
 - [ ] `pnpm launch:check` sem pendências
 - [ ] Listas de `docs/seguranca.md` concluídas, incluindo teste de invasão
-- [ ] Nome pesquisado no INPI
+- [ ] Nome pesquisado no INPI e domínio registrado (`docs/dominio.md`)

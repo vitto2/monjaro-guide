@@ -11,6 +11,8 @@ PWA em pt-BR para adultos em tratamento com tirzepatida: registra aplicações, 
 | Escopo e critérios de aceite | `docs/PRD.md` |
 | Texto clínico, sintomas, Modo ED | `docs/seguranca-clinica.md` |
 | Dados pessoais e consentimento | `docs/lgpd.md` |
+| Relatório de impacto (RIPD) | `docs/ripd.md` |
+| Domínio e marca | `docs/dominio.md` |
 | Termos, identificação, pagamentos, cookies | `docs/juridico.md` |
 | Proteções, tabela nova, incidentes | `docs/seguranca.md` |
 | Tabelas e relações | `docs/modelo-de-dados.md` |
@@ -131,6 +133,7 @@ Lint, typecheck, testes e build passando; textos em pt-BR; conteúdo clínico co
 
 - Usar marca de medicamento no nome, domínio, ícone ou texto de divulgação. Só na citação da fonte.
 - Commitar segredos, dados reais ou PDFs de bula.
+- Contratar serviço por onde passe dado de saúde sem ler se o contrato aceita dado sensível.
 - Adicionar analytics, publicidade ou SDK de terceiros.
 - Guardar resposta com dado pessoal em cache.
 - Criar metas de peso, contagem de calorias, sequências, medalhas ou linguagem de culpa.

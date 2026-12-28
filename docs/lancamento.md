@@ -21,6 +21,7 @@ No PC, com a sua conta e uma conta de teste.
 - [ ] Banco atualizado e app usando o usuário restrito
 - [ ] Registrar, corrigir e apagar; baixar os dados; excluir a conta de teste
 - [ ] Repetir em um celular e com leitor de tela
+- [ ] Nome pesquisado no INPI e domínio registrado (`docs/dominio.md`)
 
 ### 2. Grupo pequeno
 
@@ -30,7 +31,7 @@ Sugestão: 5 a 10 adultos com receita, convidados por você. **São dados reais 
 - [ ] Textos jurídicos e clínicos revisados
 - [ ] Contratos com Clerk, Neon e hospedagem; seção "Antes de abrir ao público" de `docs/seguranca.md`
 - [ ] Decisão do profissional de saúde sobre convidar pessoas antes do SCOFF. O Modo ED aparece para todos no cadastro
-- [ ] Clerk em **Invite-only**, em [Access mode](https://dashboard.clerk.com/~/user-authentication/access-mode): só cria conta quem recebeu [convite](https://clerk.com/docs/guides/users/inviting). Confirmar se o plano gratuito inclui isso em produção
+- [ ] Clerk em **Invite-only**, em [Access mode](https://dashboard.clerk.com/~/user-authentication/access-mode): só cria conta quem recebeu [convite](https://clerk.com/docs/guides/users/inviting). O modo está em [todos os planos](https://clerk.com/pricing), inclusive o gratuito
 - [ ] Testar o caminho do convite com um e-mail seu e ler o que aparece no assunto: ele não pode revelar o tratamento
 
 **O que perguntar**, em conversa, sem gravar relato de saúde: o que você tentou fazer e não conseguiu? O que quase fez você desistir? O que ficou confuso na bula?
