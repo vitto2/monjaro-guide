@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { clinicalItemSchema, type ClinicalItem } from "./schema";
-import { LEAFLET_PEN_2025, LEAFLET_VIAL_2026 } from "./sources";
+import { LEAFLET_PEN_2026, LEAFLET_VIAL_2026 } from "./sources";
 
 /** Bump when any text below changes. */
-export const RULES_CONTENT_VERSION = "2026-12-26.1";
+export const RULES_CONTENT_VERSION = "2026-12-28.1";
 
 /**
  * Word-for-word quotes, shown between quotation marks: the app repeats the leaflet, it does not
- * give the instruction. "[...]" marks a part left out, always the brand name.
+ * give the instruction. "[...]" marks a part left out, always the brand name. Both leaflets of
+ * 2026 use these same words; when one changes, give each presentation its own quote again.
  */
 const QUOTES = {
   escalation: {
@@ -25,29 +26,26 @@ const QUOTES = {
     text: "o dia da administração semanal pode ser alterado, se necessário, contanto que o intervalo entre as duas doses seja de pelo menos 3 dias (72 horas).",
     section: "Seção 6",
   },
+  site: {
+    title: "Local da aplicação",
+    text: "por via subcutânea no abdome, coxa ou outra pessoa deve administrar na parte de trás do braço. Alterne o local de injeção de cada dose.",
+    section: "Seção 6",
+  },
 } as const;
 
 /**
- * "A dose máxima de [...] é 15 mg uma vez por semana", section 6 of both leaflets. Draft, like
+ * "A dose máxima de [...] é 15 mg uma vez por semana", section 6 of both leaflets, for
+ * adults. From 10 to 17 years the maximum is 10 mg, but the app is only for adults. Draft, like
  * the quotes. Only used to catch a typing mistake such as 25 for 2,5.
  */
 export const LEAFLET_MAX_DOSE_MG = 15;
 
-const SITE_QUOTES = {
-  vial: "por via subcutânea no abdome, coxa ou outra pessoa deve administrar na parte de trás do braço. Alterne o local de injeção de cada dose.",
-  pen: "por via subcutânea no abdome, coxa ou outra pessoa deve administrar na parte superior do braço. Alterne o local de injeção de cada dose.",
-} as const;
+const SOURCES = { vial: LEAFLET_VIAL_2026, pen: LEAFLET_PEN_2026 } as const;
 
-const SOURCES = { vial: LEAFLET_VIAL_2026, pen: LEAFLET_PEN_2025 } as const;
-
-export type RuleId = keyof typeof QUOTES | "site";
+export type RuleId = keyof typeof QUOTES;
 
 const buildRules = (presentation: "pen" | "vial") => {
-  const quotes = {
-    ...QUOTES,
-    site: { title: "Local da aplicação", text: SITE_QUOTES[presentation], section: "Seção 6" },
-  };
-  const entries = Object.entries(quotes).map(([id, quote]) => [
+  const entries = Object.entries(QUOTES).map(([id, quote]) => [
     id,
     {
       ...quote,

@@ -16,7 +16,11 @@ export const dynamic = "force-static";
 const ALL_ITEMS = [EMERGENCY_CALL, ...EMERGENCY_SIGNS];
 const HAS_DRAFT = ALL_ITEMS.some((item) => item.review.status === "draft");
 const SOURCES: ClinicalSource[] = [
-  ...new Map(ALL_ITEMS.map(({ source }) => [source.id, source])).values(),
+  ...new Map(
+    ALL_ITEMS.flatMap(({ source, support }) => [source, ...(support ? [support.source] : [])]).map(
+      (source) => [source.id, source],
+    ),
+  ).values(),
 ];
 
 export default function EmergencyPage() {
@@ -58,7 +62,10 @@ export default function EmergencyPage() {
                   Ligar {item.phone}
                 </a>
               )}
-              <p className="mt-1 text-sm text-muted">Bula, {item.section.toLowerCase()}</p>
+              <p className="mt-1 text-sm text-muted">
+                Bula, {item.section.toLowerCase()}
+                {item.support && `. ${item.support.section}`}
+              </p>
             </li>
           ))}
         </ul>

@@ -36,6 +36,8 @@ export const clinicalItemSchema = z.object({
   presentations: z.array(z.enum(["pen", "vial"])).min(1),
   source: sourceSchema,
   section: z.string().min(1),
+  /** A second official source, for what the leaflet names and does not describe. */
+  support: z.object({ source: sourceSchema, section: z.string().min(1) }).optional(),
   review: reviewSchema,
 });
 

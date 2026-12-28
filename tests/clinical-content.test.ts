@@ -30,6 +30,19 @@ describe("clinical content", () => {
     );
   });
 
+  it("describes signs the leaflet does not describe only from an official source", () => {
+    const supported = items.filter(({ support }) => support);
+    expect(supported.map(({ id }) => id)).toEqual(
+      expect.arrayContaining(["abdominal-pain", "dehydration", "hypoglycemia"]),
+    );
+    for (const { id, support } of supported)
+      expect(new URL(support!.source.url).hostname, id).toMatch(/^(www\.gov\.br|cvv\.org\.br)$/);
+  });
+
+  it("keeps every item as a draft until a health professional reviews it", () => {
+    for (const { id, review } of items) expect(review.status, id).toBe("draft");
+  });
+
   it.each(["pen", "vial"] as const)("quotes the %s leaflet, still as a draft", (presentation) => {
     for (const rule of Object.values(LEAFLET_RULES[presentation])) {
       expect(rule.presentations).toEqual([presentation]);
