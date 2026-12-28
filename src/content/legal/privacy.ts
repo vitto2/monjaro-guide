@@ -8,7 +8,7 @@ import type { LegalText } from "./document";
  */
 export const PRIVACY: LegalText = {
   title: "Política de privacidade",
-  version: "2026-12-27.2-rascunho",
+  version: "2026-12-28.1-rascunho",
   summary: [
     "Guardamos o mínimo: o seu e-mail para entrar e, só com a sua autorização, o tratamento e as aplicações que você registrar.",
     "Não há publicidade, ferramenta de análise de uso nem venda de dados.",
@@ -64,8 +64,8 @@ export const PRIVACY: LegalText = {
       id: "transferencia",
       title: "Dados que saem do Brasil",
       blocks: [
-        "Os seus registros de saúde ficam guardados em São Paulo. Os dados de login ficam nos Estados Unidos, porque a Clerk não oferece servidores no Brasil. A Neon também pode usar fornecedores em outros países para manter o serviço.",
-        `A LGPD permite essa transferência em situações específicas (art. 33). Garantia usada: ${operator("transferMechanism")}.`,
+        "Os dados de login ficam nos Estados Unidos, porque a Clerk não oferece servidores no Brasil. Sem eles não há como abrir a conta que você pediu, e a LGPD permite a transferência nesse caso (art. 33, IX, com o art. 7º, V).",
+        `Os seus registros de saúde ficam guardados em São Paulo. A Neon é dos Estados Unidos e pode usar equipes e fornecedores em outros países para manter o serviço. Garantia usada para isso: ${operator("transferMechanism")}.`,
       ],
     },
     {
@@ -92,9 +92,9 @@ export const PRIVACY: LegalText = {
           "Registros de saúde: até você excluir. Se você só retirar a autorização, eles ficam guardados, sem uso, até você excluir ou autorizar de novo.",
           "Conta e histórico de autorizações: até você excluir a conta.",
           "Atividade da conta: 6 meses, ou até você excluir a conta.",
-          `Contas sem uso: ${operator("inactiveAccounts")}.`,
+          "Contas sem uso: hoje não são apagadas sozinhas. Ficam até você excluir.",
           `Recuperação do banco de dados: depois de uma exclusão, uma cópia ainda existe por um período curto e some sozinha. Prazo: ${operator("databaseHistory")}.`,
-          `Prova da autorização depois de excluir a conta: hoje nada é mantido. ${operator("consentProof")}.`,
+          "Prova da autorização: é apagada junto com a conta. Não guardamos cópia.",
         ],
       ],
     },

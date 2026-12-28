@@ -5,7 +5,7 @@ import type { LegalText } from "./document";
 /** DRAFT: a lawyer must review it before the app opens to the public. */
 export const TERMS: LegalText = {
   title: "Termos de uso",
-  version: "2026-12-26.1-rascunho",
+  version: "2026-12-28.1-rascunho",
   summary: [
     "O app organiza o que você registra. Ele não é serviço de saúde e não orienta tratamento.",
     "Hoje tudo é gratuito, e não há assinatura.",
@@ -78,7 +78,7 @@ export const TERMS: LegalText = {
       title: "Disponibilidade e manutenção",
       blocks: [
         "O app depende de internet e de serviços de outras empresas, então pode ficar fora do ar para manutenção ou por falha. Não use o app como única anotação das suas aplicações: baixe uma cópia de vez em quando.",
-        `Se o app for encerrado, avisamos com antecedência para você baixar os seus dados. ${operator("closingNotice")}.`,
+        `Se o app for encerrado, avisamos ${operator("closingNotice")}, para você baixar os seus dados.`,
       ],
     },
     {

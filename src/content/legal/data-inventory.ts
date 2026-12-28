@@ -35,7 +35,7 @@ export const DATA_INVENTORY: readonly DataItem[] = [
   },
   {
     what: "Confirmação de 18 anos ou mais, com a data",
-    why: "O app é só para adultos, como o público descrito na bula.",
+    why: "O app é só para adultos. A bula traz regras diferentes para menores de idade, e o app não as mostra.",
     basis: "Execução de contrato (LGPD, art. 7º, V)",
     sensitive: false,
     columns: ["users.adult_confirmed_at"],

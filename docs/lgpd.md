@@ -10,7 +10,7 @@ Saber que alguém usa este app já sugere uma informação de saúde. Por isso, 
 |---|---|---|---|
 | E-mail e credenciais (só no Clerk) | Entrar na conta | Indiretamente | Execução de contrato (art. 7º, V) |
 | Identificador da conta | Ligar a pessoa aos registros | Indiretamente | Execução de contrato |
-| Confirmação de 18 anos ou mais | Público adulto da bula | Não | Execução de contrato |
+| Confirmação de 18 anos ou mais | App só para adultos, por escolha nossa | Não | Execução de contrato |
 | Consentimentos: versão, data, revogação | Provar e respeitar a escolha | Não | Obrigação legal |
 | Tratamento, doses e aplicações | Histórico e guia de datas | Sim | Consentimento (art. 11, I) |
 | Sintomas e intensidade (Fase 3) | Diário e relatório, sem interpretação | Sim | Consentimento |
@@ -34,8 +34,8 @@ A versão pública desta tabela está em `src/content/legal/data-inventory.ts`. 
 
 - Os dados ficam enquanto a conta existir. Excluir a conta apaga tudo em cascata, no banco e no Clerk.
 - A atividade da conta é apagada depois de 6 meses, e antes disso se a conta for excluída. O registro não diz o que a pessoa anotou, nem guarda IP ou aparelho. A pessoa vê a lista em Login e segurança.
-- O histórico de restauração do Neon guarda os dados por um período após a exclusão. O prazo depende do plano e precisa constar na política de privacidade.
-- **A definir com advogado:** prazo para contas inativas e se é preciso manter prova do consentimento após a exclusão.
+- O histórico de restauração do Neon guarda os dados por um período após a exclusão. A política promete até 7 dias: não configure mais do que isso.
+- Contas sem uso não são apagadas sozinhas, e a prova do consentimento some junto com a conta. É o que o código faz hoje. **Confirmar com advogado.**
 
 ## Direitos do titular (art. 18)
 
@@ -51,9 +51,9 @@ A versão pública desta tabela está em `src/content/legal/data-inventory.ts`. 
 
 | Serviço | O que recebe | Onde | Pendência |
 |---|---|---|---|
-| Clerk | E-mail, sessão, IP. **Nunca dados de saúde** | EUA, [sem escolha de região](https://clerk.com/security) | Transferência internacional (art. 33) e contrato |
-| Neon | Todos os registros | São Paulo ([`aws-sa-east-1`](https://neon.com/docs/introduction/regions)) | Contrato |
-| Hospedagem | Dados em trânsito, IP | A definir; preferir São Paulo | Escolha e contrato |
+| Clerk | E-mail, sessão, IP. **Nunca dados de saúde** | EUA, [sem escolha de região](https://clerk.com/security) | Transferência proposta pelo art. 33, IX; aceitar o contrato |
+| Neon | Todos os registros | São Paulo ([`aws-sa-east-1`](https://neon.com/docs/introduction/regions)) | Contrato e garantia para acesso de fora do Brasil |
+| Hospedagem | Dados em trânsito, IP | A definir em São Paulo. **O contrato precisa aceitar dado de saúde** (`docs/juridico.md`) | Escolha e contrato |
 
 Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e ícones são servidos pelo próprio app. Telemetria do Clerk e do Next desligada.
 
@@ -71,7 +71,7 @@ Login só por e-mail no MVP: cada login social seria mais um terceiro. Fontes e 
 ## Pendências para o advogado
 
 1. Bases legais da tabela acima.
-2. Mecanismo de transferência internacional para o Clerk.
-3. Relatório de impacto à proteção de dados (RIPD).
+2. Transferência internacional: Clerk (proposta feita) e Neon (em aberto).
+3. Relatório de impacto: rascunho em `docs/ripd.md`.
 4. Encarregado de dados e canal de contato. O que preencher está em `docs/juridico.md`.
 5. Plano e prazos de comunicação em caso de incidente.
