@@ -1,32 +1,32 @@
 # Jurídico e transparência
 
-> **Revisar com advogado.** Este guia organiza o que o app já faz e o que depende de você. Não é parecer jurídico.
+> Pesquisa em leis, normas da ANPD e contratos das empresas, feita em dezembro de 2026, **sem advogado**, por decisão do usuário. Não é parecer jurídico. Um texto sai de "rascunho" quando quem oferece o app lê e aprova.
 
 ## O que preencher
 
-Tudo fica em `src/config/operator.ts` e aparece sozinho no rodapé e nos documentos. Enquanto falta, a tela mostra `[PREENCHER: ...]`.
+São variáveis de ambiente: no computador, em `.env.local`; em produção, na hospedagem. **Não ficam no código**, porque o repositório é público e guarda o histórico para sempre. Aparecem sozinhas no rodapé e nos documentos. Enquanto falta uma, a tela mostra `[PREENCHER: ...]`. As páginas públicas são montadas no build: a hospedagem precisa das variáveis **no build e na execução**.
 
-| Informação | Quem define |
+| Variável | O que é |
 |---|---|
-| Nome completo ou razão social | Você |
-| CNPJ ou CPF | Você, depois de decidir sobre a formalização |
-| Endereço físico | Você |
-| E-mail de contato | Você; use um só do app, não o pessoal |
-| Nome e e-mail de quem cuida da proteção de dados | Você, com advogado |
-| Empresa e região da hospedagem | Você, ao contratar |
-| Garantia para o acesso da Neon fora do Brasil | Advogado |
+| `OPERATOR_NAME` | Nome completo ou razão social |
+| `OPERATOR_TAX_ID` | Como deve aparecer, por exemplo "CPF 000.000.000-00" |
+| `OPERATOR_ADDRESS` | Endereço físico |
+| `OPERATOR_CONTACT_EMAIL` | E-mail só do app, não o pessoal |
+| `OPERATOR_PRIVACY_CONTACT` | Nome completo e e-mail do encarregado de dados |
+| `OPERATOR_HOSTING` | Empresa, país e região, depois de contratar |
 
-**Preenchido em 28/12/2026, confirme se concorda:** recuperação do banco em até 7 dias (não configure prazo maior no Neon) e aviso de pelo menos 30 dias antes de encerrar o app. Contas sem uso e prova da autorização descrevem o que o código faz hoje: nada é apagado sozinho, e nada é guardado depois da exclusão.
+**Promessas em `src/config/operator.ts`, a confirmar por quem oferece o app:** recuperação do banco em até 7 dias (não configure prazo maior no Neon) e aviso de pelo menos 30 dias antes de encerrar o app. Não achei prazo legal para o aviso; 30 dias é uma escolha.
 
-**Atenção:** o repositório e as páginas são públicos. Não publique CPF ou endereço de casa sem decidir isso com calma.
+**Atenção:** as páginas são públicas. CPF e endereço de casa ficam visíveis para qualquer pessoa. Um CNPJ evita expor o CPF.
 
 ## Se você opera como pessoa física
 
 - **Identificação.** O [Decreto 7.962/2013](https://www2.camara.leg.br/legin/fed/decret/2013/decreto-7962-15-marco-2013-775557-publicacaooriginal-139266-pe.html) (art. 2º) pede, em sites que oferecem contratos de consumo, nome, CPF ou CNPJ, endereço físico e eletrônico. Vale confirmar o alcance enquanto o app é gratuito; mostrar desde já é o caminho seguro.
-- **LGPD.** Também vale para pessoa física quando há fim econômico. O regime simplificado da [Resolução CD/ANPD 2/2022](https://www.normasbrasil.com.br/norma/resolucao-2-2022_426801.html) inclui pessoas naturais e dispensa o encarregado, mas exige um canal de contato (art. 11). Ele **não vale para tratamento de alto risco** (arts. 3º e 4º), e dado de saúde em larga escala pode se encaixar. Não conte com a dispensa.
+- **LGPD.** Também vale para pessoa física quando há fim econômico. O regime simplificado da [Resolução CD/ANPD 2/2022](https://www.normasbrasil.com.br/norma/resolucao-2-2022_426801.html) inclui pessoas naturais e dispensa o encarregado, mas exige um canal de contato (art. 11). Ele **não vale para tratamento de alto risco** (arts. 3º e 4º), e dado de saúde em larga escala pode se encaixar. Os critérios incluem dado sensível somado a possível dano moral ou discriminação, então não conte com a dispensa: nomeie um encarregado.
 - **Consumidor.** O Código de Defesa do Consumidor vale para quem presta serviço com habitualidade, com ou sem CNPJ. Pessoa física responde com o próprio patrimônio.
 - **Quando abrir CNPJ.** Converse com contador antes de cobrar a primeira assinatura: a cobrança habitual envolve nota fiscal e impostos. Fontes de contabilidade dizem que desenvolvimento de software não entra no MEI; **confirme no Portal do Empreendedor**. Um CNPJ também evita expor o CPF e pode separar o seu patrimônio, conforme o tipo de empresa.
-- **O que muda com CNPJ.** O [Marco Civil](https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-publicacaooriginal-143980-pl.html) (art. 15) obriga a pessoa jurídica que oferece app com fim econômico a guardar registros de acesso por 6 meses, em sigilo. Hoje o app não faz isso: resolver com a hospedagem.
+- **CNPJ simplificado.** O [Inova Simples](https://www.gov.br/empresas-e-negocios/pt-br/inova-simples) abre CNPJ de graça, pela internet, para quem se declara empresa de inovação. Não confirmei se este app se encaixa: veja as regras antes.
+- **O que muda com CNPJ.** O [Marco Civil](https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-publicacaooriginal-143980-pl.html) (art. 15) obriga a pessoa jurídica que oferece app com fim econômico a guardar registros de acesso por 6 meses, em sigilo. Pela letra da lei, não alcança pessoa física, salvo ordem judicial. Hoje o app não guarda esses registros: resolver com a hospedagem **antes** de operar com CNPJ.
 
 ## Hospedagem: por que não a Vercel
 
@@ -65,15 +65,32 @@ Só há itens essenciais, listados em `src/content/legal/cookies.ts`. O aviso co
 
 Para incluir algo não essencial, o que hoje é proibido pelo `CLAUDE.md`: listar o item, mudar a versão, usar `<OptionalCookies>` e liberar o endereço na CSP. Os testes falham se um rastreador entrar por fora.
 
-## Perguntas para o advogado
+## Perguntas em aberto e o que a pesquisa respondeu
 
-1. As bases legais de `src/content/legal/data-inventory.ts` estão certas?
-2. O login nos Estados Unidos pode se apoiar no art. 33, IX, com o art. 7º, V, da [LGPD](https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html)? E o acesso da Neon, que envolve dado de saúde e fica fora desse inciso? Nenhuma das duas traz as cláusulas-padrão da ANPD (Resolução CD/ANPD 19/2024).
-3. Por quanto tempo guardar dados de quem retirou a autorização e não excluiu?
-4. A autodeclaração de 18 anos basta diante do [ECA Digital](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm) (Lei 15.211/2025)? Ele alcança serviços de "acesso provável" por adolescentes, e a bula de 2026 tem indicação a partir de 10 anos. A proibição de autodeclaração (art. 9º, § 1º) é para conteúdo impróprio a menores.
-5. O relatório de impacto em `docs/ripd.md` está completo?
-6. O aceite dos termos precisa ser registrado, com versão e data? Hoje a tela de autorização só mostra o link, porque os termos são rascunho.
+| Pergunta | Resposta adotada | Onde |
+|---|---|---|
+| As bases legais estão certas? | Contrato para a conta, consentimento específico para saúde, obrigação legal para a prova e legítimo interesse para segurança. Combinam com o texto da lei | [LGPD](https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html), arts. 7º e 11 |
+| O que garante o acesso da Neon e da hospedagem de fora do Brasil? | Um consentimento só para isso, destacado e separado. A ANPD aceita essa hipótese sem cláusulas-padrão. O login segue no art. 33, IX | LGPD, art. 33, VIII; [Resolução 19/2024](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024), arts. 3º, 9º e 17 |
+| Quanto tempo guardar depois da retirada da autorização? | Até a pessoa excluir, sem uso. A lei mantém válido o que foi feito antes enquanto não há pedido de eliminação. **Ponto mais discutível:** os arts. 15 e 16 mandam eliminar ao fim do uso | LGPD, arts. 8º, § 5º, 15 e 16 |
+| Declarar 18 anos basta? | Para o grupo fechado, sim: a ANPD aceita em serviço de baixo risco e proíbe em conteúdo vedado a menores. Reavaliar antes de abrir a todos, porque a bula tem uso a partir de 10 anos | [Guia da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-mecanismos-de-afericao-de-idade.pdf/@@display-file/file), dez/2026; [ECA Digital](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm), art. 9º |
+| O relatório de impacto está completo? | Segue o roteiro da ANPD. Falta a aprovação de quem oferece | `docs/ripd.md` |
+| O aceite dos termos precisa ser registrado? | Sim, por segurança: quem oferece precisa conseguir provar. Virou uma caixa própria, com versão e data | Tela de autorização |
 
-## Sem advogado por enquanto
+**O que a pesquisa não resolve:** como um juiz ou a ANPD leria este caso. Os pontos com mais incerteza são a guarda depois da retirada, a transferência por consentimento (a pessoa pode retirar) e o uso por adolescentes. Se um dia houver verba para uma consulta única, leve esses três. Caminhos de custo baixo: núcleo de prática jurídica de uma faculdade de Direito e Sebrae.
 
-A pesquisa acima usou leis, ANPD e contratos das empresas. **Ela não substitui a revisão**, e os textos continuam em rascunho. Caminhos de custo baixo, a confirmar na sua cidade: núcleo de prática jurídica de uma faculdade de Direito, Sebrae e uma consulta única, levando só as 6 perguntas e o relatório de impacto. A ANPD tem canal para dúvidas gerais, sem parecer sobre o caso.
+## Encarregado de dados
+
+É quem recebe pedidos das pessoas e da ANPD (LGPD, art. 41). O nome completo e o contato aparecem na política. O [guia da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes) diz que quem decide sobre os dados tende a ter conflito de interesse na função.
+
+- **Melhor:** uma pessoa de confiança, que não decide sobre o app e aceita receber as mensagens.
+- **Se não houver:** quem oferece o app acumula, com o motivo por escrito, e troca quando puder.
+
+A nomeação é um documento escrito, datado e assinado, guardado fora do repositório. Modelo, adaptado do anexo I do guia:
+
+> [nome de quem oferece] designou, em [data], [nome completo] como encarregado(a) pelo tratamento de dados pessoais, em atendimento ao art. 41 da Lei 13.709/2018. Cabe a essa pessoa: receber reclamações e pedidos dos titulares, prestar esclarecimentos e tomar providências; receber comunicações da ANPD e tomar providências; orientar quem trabalha no app sobre proteção de dados; e as demais atividades do art. 16 do regulamento aprovado pela Resolução CD/ANPD 18/2024. Nas ausências, a função será exercida por [nome do substituto]. [Assinaturas]
+
+## Como aprovar os textos
+
+1. Quem oferece o app lê privacidade, termos, cookies e a tela de autorização, de preferência com os dados já preenchidos.
+2. Diz por escrito quais aprova. O Claude nunca aprova por conta própria.
+3. Só então a versão perde o final `-rascunho`, com nova data. O app pede a autorização de novo a todos.

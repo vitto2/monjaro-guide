@@ -63,7 +63,7 @@ Regras em `docs/design-system.md`: direta, adulta, calma, sem culpa e sem comemo
 - **Agora:** colocar tratamento e aplicações na mão de um grupo pequeno, com segurança (`docs/lancamento.md`).
 - **Medir:** contagens de `docs/PRD.md`.
 - **Orçamento, prazo e pessoas:** [PREENCHER].
-- **Anúncio pago:** nenhum, sem aprovação do usuário e do advogado.
+- **Anúncio pago:** nenhum, sem aprovação do usuário.
 
 ## 10. Aprendizados
 

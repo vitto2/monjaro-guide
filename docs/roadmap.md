@@ -20,7 +20,7 @@ Itens 1 a 4 do MVP, **sem o rastreio de transtorno alimentar**: ele espera a aut
 - autorização escrita para usar o SCOFF-BR, ou outro instrumento validado e licenciado;
 - hospedagem definida (sugestão: Fly.io em São Paulo; motivo em `docs/juridico.md`);
 - bulas de 2026 confirmadas no Bulário da Anvisa: as citações já foram conferidas com cópias, nas duas apresentações;
-- textos de consentimento revisados por advogado.
+- textos jurídicos lidos e aprovados por quem oferece o app.
 
 ## Primeiro lançamento: tratamento e aplicações
 
@@ -52,9 +52,9 @@ Lembretes por notificação, lote e validade. No iPhone, notificação exige o a
 - [ ] Etapas de `docs/lancamento.md` cumpridas
 - [ ] Pendências da Fase 2 resolvidas
 - [ ] Conteúdo clínico com status "revisado"
-- [ ] Política de privacidade e termos revisados por advogado
+- [ ] Política de privacidade, termos, cookies e autorização aprovados por quem oferece o app
 - [x] Exportação e exclusão funcionando (falta testar com a conta real)
-- [ ] Dados de quem oferece o app preenchidos em `src/config/operator.ts` (`docs/juridico.md`)
+- [ ] Dados de quem oferece o app nas variáveis `OPERATOR_*` da hospedagem (`docs/juridico.md`)
 - [ ] Contratos de tratamento de dados assinados com Clerk, Neon e hospedagem
 - [ ] Banco sempre ligado: plano pago do Neon com "scale to zero" desligado, e hospedagem também em São Paulo
 - [ ] `pnpm launch:check` sem pendências

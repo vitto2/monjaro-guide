@@ -55,7 +55,7 @@ Cada skill começa com "NESTE PROJETO". **As regras de segurança e LGPD abaixo 
 4. Toda consulta filtra pelo usuário da sessão, no servidor. Nunca aceite `userId` vindo do cliente. Dado de saúde só por `withHealthConsent()` ou `withTreatment()`, que conferem o consentimento e ativam o isolamento por linha do banco.
 5. Toda tabela com dado pessoal tem `user_id` e exclusão em cascata.
 6. O service worker guarda só o shell e `/emergencia`.
-7. Textos jurídicos ficam marcados "revisar com advogado".
+7. Textos jurídicos ficam em rascunho até quem oferece o app ler e aprovar por escrito (sem advogado, decisão de 29/12/2026). O Claude nunca aprova por conta própria.
 
 ## Stack
 
@@ -111,7 +111,7 @@ public/sw.js    service worker próprio, com lista do que pode ser guardado
 - Entradas do cliente passam por Zod no servidor: `parseForm()` nas ações, `ActionForm` nas telas.
 - Mudou o texto do consentimento, mudou a versão: todo mundo autoriza de novo (um teste cobra).
 - Coluna nova, cookie novo ou empresa nova entram em `src/content/legal/` na mesma mudança (testes cobram os dois primeiros).
-- Faltou um dado de quem oferece o app? Fica `[PREENCHER]` em `src/config/operator.ts`. Nunca invente.
+- Faltou um dado de quem oferece o app? Fica `[PREENCHER]` na tela; os dados vêm das variáveis `OPERATOR_*`, nunca do código. Nunca invente.
 - Texto da bula é citação literal em `src/content/clinical/`. Confira palavra por palavra com o PDF.
 - Datas de calendário em America/Sao_Paulo. Prazos da bula em horas, com teste no limite exato.
 - Regras de negócio são funções puras, testáveis sem banco nem navegador.

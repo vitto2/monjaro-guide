@@ -74,8 +74,8 @@ A forma mais fácil de invadir o app é entrar na conta de quem cuida dele.
 
 1. **Conter.** Trocar as chaves: Neon (Reset password), Clerk (nova Secret Key) e hospedagem. Encerrar sessões no Clerk.
 2. **Preservar.** Não apagar logs nem a tabela `account_activity`. Anotar data, hora e o que se sabe.
-3. **Avaliar** quais dados e quantas pessoas, com advogado e encarregado.
-4. **Comunicar.** Com risco ou dano relevante, avisar a ANPD e as pessoas em **3 dias úteis** ([Resolução CD/ANPD 15/2024](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis)). Agente de pequeno porte pode ter prazo em dobro: **confirmar com advogado**.
+3. **Avaliar** quais dados e quantas pessoas, com o encarregado; se puder, com um advogado.
+4. **Comunicar.** Com risco ou dano relevante, avisar a ANPD e as pessoas em **3 dias úteis** ([Resolução CD/ANPD 15/2024](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis)). Agente de pequeno porte tem prazo em dobro (Resolução 2/2022, art. 14), mas não se o tratamento for de alto risco. Conte sempre com 3 dias.
 5. **Registrar** o incidente e guardar por no mínimo 5 anos, mesmo sem comunicação.
 
 **Chave que apareceu em chat, foto ou commit é chave vazada.** Troque; apagar a mensagem não basta.

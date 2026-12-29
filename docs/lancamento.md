@@ -12,7 +12,7 @@ Decidido em 27/12/2026: lançar **só tratamento e aplicações**, primeiro para
 
 ## Etapas
 
-Só avance quando a etapa estiver cumprida. Não há datas, porque os maiores prazos são de outras pessoas: advogado, profissional de saúde e autores do SCOFF.
+Só avance quando a etapa estiver cumprida. Não há datas, porque os maiores prazos são de outras pessoas: profissional de saúde e autores do SCOFF.
 
 ### 1. Você (agora)
 
@@ -28,7 +28,8 @@ No PC, com a sua conta e uma conta de teste.
 Sugestão: 5 a 10 adultos com receita, convidados por você. **São dados reais de saúde: a LGPD vale igual, mesmo com poucas pessoas.** Antes do primeiro convite:
 
 - [ ] `pnpm launch:check` sem pendências
-- [ ] Textos jurídicos e clínicos revisados
+- [ ] Textos jurídicos lidos e aprovados por quem oferece o app; textos clínicos revisados por profissional de saúde
+- [ ] Encarregado de dados nomeado por escrito (`docs/juridico.md`)
 - [ ] Contratos com Clerk, Neon e hospedagem; seção "Antes de abrir ao público" de `docs/seguranca.md`
 - [ ] Decisão do profissional de saúde sobre convidar pessoas antes do SCOFF. O Modo ED aparece para todos no cadastro
 - [ ] Clerk em **Invite-only**, em [Access mode](https://dashboard.clerk.com/~/user-authentication/access-mode): só cria conta quem recebeu [convite](https://clerk.com/docs/guides/users/inviting). O modo está em [todos os planos](https://clerk.com/pricing), inclusive o gratuito
@@ -44,7 +45,7 @@ Convites aos poucos, ainda fechado. Antes: autorização do SCOFF-BR ou outro in
 
 ### 4. Aberto ao público
 
-Todos os itens de "Antes de abrir ao público" em `docs/roadmap.md`. Divulgação com a skill `marketing`, revisada pelo advogado.
+Todos os itens de "Antes de abrir ao público" em `docs/roadmap.md`. Divulgação com a skill `marketing`, conferida com as regras do `CLAUDE.md`.
 
 ## Dia de cada etapa
 
