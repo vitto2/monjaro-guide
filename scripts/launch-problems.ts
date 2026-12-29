@@ -58,12 +58,12 @@ export function findLaunchProblems(facts: LaunchFacts): LaunchProblem[] {
     ...facts.missingOperatorFields.map((label): [LaunchProblem["group"], boolean, string] => [
       "Textos",
       false,
-      `Falta em src/config/operator.ts: ${label}.`,
+      `Falta preencher ${label}.`,
     ]),
     ...facts.draftLegalTexts.map((title): [LaunchProblem["group"], boolean, string] => [
       "Textos",
       false,
-      `Ainda é rascunho, falta a revisão de um advogado: ${title}.`,
+      `Ainda é rascunho, falta a leitura e a aprovação de quem oferece o app: ${title}.`,
     ]),
     [
       "Textos",

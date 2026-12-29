@@ -3,12 +3,12 @@ import { operator } from "@/config/operator";
 import type { LegalText } from "./document";
 
 /**
- * DRAFT: a lawyer must review it before the app opens to the public. Describe only what the
+ * DRAFT until who offers the app reads and approves it (docs/juridico.md). Describe only what the
  * app does today. The table of data comes from data-inventory.ts, after the "dados" section.
  */
 export const PRIVACY: LegalText = {
   title: "Política de privacidade",
-  version: "2026-12-28.1-rascunho",
+  version: "2026-12-29.1-rascunho",
   summary: [
     "Guardamos o mínimo: o seu e-mail para entrar e, só com a sua autorização, o tratamento e as aplicações que você registrar.",
     "Não há publicidade, ferramenta de análise de uso nem venda de dados.",
@@ -20,7 +20,7 @@ export const PRIVACY: LegalText = {
       title: "Quem é responsável pelos seus dados",
       blocks: [
         `O ${APP.name} é oferecido por ${operator("name")}, ${operator("taxId")}, com endereço em ${operator("address")}. Para a LGPD (Lei 13.709/2018), é quem decide como os seus dados são usados, ou seja, o controlador.`,
-        `Para falar sobre os seus dados: ${operator("privacyContact")}.`,
+        `Encarregado pelo tratamento de dados pessoais, para quem você pode escrever: ${operator("privacyContact")}.`,
       ],
     },
     {
@@ -65,7 +65,13 @@ export const PRIVACY: LegalText = {
       title: "Dados que saem do Brasil",
       blocks: [
         "Os dados de login ficam nos Estados Unidos, porque a Clerk não oferece servidores no Brasil. Sem eles não há como abrir a conta que você pediu, e a LGPD permite a transferência nesse caso (art. 33, IX, com o art. 7º, V).",
-        `Os seus registros de saúde ficam guardados em São Paulo. A Neon é dos Estados Unidos e pode usar equipes e fornecedores em outros países para manter o serviço. Garantia usada para isso: ${operator("transferMechanism")}.`,
+        "Os seus registros de saúde ficam guardados em São Paulo. A Neon e a empresa de hospedagem podem ter equipes e fornecedores em outros países, principalmente nos Estados Unidos, que acessam os sistemas para manter o app no ar. Para isso, pedimos uma autorização só sua e separada das outras (art. 33, VIII), que você retira em Conta.",
+        [
+          "Quando acontece: por acesso remoto, enquanto os registros existirem. Para encerrar de vez, exclua os registros em Meus dados.",
+          "Para quê: guardar, manter e proteger o banco de dados e o app. Nada além disso.",
+          "Quem responde: nós decidimos o uso dos dados, e as empresas só podem usá-los para prestar o serviço. As proteções estão na próxima seção.",
+          "Seus direitos são os mesmos, onde quer que os dados sejam acessados. Eles estão mais abaixo, com o contato e a forma de reclamar à ANPD.",
+        ],
       ],
     },
     {
@@ -92,7 +98,7 @@ export const PRIVACY: LegalText = {
           "Registros de saúde: até você excluir. Se você só retirar a autorização, eles ficam guardados, sem uso, até você excluir ou autorizar de novo.",
           "Conta e histórico de autorizações: até você excluir a conta.",
           "Atividade da conta: 6 meses, ou até você excluir a conta.",
-          "Contas sem uso: hoje não são apagadas sozinhas. Ficam até você excluir.",
+          "Contas sem uso: não são apagadas sozinhas. Se isso mudar, avisamos antes.",
           `Recuperação do banco de dados: depois de uma exclusão, uma cópia ainda existe por um período curto e some sozinha. Prazo: ${operator("databaseHistory")}.`,
           "Prova da autorização: é apagada junto com a conta. Não guardamos cópia.",
         ],
@@ -108,7 +114,7 @@ export const PRIVACY: LegalText = {
           "Corrigir: edite em Histórico ou em Tratamento. O e-mail da conta você troca em Conta, Login e segurança.",
           "Levar para outro serviço (portabilidade): o arquivo de Meus dados está em formato aberto.",
           "Excluir: em Meus dados, apague só os registros de saúde ou a conta inteira.",
-          "Retirar a autorização: em Conta, com dois toques.",
+          "Retirar as autorizações: em Conta, com dois toques. Se quiser apagar também o que já foi guardado, use Meus dados.",
           "Saber com quem compartilhamos: está nesta página.",
           "Não autorizar: você pode recusar. Sem a autorização, o app não consegue guardar os seus registros, e a página de emergência continua aberta.",
           "Pedir anonimização, bloqueio ou exclusão do que for desnecessário, ou se opor a um uso: fale com a gente.",

@@ -82,8 +82,9 @@ export default async function AccountPage() {
           summary="Retirar a autorização"
           confirmLabel="Retirar autorização"
         >
-          O app para de registrar e de mostrar seus dados de saúde. Eles ficam guardados até você
-          excluir em Meus dados. Você pode autorizar de novo quando quiser.
+          Vale para as duas: guardar seus dados de saúde e o acesso de fora do Brasil. O app para de
+          registrar e de mostrar esses dados. Eles ficam guardados até você excluir em Meus dados.
+          Você pode autorizar de novo quando quiser.
         </ConfirmAction>
       </section>
 

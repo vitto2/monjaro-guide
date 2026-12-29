@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { PLACEHOLDER } from "@/config/operator";
-import type { Block, LegalText } from "@/content/legal/document";
+import { isDraft, type Block, type LegalText } from "@/content/legal/document";
 import { PageHeader } from "./page-header";
 import { ReviewNotice } from "./review-notice";
 
@@ -61,9 +61,11 @@ export function LegalDocument({
       <PageHeader title={text.title}>
         <p>Versão {text.version}</p>
       </PageHeader>
-      <ReviewNotice title="Revisar com advogado">
-        Este é um rascunho. Os trechos destacados esperam uma informação de quem oferece o app.
-      </ReviewNotice>
+      {isDraft(text) && (
+        <ReviewNotice title="Texto em rascunho">
+          Falta a aprovação de quem oferece o app. Os trechos destacados esperam uma informação.
+        </ReviewNotice>
+      )}
       <section aria-labelledby="resumo" className="card p-6">
         <h2 id="resumo" className="text-section font-semibold">
           Em resumo

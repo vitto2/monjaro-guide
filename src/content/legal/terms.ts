@@ -2,10 +2,10 @@ import { APP, ROUTES } from "@/config/app";
 import { operator } from "@/config/operator";
 import type { LegalText } from "./document";
 
-/** DRAFT: a lawyer must review it before the app opens to the public. */
+/** DRAFT until who offers the app reads and approves it (docs/juridico.md). */
 export const TERMS: LegalText = {
   title: "Termos de uso",
-  version: "2026-12-28.1-rascunho",
+  version: "2026-12-29.1-rascunho",
   summary: [
     "O app organiza o que você registra. Ele não é serviço de saúde e não orienta tratamento.",
     "Hoje tudo é gratuito, e não há assinatura.",
@@ -44,7 +44,7 @@ export const TERMS: LegalText = {
       id: "conta",
       title: "Sua conta",
       blocks: [
-        "Para criar uma conta, você precisa ter 18 anos ou mais e um e-mail seu. A conta é pessoal: não compartilhe o acesso e avise se perceber um uso que não é seu.",
+        "Para criar uma conta, você precisa ter 18 anos ou mais e um e-mail seu. Antes de começar, o app pede o seu aceite destes termos e guarda a versão e a data. A conta é pessoal: não compartilhe o acesso e avise se perceber um uso que não é seu.",
         "Você encerra a conta em Conta, Meus dados. A exclusão vale na hora e não pode ser desfeita.",
       ],
     },
@@ -121,7 +121,7 @@ export const TERMS: LegalText = {
       id: "mudancas",
       title: "Mudanças nestes termos",
       blocks: [
-        "A versão e a data ficam no topo da página. Mudanças que afetem os seus direitos são avisadas no app antes de valer. Se você não concordar, pode baixar os seus dados e encerrar a conta.",
+        "A versão e a data ficam no topo da página. Quando estes termos mudam, o app mostra o aviso e pede o seu aceite de novo antes de continuar. Se você não concordar, pode baixar os seus dados e encerrar a conta.",
       ],
     },
     {

@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from "node:fs";
 import { getTableConfig, PgTable } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
+import { HEALTH_CONSENT } from "@/content/legal/consent";
 import { COOKIE_POLICY, COOKIES } from "@/content/legal/cookies";
 import { DATA_INVENTORY, TABLES_NOT_IN_USE } from "@/content/legal/data-inventory";
 import { PRIVACY } from "@/content/legal/privacy";
@@ -114,6 +115,24 @@ describe("legal texts", () => {
     expect(everything(text)).not.toMatch(/mo[u]?njaro|ozempic|wegovy|zepbound/i);
     const ids = text.sections.map(({ id }) => id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("keep the personal data of who offers the app out of this public repository", () => {
+    const source = readFileSync("src/config/operator.ts", "utf8");
+    for (const field of ["name", "taxId", "address", "contactEmail", "privacyContact"])
+      expect(source).toMatch(new RegExp(`${field}: \\{[^}]*variable: "OPERATOR_`));
+    expect(readFileSync(".env.example", "utf8")).not.toMatch(/^OPERATOR_\w+=./m);
+  });
+
+  it("name what each person allows, each in its own box", () => {
+    const labels = [
+      HEALTH_CONSENT.label,
+      HEALTH_CONSENT.transfer.label,
+      HEALTH_CONSENT.terms.label,
+    ];
+    expect(new Set(labels).size).toBe(3);
+    expect(HEALTH_CONSENT.transfer.label).toContain("fora do Brasil");
+    expect(HEALTH_CONSENT.terms.version).toBe(TERMS.version);
   });
 
   it("show what is missing instead of inventing it", () => {

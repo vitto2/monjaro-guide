@@ -90,12 +90,16 @@ describe("treatment form", () => {
 });
 
 describe("consent form", () => {
-  it.each<Record<string, string>>([{}, { adult: "on" }, { consent: "on" }])(
-    "does not continue with only %o",
-    (values) => {
-      expect(parseForm(onboardingSchema, form(values)).error).toBeDefined();
-    },
-  );
+  const all = { consent: "on", transfer: "on", terms: "on", adult: "on" };
+
+  it("continues only with every required box", () => {
+    expect(parseForm(onboardingSchema, form(all)).error).toBeUndefined();
+  });
+
+  it.each(Object.keys(all))("does not continue without %s", (missing) => {
+    const values = Object.fromEntries(Object.entries(all).filter(([name]) => name !== missing));
+    expect(parseForm(onboardingSchema, form(values)).error).toBeDefined();
+  });
 });
 
 describe("labels", () => {

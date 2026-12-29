@@ -66,7 +66,12 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/paine
         </p>
       </div>
       <ConsentText />
-      <OnboardingForm consentLabel={HEALTH_CONSENT.label} edMode={edMode} />
+      <OnboardingForm
+        consentLabel={HEALTH_CONSENT.label}
+        transferLabel={HEALTH_CONSENT.transfer.label}
+        termsLabel={HEALTH_CONSENT.terms.label}
+        edMode={edMode}
+      />
       <div className="flex flex-col items-start gap-3 border-t border-border pt-6">
         <p className="max-w-[60ch] text-pretty text-muted">
           Se preferir não autorizar, nenhum dado de saúde é guardado. A página de emergência

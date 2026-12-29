@@ -6,6 +6,7 @@ import { HEALTH_CONSENT } from "@/content/legal/consent";
 const PUBLISHED: Record<string, string> = {
   "2026-12-26.1-rascunho": "d88bcd3118d083d9",
   "2026-12-26.2-rascunho": "2f5a22ec64446691",
+  "2026-12-29.1-rascunho": "4afbd68a83577944",
 };
 
 it("changes the version whenever the consent text changes", () => {

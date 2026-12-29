@@ -4,6 +4,7 @@ import { EMERGENCY_CALL, EMERGENCY_SIGNS } from "../src/content/clinical/emergen
 import { LEAFLET_RULES } from "../src/content/clinical/rules";
 import { HEALTH_CONSENT } from "../src/content/legal/consent";
 import { COOKIE_POLICY } from "../src/content/legal/cookies";
+import { isDraft } from "../src/content/legal/document";
 import { PRIVACY } from "../src/content/legal/privacy";
 import { TERMS } from "../src/content/legal/terms";
 import { findLaunchProblems } from "./launch-problems";
@@ -27,9 +28,7 @@ const legal = [
 const problems = findLaunchProblems({
   env: process.env,
   missingOperatorFields: missingOperatorFields(),
-  draftLegalTexts: legal
-    .filter(({ version }) => version.endsWith("-rascunho"))
-    .map(({ title }) => title),
+  draftLegalTexts: legal.filter(isDraft).map(({ title }) => title),
   draftClinicalItems: clinical.filter(({ review }) => review.status === "draft").length,
 });
 

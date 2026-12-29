@@ -84,7 +84,7 @@ export const COOKIE_CATEGORIES: Record<CookieCategory, { title: string; text: st
   },
 };
 
-/** DRAFT: a lawyer must review it before the app opens to the public. */
+/** DRAFT until who offers the app reads and approves it (docs/juridico.md). */
 export const COOKIE_POLICY: LegalText = {
   title: "Política de cookies",
   version: "2026-12-26.1-rascunho",

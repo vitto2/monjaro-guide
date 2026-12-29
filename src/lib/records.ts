@@ -97,6 +97,8 @@ export const injectionSchema = z.object({
 export const onboardingSchema = z.object({
   adult: z.literal("on", "Para usar o app, é preciso ter 18 anos ou mais."),
   consent: z.literal("on", "Sem essa autorização, o app não pode guardar registros."),
+  transfer: z.literal("on", "Sem essa autorização, o app não consegue usar o banco de dados."),
+  terms: z.literal("on", "Para usar o app, é preciso aceitar os Termos de uso."),
   edMode: z.literal("on").optional(),
 });
 

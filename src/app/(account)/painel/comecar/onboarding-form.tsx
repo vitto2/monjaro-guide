@@ -6,9 +6,13 @@ import { start } from "./actions";
 
 export function OnboardingForm({
   consentLabel,
+  transferLabel,
+  termsLabel,
   edMode,
 }: {
   consentLabel: string;
+  transferLabel: string;
+  termsLabel: string;
   edMode: boolean;
 }) {
   return (
@@ -20,6 +24,18 @@ export function OnboardingForm({
             label={consentLabel}
             error={errors.consent}
             defaultChecked={values.consent === "on"}
+          />
+          <CheckField
+            name="transfer"
+            label={transferLabel}
+            error={errors.transfer}
+            defaultChecked={values.transfer === "on"}
+          />
+          <CheckField
+            name="terms"
+            label={termsLabel}
+            error={errors.terms}
+            defaultChecked={values.terms === "on"}
           />
           <CheckField
             name="adult"

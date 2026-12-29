@@ -1,7 +1,7 @@
 /**
  * Every kind of personal data the app handles, as the privacy policy describes it.
  * "columns" ties each entry to the database: tests/legal.test.ts fails when a column holds
- * something the policy does not mention. Legal bases are proposals for a lawyer to confirm.
+ * something the policy does not mention. Why each legal basis was chosen: docs/juridico.md.
  */
 export type DataItem = {
   what: string;
@@ -41,7 +41,7 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     columns: ["users.adult_confirmed_at"],
   },
   {
-    what: "Histórico das suas autorizações: versão do texto, data em que deu e em que retirou",
+    what: "Histórico das suas autorizações e do aceite dos Termos: versão do texto, data em que deu e em que retirou",
     why: "Respeitar a sua escolha e provar que ela existiu, como a lei exige de nós.",
     basis: "Obrigação legal (LGPD, art. 7º, II, com o art. 8º, § 2º)",
     sensitive: false,
